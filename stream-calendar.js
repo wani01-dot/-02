@@ -1369,7 +1369,7 @@
       <button id="presaleCalendarMode" class="calendar-mode-button" type="button">
         🎫 発売前
       </button>
-      <button id="xInfoCalendarMode" class="calendar-mode-button" type="button">
+      <button id="monthlyCalendarMode" class="calendar-mode-button" type="button">
         月間一覧
       </button>
     `;
@@ -1397,6 +1397,7 @@
 
 
     document.getElementById("presaleCalendarMode")?.addEventListener("click", () => setCalendarMode("presale"));
+    document.getElementById("monthlyCalendarMode")?.addEventListener("click", () => setCalendarMode("monthly"));
 
     document
       .getElementById(
@@ -1772,11 +1773,17 @@
       );
 
 
+    const monthlyButton = document.getElementById("monthlyCalendarMode");
+    const monthlyView = document.getElementById("monthlyListView");
+    monthlyButton?.classList.toggle("active", mode === "monthly");
+    if (mode === "monthly") window.WaraiMonthly?.enter();
+    if (monthlyView) monthlyView.hidden = mode !== "monthly";
+
     const presaleButton = document.getElementById("presaleCalendarMode");
     const presaleView = document.getElementById("presaleCalendarView");
     presaleButton?.classList.toggle("active", mode === "presale");
     presaleView?.classList.toggle("show", mode === "presale");
-    if (mode === "presale") {
+    if (mode === "presale" || mode === "monthly") {
       liveButton?.classList.remove("active");
       streamButton?.classList.remove("active", "stream-active");
       if (legend) legend.style.display = "none";
@@ -1786,7 +1793,7 @@
         pageSection.style.display = "none";
       }
       streamView?.classList.remove("show");
-      document.dispatchEvent(new CustomEvent("warai:presale-open"));
+      document.dispatchEvent(new Event(mode === "monthly" ? "warai:monthly-open" : "warai:presale-open"));
       return;
     }
 
@@ -3059,32 +3066,11 @@
   ====================================================== */
 
   function bindDrawerReturnToLive() {
-
-    document
-      .querySelectorAll(
-        ".drawer-item"
-      )
-      .forEach(
-        item => {
-
-          item.addEventListener(
-            "click",
-            () => {
-
-              if (
-                currentCalendarMode
-                ===
-                "stream"
-              ) {
-
-                setCalendarMode(
-                  "live"
-                );
-              }
-            }
-          );
-        }
-      );
+    for (const item of document.querySelectorAll(".drawer-item")) {
+      item.addEventListener("click", () => {
+        if (currentCalendarMode !== "live") setCalendarMode("live");
+      }, true);
+    }
   }
 
 

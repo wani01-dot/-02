@@ -1691,4 +1691,46 @@
       .performer-count { font-size: 9px; }
     }
 
-  
+#monthlyListView[hidden] { display: none; }
+#monthlyListView { padding: 0 8px; margin: 8px 0; }
+.monthly-head, .archive-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.monthly-head input, .monthly-head button, .monthly-head select,
+.archive-controls button, .archive-controls select, #searchHistory > button, #searchMore {
+  font: inherit;
+  color: #222;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  min-height: 36px;
+  padding: 4px 8px;
+}
+.monthly-day {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  min-height: 34px;
+  border-bottom: 1px solid #dce3ec;
+}
+.monthly-date { padding: 8px 2px; font-size: 13px; white-space: nowrap; }
+.monthly-date[data-weekday="0"] { color: #b9251f; }
+.monthly-date[data-weekday="6"] { color: #20589e; }
+.monthly-event {
+  display: block;
+  text-align: left;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  padding: 7px 4px;
+  overflow-wrap: anywhere;
+}
+.monthly-event + .monthly-event { border-top: 1px dotted #cbd5e1; }
+.monthly-event .mini-badge { margin-right: 4px; }
+.monthly-event small { display: block; color: #475569; }
+.archive-result-date { font-size: 12px; color: #475569; margin-top: 8px; }

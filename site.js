@@ -51,6 +51,8 @@
   let rawEvents = [];
 
   let groups = [];
+  let archiveGroups = [];
+  const searchState = { query: "", performer: "", period: "", order: "desc" };
 
   let performers = [
     ...DEFAULT_PERFORMERS
@@ -411,6 +413,7 @@
 
       theater:
         "劇場公式",
+      hashigo: "はしごライブ",
     };
 
 
@@ -456,6 +459,7 @@
       discoveredResult,
       theaterResult,
       manualResult,
+      archiveResult,
     ] = await Promise.allSettled([
 
       fetch(
@@ -479,6 +483,7 @@
         }
       ),
       fetch(`manual_events.json?t=${Date.now()}`, {cache: "no-store"}),
+      fetch("archive_events.json", {cache: "no-store"}),
 
     ]);
 
@@ -687,7 +692,7 @@
       ...discoveredData,
       ...theaterData,
       ...manualData.filter(e => e.category !== "stream"),
-      ...await fetch('archive_events.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(d=>Array.isArray(d)?d.filter(e=>e.date && e.date < new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date())).map(e=>({...e,newUntil:'',ticketOptions:[]})):[]).catch(()=>[]),
+
     ];
 
 
@@ -795,6 +800,17 @@
       );
 
 
+    const archive = await (archiveResult.status === "fulfilled" && archiveResult.value.ok
+      ? archiveResult.value.json().catch(() => []) : []);
+    const today = todayInJapan();
+    const historical = Array.isArray(archive) ? archive.filter(event =>
+      event && typeof event.title === "string" && /^\d{4}-\d{2}-\d{2}$/.test(event.date) && event.date < today
+    ).map(event => ({
+      ...event, newUntil: "", ticketOptions: [],
+      sourceUrl: safeArchiveUrl(event.sourceUrl || event.url),
+    })) : [];
+    archiveGroups = buildGroups([...rawEvents, ...historical]);
+
     renderAll();
 
 
@@ -884,6 +900,7 @@
 
     const map =
       new Map();
+    const byDate = new Map();
 
 
     events.forEach(
@@ -891,8 +908,12 @@
 
         let key = calendarKey(event);
         // 時刻・会場・タイトルが一致または類似する既存公演を探す。
-        const matching=[...map.values()].filter(g=>samePerformance(g,event));
+        const matching=[...(byDate.get(event.date) || [])].filter(g=>samePerformance(g,event));
         if(matching.length===1)key=matching[0].key;
+        const existing = map.get(key);
+        if (existing && existing.venue && event.venue && matchVenue(existing.venue) !== matchVenue(event.venue)) {
+          key += "|" + matchVenue(event.venue);
+        }
         // 開演時刻の欠落がある場合、複数候補を推測で統合しない。
 
         if (
@@ -947,10 +968,9 @@
         }
 
 
-        const group =
-          map.get(
-            key
-          );
+        const group = map.get(key);
+        if (!byDate.has(event.date)) byDate.set(event.date, new Set());
+        byDate.get(event.date).add(group);
 
 
         group.records.push(
@@ -1926,7 +1946,7 @@
 
 
   function renderEventRow(
-    group
+    group, allBadges = false
   ) {
 
     const performerBadges =
@@ -1939,10 +1959,7 @@
                 performer.id
               )
             &&
-            visiblePerformers
-              .has(
-                performer.id
-              )
+            (allBadges || visiblePerformers.has(performer.id))
         )
         .map(
           performer => `
@@ -2013,7 +2030,7 @@
 
 
   function bindEventRows(
-    container
+    container, groupPool = groups
   ) {
 
     container
@@ -2028,7 +2045,7 @@
             () => {
 
               const group =
-                groups.find(
+                groupPool.find(
                   item =>
                     item.key
                     ===
@@ -3576,43 +3593,137 @@
   }
 
 
+  function todayInJapan() {
+    return new Intl.DateTimeFormat("sv-SE", {timeZone: "Asia/Tokyo"}).format(new Date());
+  }
+
+  function safeArchiveUrl(value) {
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+    } catch {
+      return "";
+    }
+  }
+
   function renderSearchPage() {
     pageSection.innerHTML = `<h2 class="page-title">ライブを検索</h2>
-      <input id="searchInput" class="search-input" type="search" placeholder="公演名・会場・出演者・年月" autocomplete="off" list="searchHistory">
-      <datalist id="searchHistory"></datalist>
-      <div class="archive-controls"><select id="searchPerformer"><option value="">すべて</option>${performers.map(p=>`<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("")}</select>
-      <select id="searchPeriod"><option value="">全期間</option><option value="past">過去公演</option><option value="future">今後の公演</option></select>
-      <select id="searchOrder"><option value="desc">新しい順</option><option value="asc">古い順</option></select></div>
+      <form id="archiveSearchForm">
+        <input id="searchInput" class="search-input" type="search"
+          placeholder="公演名・会場・出演者・年月" aria-label="検索キーワード" autocomplete="off">
+        <div class="archive-controls">
+          <label>出演者 <select id="searchPerformer"><option value="">すべて</option>
+            ${performers.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("")}
+          </select></label>
+          <label>期間 <select id="searchPeriod"><option value="">全期間</option>
+            <option value="past">過去公演</option><option value="future">今後の公演</option>
+          </select></label>
+          <label>並び順 <select id="searchOrder"><option value="desc">新しい順</option>
+            <option value="asc">古い順</option>
+          </select></label>
+          <button type="submit">検索</button>
+        </div>
+      </form>
+      <div id="searchHistory"></div>
       <div id="searchResults"></div>`;
-    const input=document.getElementById("searchInput"), results=document.getElementById("searchResults");
-    const norm=s=>String(s??"").normalize("NFKC").toLowerCase();
-    const historyKey="warai-search-history-v1";
-    let history=readStorageArray(historyKey).filter(s=>typeof s==="string").slice(0,15);
-    function updateHistory(){document.getElementById("searchHistory").innerHTML=history.map(s=>`<option value="${escapeHtml(s)}"></option>`).join("");}
-    function remember(){const q=input.value.trim();if(!q)return;history=[q,...history.filter(s=>s!==q)].slice(0,15);try{localStorage.setItem(historyKey,JSON.stringify(history));}catch{}updateHistory();}
-    function runSearch(){
-      const words=norm(input.value).trim().split(/\s+/).filter(Boolean);
-      const performer=document.getElementById("searchPerformer").value,period=document.getElementById("searchPeriod").value,order=document.getElementById("searchOrder").value;
-      const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo"}).format(new Date());
-      const found=groups.filter(g=>{
-        if(performer&&!g.trackedPerformers.includes(performer))return false;
-        if(period==="past"&&g.date>=today||period==="future"&&g.date<today)return false;
-        const hay=norm([g.title,g.venue,g.date,g.date.replace(/^(\d{4})-(\d{2})-(\d{2})$/,(m,y,mo,d)=>y+"年"+Number(mo)+"月"+Number(d)+"日"),g.startTime,...g.trackedPerformers.map(id=>getPerformer(id).name),...g.performersText,...g.records.map(r=>r.source)].join(" "));
-        return words.every(w=>hay.includes(w));
-      }).sort((a,b)=>(order==="asc"?1:-1)*(a.date+a.startTime).localeCompare(b.date+b.startTime));
-      let limit=100;
-      function draw(){results.innerHTML=`<p>${found.length}件</p>`+found.slice(0,limit).map(g=>`<div class="archive-result-date">${escapeHtml(g.date)}</div>`+renderEventRow(g)).join("")+(found.length>limit?'<button id="searchMore">もっと表示</button>':"");bindEventRows(results);document.getElementById("searchMore")?.addEventListener("click",()=>{limit+=100;draw();});}
+    const form = document.getElementById("archiveSearchForm");
+    const input = document.getElementById("searchInput");
+    const results = document.getElementById("searchResults");
+    const entries = document.getElementById("searchHistory");
+    const selects = {performer: "searchPerformer", period: "searchPeriod", order: "searchOrder"};
+    const historyKey = "warai-search-history-v1";
+    const norm = value => String(value ?? "").normalize("NFKC").toLowerCase();
+    let history = readStorageArray(historyKey).filter(s => typeof s === "string").slice(0, 15);
+    input.value = searchState.query;
+    Object.entries(selects).forEach(([key, id]) => {
+      const select = document.getElementById(id);
+      select.value = searchState[key];
+      select.addEventListener("change", () => {
+        searchState[key] = select.value;
+        runSearch();
+      });
+    });
+
+    function saveHistory() {
+      try { localStorage.setItem(historyKey, JSON.stringify(history)); } catch {}
+      drawHistory();
+    }
+
+    function drawHistory() {
+      entries.replaceChildren();
+      if (!history.length) return;
+      const title = document.createElement("p");
+      title.textContent = "検索履歴";
+      const list = document.createElement("div");
+      list.className = "archive-controls";
+      for (const query of history) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = query;
+        button.onclick = () => {
+          input.value = query;
+          runSearch();
+          remember();
+        };
+        list.append(button);
+      }
+      const clear = document.createElement("button");
+      clear.type = "button";
+      clear.textContent = "履歴を消去";
+      clear.onclick = () => { history = []; saveHistory(); };
+      entries.append(title, list, clear);
+    }
+
+    function remember() {
+      const query = input.value.trim();
+      if (!query) return;
+      history = [query, ...history.filter(value => norm(value) !== norm(query))].slice(0, 15);
+      saveHistory();
+    }
+
+    function runSearch() {
+      searchState.query = input.value;
+      const {performer, period, order} = searchState;
+      const terms = norm(input.value).trim().split(/\s+/).filter(Boolean);
+      const today = todayInJapan();
+      const found = archiveGroups.filter(group => {
+        if (performer && !group.trackedPerformers.includes(performer)) return false;
+        if (period === "past" && group.date >= today || period === "future" && group.date < today) return false;
+        const japaneseDate = group.date.replace(/^(\d{4})-(\d{2})-(\d{2})$/,
+          (_, y, m, d) => `${y}年${Number(m)}月${Number(d)}日`);
+        const text = norm([group.title, group.venue, group.date, japaneseDate, group.startTime,
+          ...group.trackedPerformers.map(id => getPerformer(id).name), ...group.performersText,
+          ...group.records.map(record => record.source)].join(" "));
+        return terms.every(term => text.includes(term));
+      }).sort((a, b) => (order === "asc" ? 1 : -1) *
+          (a.date + a.startTime).localeCompare(b.date + b.startTime));
+      let limit = 100;
+      function draw() {
+        results.innerHTML = `<p role="status">${found.length}件</p>` +
+          found.slice(0, limit).map(group => `<div class="archive-result-date">${escapeHtml(group.date)}</div>
+            ${renderEventRow(group, true)}`).join("") +
+          (found.length > limit ? '<button id="searchMore">もっと表示</button>' : "");
+        bindEventRows(results, archiveGroups);
+        document.getElementById("searchMore")?.addEventListener("click", () => { limit += 100; draw(); });
+      }
       draw();
     }
-    updateHistory();input.addEventListener("input",runSearch);input.addEventListener("change",remember);input.addEventListener("keydown",e=>{if(e.key==="Enter")remember();});
-    ["searchPerformer","searchPeriod","searchOrder"].forEach(id=>document.getElementById(id).addEventListener("change",runSearch));runSearch();
+
+    form.addEventListener("submit", event => { event.preventDefault(); runSearch(); remember(); });
+    input.addEventListener("input", runSearch);
+    drawHistory();
+    runSearch();
   }
 
   window.WaraiMonthly = {
-    getMonth:()=>new Date(currentMonth),
-    getGroups:()=>visibleGroups(),
-    getPerformers:()=>performers,
-    open:key=>{const g=groups.find(g=>g.key===key);if(g)openEventSheet(g);}
+    enter: () => showPage("calendar"),
+    getMonth: () => new Date(currentMonth),
+    getGroups: () => archiveGroups,
+    getPerformers: () => performers,
+    open: key => {
+      const group = archiveGroups.find(item => item.key === key);
+      if (group) openEventSheet(group);
+    },
   };
 
   function renderPerformersPage() {
