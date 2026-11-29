@@ -1,4 +1,5 @@
 import argparse
+from theater_cast_review import apply_reviewed_casts
 import subprocess
 import urllib.error
 import datetime as dt
@@ -15,6 +16,7 @@ from performer_matching import cast_matches, normalized_name
 
 BASE = "https://hashigo-live.com"
 TARGETS = {"軟水": "nansui", "めぞん": "maison", "ピュート": "pyuto"}
+MIN_DATE = "2020-01-01"
 AGENT = "WaraiArchive"
 PATH = Path(__file__).with_name("archive_events.json")
 
@@ -44,7 +46,7 @@ def parse(html, url, today):
             date = dt.date(*map(int, m.groups()[:3])).isoformat()
         except ValueError:
             continue
-        if date >= today: continue
+        if not MIN_DATE <= date < today: continue
         if i+2 >= len(lines): continue
         title = lines[i+1]
         cast = re.match(r"出演者\s*[:：]\s*(.*)", lines[i+2])
@@ -104,7 +106,7 @@ def collect_history(records, today, ref):
                 if not isinstance(row, dict) or row.get("source") not in {"fany", "tiget", "eplus", "livepocket"}:
                     continue
                 date, start, title = (row.get(field) or "" for field in ("date", "startTime", "title"))
-                if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) or date >= today or not title:
+                if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) or not MIN_DATE <= date < today or not title:
                     continue
                 if not re.fullmatch(r"\d{1,2}:\d{2}", start):
                     continue
@@ -136,6 +138,50 @@ def collect_history(records, today, ref):
         if git.wait():
             raise RuntimeError("git cat-file failed")
     print("Historical ticket catalogs:", len(seen))
+
+
+def collect_saved_catalogs(records, today):
+    performers = [{"name": name, "id": pid} for name, pid in TARGETS.items()]
+    paths = ("theater_events", "ticketdive_events", "extra_discovery_events",
+             "stream_events", "external_stream_events", "manual_events")
+    for filename in paths:
+        path = PATH.with_name(filename + ".json")
+        if not path.is_file():
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        rows = data if isinstance(data, list) else data.get("events", [])
+        if filename == "theater_events":
+            rows = apply_reviewed_casts(rows, performers)
+        for row in rows:
+            day = row.get("date") or ""
+            if not MIN_DATE <= day < today or not row.get("title"):
+                continue
+            try:
+                dt.date.fromisoformat(day)
+            except ValueError:
+                continue
+            source_url = row.get("sourceUrl") or row.get("url") or ""
+            parsed = urllib.parse.urlsplit(source_url)
+            if parsed.scheme not in ("http", "https") or not parsed.hostname:
+                continue
+            cast = row.get("performersText") or []
+            ids = [p["id"] for p in performers if cast_matches(cast, p)]
+            is_stream = filename in {"stream_events", "external_stream_events"} or row.get("category") == "stream"
+            if not ids and (is_stream or filename == "manual_events"):
+                # These catalogs store manually verified performer references separately from cast text.
+                ids = sorted(set(row.get("performerIds") or row.get("trackedPerformers") or [])
+                             & set(TARGETS.values()))
+            if not ids:
+                continue
+            event = {
+                "date": day, "title": row["title"], "startTime": row.get("startTime") or "",
+                "venue": row.get("venue") or "", "sourceUrl": source_url, "newUntil": "",
+                "source": row.get("source") or row.get("discoverySource") or filename,
+                "performerId": ids[0], "trackedPerformers": ids, "performersText": cast,
+            }
+            if is_stream:
+                event["category"] = "stream"
+            add_record(records, event)
 
 
 def fetch(url):
@@ -180,6 +226,7 @@ def main():
     for row in json.loads(PATH.read_text(encoding="utf-8")):
         add_record(records, row)
     collect_history(records, today, args.history_ref)
+    collect_saved_catalogs(records, today)
     if args.hashigo:
         collect_hashigo(records, today)
     temp = PATH.with_suffix(".tmp")

@@ -1734,3 +1734,18 @@
 .monthly-event .mini-badge { margin-right: 4px; }
 .monthly-event small { display: block; color: #475569; }
 .archive-result-date { font-size: 12px; color: #475569; margin-top: 8px; }
+
+#mediaView[hidden] { display: none; }
+#mediaView { padding: 10px; }
+.media-card { border: 1px solid #dce3ec; border-radius: 12px; padding: 12px; margin: 10px 0; background: #fff; }
+.media-card img { display: block; width: 100%; max-height: 180px; object-fit: contain; background: #f5f7fa; border-radius: 8px; }
+.media-card h3 { font-size: 1rem; overflow-wrap: anywhere; margin: 5px 0; }
+.media-meta { font-size: .82rem; color: #475569; margin: 6px 0; }
+.media-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.media-card-actions a, .media-card-actions button, .media-admin {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 9px;
+  color: #172b3a; background: #f5f7fa; border: 1px solid #cbd5e1; border-radius: 7px; font: inherit;
+}
+.media-credit, .media-new { padding: 2px 6px; border: 2px solid #43718a; border-radius: 6px; font-size: .76rem; }
+.media-new { color: #9e261c; border-color: #d7a29f; margin-left: 5px; }
+.media-controls input { vertical-align: middle; margin-right: 4px; }

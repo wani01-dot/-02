@@ -218,14 +218,19 @@ class Outbox:
             [], [], self.stream_events, displayed=displayed,
             groups=[{"event": event, "events": [event]} for event in events],
         )
+        retry_key = self.stage_message(keys, message, source_label=source_label,
+                                       source_completed_at=source_completed_at, source_decided_at=source_decided_at)
+        for key in keys:
+            self.records[key]["inDigestDetails"] = id(self.records[key]["event"]) in displayed
+        return retry_key
+
+    def stage_message(self, keys, message, *, source_label=None, source_completed_at=None, source_decided_at=None):
         retry_key = str(uuid.uuid4())
         self.batches[retry_key] = {
             "keys": keys, "message": message, "createdAt": timestamp(),
             "firstAttemptAt": None, "status": "pending", "sourceLabel": source_label,
             "sourceCompletedAt": source_completed_at, "sourceDecidedAt": source_decided_at,
         }
-        for key in keys:
-            self.records[key]["inDigestDetails"] = id(self.records[key]["event"]) in displayed
         return retry_key
 
     def send(self, retry_key):
