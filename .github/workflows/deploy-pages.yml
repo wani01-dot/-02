@@ -6,25 +6,24 @@ on:
     branches: [main]
     types: [completed]
 
-permissions:
-  contents: read
-  actions: read
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
   group: catalog-pages-deployment
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     if: >-
       github.event.workflow_run.head_repository.full_name == github.repository &&
       (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
+      fingerprint: ${{ steps.content.outputs.fingerprint }}
     steps:
       - name: Check whether synchronization was skipped
         id: sync
@@ -32,10 +31,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
-          if skipped=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts"              --jq '.artifacts | any(.name == "sync-skipped")'); then
+          if skipped=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" \
+              --jq '.artifacts | any(.name == "sync-skipped")'); then
             echo "skipped=$skipped" >> "$GITHUB_OUTPUT"
           else
-            echo 'Skip marker unavailable; continue deploying the last saved catalog.'
+            echo 'Skip marker unavailable; compare the last saved catalog.'
           fi
 
       - uses: actions/checkout@v4
@@ -53,12 +53,76 @@ jobs:
         if: steps.sync.outputs.skipped != 'true'
         run: python discovery_build.py
 
-      - uses: actions/configure-pages@v5
+      - name: Compare with the last successfully published catalog
+        id: content
         if: steps.sync.outputs.skipped != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          fingerprint=$(python pages_fingerprint.py)
+          echo "fingerprint=$fingerprint" >> "$GITHUB_OUTPUT"
+          previous=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" \
+            -f name=pages-published-fingerprint --jq \
+            '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main")] | max_by(.created_at) | .workflow_run.id // empty')
+          if [[ -n "$previous" ]]; then
+            gh run download "$previous" --repo "$GITHUB_REPOSITORY" \
+              --name pages-published-fingerprint --dir "$RUNNER_TEMP/previous-pages"
+            if [[ "$(cat "$RUNNER_TEMP/previous-pages/fingerprint")" == "$fingerprint" ]]; then
+              echo '公開済みの内容と同じため、アップロードと公開を省略しました。' >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          fi
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+
       - uses: actions/upload-pages-artifact@v4
-        if: steps.sync.outputs.skipped != 'true'
+        id: upload
+        if: steps.content.outputs.changed == 'true'
         with:
+          name: github-pages
           path: "."
+
+  deploy:
+    needs: build
+    if: needs.build.result == 'success' && needs.build.outputs.artifact_id != ''
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+
+      - name: Wait until the uploaded Pages artifact is visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+        run: |
+          for attempt in {1..10}; do
+            if found=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+                --jq ".artifacts[] | select(.id == $ARTIFACT_ID and .name == \"github-pages\" and .expired == false) | .id") &&
+                [[ "$found" == "$ARTIFACT_ID" ]]; then
+              exit 0
+            fi
+            sleep 3
+          done
+          echo '::error::The uploaded github-pages artifact is not visible in this run.'
+          exit 1
+
       - uses: actions/deploy-pages@v4
-        if: steps.sync.outputs.skipped != 'true'
         id: deployment
+        with:
+          artifact_name: github-pages
+
+      - name: Record the successfully published fingerprint
+        env:
+          FINGERPRINT: ${{ needs.build.outputs.fingerprint }}
+        run: printf '%s\n' "$FINGERPRINT" > "$RUNNER_TEMP/fingerprint"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pages-published-fingerprint
+          path: ${{ runner.temp }}/fingerprint
+          if-no-files-found: error
