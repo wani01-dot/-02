@@ -45,7 +45,7 @@
             return `<button type="button" class="monthly-event" data-key="${escape(group.key)}">
               ${cast.map(p => `<span class="mini-badge" style="background:${escape(p.color)}">${escape(p.short || p.name)}</span>`).join("")}
               ${escape(group.startTime || "--:--")} ${escape(group.title)}
-              <small>${escape([group.venue, cast.map(p => p.name).join("・")].filter(Boolean).join("　"))}</small>
+              <small>${escape([group.records.some(row => row.category === "stream") ? "配信" : "", group.venue, cast.map(p => p.name).join("・")].filter(Boolean).join("　"))}</small>
             </button>`;
           }).join("")}</div></div>`;
       }).join("")}`;

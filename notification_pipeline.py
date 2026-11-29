@@ -12,6 +12,7 @@ from urllib3.util.retry import Retry
 
 import notify_line as line
 from line_quota import LineQuota
+from media_notification import notify_recent_media
 import scraper
 from scheduler_slot import claim_slot
 from performer_matching import cast_matches
@@ -273,6 +274,7 @@ def main():
         fany_state = store.data.setdefault("fanyAccessCooldown", {})
         run(store, performers, lambda targets: completed_sources(targets, fany_state=fany_state),
             persist_catalogs=publish_catalogs, quota=quota)
+        notify_recent_media(store, performers, quota)
     finally:
         quota.audit_usage()
 

@@ -2,7 +2,7 @@ name: Deploy updated catalog to Pages
 
 on:
   workflow_run:
-    workflows: ["Sync events and deploy Pages"]
+    workflows: ["Sync events and deploy Pages", "Collect and manage media"]
     branches: [main]
     types: [completed]
 

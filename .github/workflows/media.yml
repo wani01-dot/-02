@@ -1,0 +1,103 @@
+name: Collect and manage media
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [collect, backfill, manual]
+        default: collect
+      url:
+        description: "手動追加する元記事URL"
+        type: string
+      title:
+        description: "元記事のタイトル"
+        type: string
+      date:
+        description: "確認済み掲載日 YYYY-MM-DD"
+        type: string
+      source:
+        description: "掲載元"
+        type: string
+      performers:
+        description: "maison pyuto nansui のうち該当するID（空白区切り）"
+        type: string
+      category:
+        description: "記事分類（省略可）"
+        type: string
+      permitted_thumbnail:
+        description: "利用許可を確認済みのHTTPSサムネイル（省略可）"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: media-catalog
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: python -m pip install -r requirements.txt playwright
+
+      - name: Collect media without LINE credentials
+        env:
+          MODE: ${{ inputs.mode }}
+          URL: ${{ inputs.url }}
+          TITLE: ${{ inputs.title }}
+          DATE: ${{ inputs.date }}
+          SOURCE: ${{ inputs.source }}
+          PERFORMERS: ${{ inputs.performers }}
+          CATEGORY: ${{ inputs.category }}
+          THUMBNAIL: ${{ inputs.permitted_thumbnail }}
+        run: |
+          python - <<'PY'
+          import os
+          import subprocess
+          import sys
+          mode = os.environ["MODE"]
+          cmd = [sys.executable, "media_catalog.py"]
+          if mode == "manual":
+              cmd += ["add"]
+              for field in ("url", "title", "date", "source"):
+                  cmd.extend(["--" + field, os.environ[field.upper()]])
+              cmd += ["--performers", *os.environ["PERFORMERS"].split()]
+              if os.environ["CATEGORY"]:
+                  cmd += ["--category", os.environ["CATEGORY"]]
+              if os.environ["THUMBNAIL"]:
+                  cmd += ["--permitted-thumbnail", os.environ["THUMBNAIL"]]
+          else:
+              cmd += ["collect", "--pages", "28" if mode == "backfill" else "1"]
+              if mode == "backfill":
+                  cmd += ["--backfill"]
+          subprocess.run(cmd, check=True)
+          PY
+
+      - name: Save media entries
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add media_events.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update media catalog'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase FETCH_HEAD
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
