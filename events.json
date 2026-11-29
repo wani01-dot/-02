@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-11-29T14:37:07.521267+00:00",
+  "syncedAt": "2026-11-29T14:46:56.829451+00:00",
   "performers": [
     {
       "id": "maison",
@@ -586,6 +586,50 @@
       ],
       "firstSeenAt": "2026-11-28T15:01:12.780183+00:00",
       "newUntil": "2026-11-30T15:01:12.780183+00:00"
+    },
+    {
+      "performerId": "pyuto",
+      "date": "2026-12-13",
+      "openTime": "17:50",
+      "startTime": "18:00",
+      "title": "ハイオモ vol.86",
+      "venue": "GINZA ART BOX 7(キャビネットビル 7階)",
+      "source": "tiget",
+      "sourceUrl": "https://tiget.net/events/543177",
+      "ticketStatus": "予定数終了",
+      "ticketOptions": [],
+      "saleStartAt": "2026-12-13T17:50:00+09:00",
+      "saleEndAt": "",
+      "saleCategory": "first_come",
+      "salePeriods": [
+        {
+          "category": "first_come",
+          "label": "販売開始",
+          "startAt": "2026-12-13T17:50:00+09:00",
+          "endAt": ""
+        }
+      ],
+      "performersText": [
+        "青色1号",
+        "鬼塚ムソウ",
+        "江戸川ジャンクジャンク",
+        "清水駿平",
+        "それもまた一興",
+        "鉄筋くらぶ57",
+        "デッサンズ",
+        "花ブービー",
+        "ハマノとヘンミ",
+        "ピュート",
+        "フランツ",
+        "​​まんじゅう大帝国",
+        "ミネ",
+        "リバーマン"
+      ],
+      "trackedPerformers": [
+        "pyuto"
+      ],
+      "firstSeenAt": "2026-11-29T14:45:51.865605+00:00",
+      "newUntil": "2026-12-01T14:45:51.865605+00:00"
     }
   ]
 }
