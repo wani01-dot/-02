@@ -42,6 +42,7 @@
 
 
   let streamEvents = [];
+  window.WaraiStreamEntries = () => streamEvents;
 
 
   let streamMonth =
@@ -2907,6 +2908,11 @@
       0;
 
 
+    const flyers = document.createElement("div");
+    sheet.append(flyers);
+    window.WaraiExtras.renderFlyers(flyers, {...event,
+      trackedPerformers: event.performerIds || event.trackedPerformers || [event.performerId], records: [event]});
+
     document
       .getElementById(
         "streamSheetClose"
@@ -3026,6 +3032,7 @@
       });
 
 
+      document.dispatchEvent(new Event("warai:weekly-data"));
       if (status) {
 
         status.textContent =

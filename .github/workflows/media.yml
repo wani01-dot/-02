@@ -7,7 +7,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [collect, backfill, manual]
+        options: [collect, backfill, manual, radio, flyer]
         default: collect
       url:
         description: "手動追加する元記事URL"
@@ -26,6 +26,9 @@ on:
         type: string
       category:
         description: "記事分類（省略可）"
+        type: string
+      reviewed_entry:
+        description: "ラジオ・フライヤーの確認済みJSON（README参照）"
         type: string
       permitted_thumbnail:
         description: "利用許可を確認済みのHTTPSサムネイル（省略可）"
@@ -64,6 +67,7 @@ jobs:
           SOURCE: ${{ inputs.source }}
           PERFORMERS: ${{ inputs.performers }}
           CATEGORY: ${{ inputs.category }}
+          REVIEWED_ENTRY: ${{ inputs.reviewed_entry }}
           THUMBNAIL: ${{ inputs.permitted_thumbnail }}
         run: |
           python - <<'PY'
@@ -72,6 +76,16 @@ jobs:
           import sys
           mode = os.environ["MODE"]
           cmd = [sys.executable, "media_catalog.py"]
+          if mode in {"radio", "flyer"}:
+              from pathlib import Path
+              from tempfile import TemporaryDirectory
+
+              with TemporaryDirectory() as folder:
+                  path = Path(folder) / "reviewed.json"
+                  path.write_text(os.environ["REVIEWED_ENTRY"], encoding="utf-8")
+                  subprocess.run([sys.executable, "supplemental_catalog.py", mode,
+                                  "--input", str(path)], check=True)
+              sys.exit()
           if mode == "manual":
               cmd += ["add"]
               for field in ("url", "title", "date", "source"):
@@ -86,13 +100,16 @@ jobs:
               if mode == "backfill":
                   cmd += ["--backfill"]
           subprocess.run(cmd, check=True)
+          if mode != "manual":
+              subprocess.run([sys.executable, "supplemental_catalog.py",
+                              "backfill" if mode == "backfill" else "collect"], check=True)
           PY
 
       - name: Save media entries
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add media_events.json
+          git add media_events.json radio_events.json flyer_events.json
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update media catalog'
           for attempt in 1 2 3; do

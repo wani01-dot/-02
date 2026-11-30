@@ -1,0 +1,127 @@
+"""Run the mobile calendar and image export checks using the local Chromium binary."""
+import shutil
+import unittest
+from datetime import datetime, timezone
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+
+try:
+    from playwright.sync_api import expect, sync_playwright
+except ImportError:
+    sync_playwright = None
+
+CHROMIUM = shutil.which("chromium")
+ROOT = Path(__file__).resolve().parent
+DAY = "2026-11-30"
+EVENT = {"date": DAY, "title": "画像テスト公演", "venue": "劇場", "startTime": "18:00",
+         "source": "theater", "sourceUrl": "https://example.jp/show", "performerId": "pyuto",
+         "trackedPerformers": ["pyuto", "nansui"], "performersText": ["ピュート", "軟水"]}
+RADIO = {"id": "station|episode|放送", "title": "深夜ラジオ特番", "station": "試験局", "kind": "放送",
+         "airAt": DAY + "T02:10:00+09:00", "performers": ["pyuto"], "cast": ["ピュート"],
+         "sourceUrl": "https://example.jp/station", "listenUrl": "https://example.jp/listen"}
+FLYER = {"eventUrl": EVENT["sourceUrl"], "sourceUrl": "https://example.jp/press", "publisher": "試験劇場",
+         "imageUrl": "https://example.jp/flyer.png", "permission": "許可済み",
+         "title": EVENT["title"], "date": DAY, "venue": EVENT["venue"],
+         "startTime": EVENT["startTime"], "performers": ["pyuto"]}
+
+
+class QuietServer(SimpleHTTPRequestHandler):
+    def __init__(self, *args):
+        super().__init__(*args, directory=ROOT)
+
+    def log_message(self, *_):
+        pass
+
+
+@unittest.skipUnless(CHROMIUM and sync_playwright, "Local Chromium and Playwright required")
+class CalendarBrowserTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), QuietServer)
+        Thread(target=cls.server.serve_forever, daemon=True).start()
+        cls.playwright = sync_playwright().start()
+        cls.browser = cls.playwright.chromium.launch(headless=True, executable_path=CHROMIUM)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close()
+        cls.playwright.stop()
+        cls.server.shutdown()
+        cls.server.server_close()
+
+    def page(self, width, height):
+        page = self.browser.new_page(viewport={"width": width, "height": height}, is_mobile=True, has_touch=True)
+        self.addCleanup(page.close)
+        page.clock.set_fixed_time(datetime(2026, 11, 30, 4, 0, tzinfo=timezone.utc))
+        heavy = [{**EVENT, "title": f"長い公演名の折り返し確認 {chr(0x3042 + i)} " + "全タイトルを省略せず掲載" * 3,
+                  "startTime": f"{9+i // 4:02}:{i%4 * 15:02}", "venue": "長い会場名の表示確認"}
+                 for i in range(28)]
+        page.route("**/events.json*", lambda r: r.fulfill(json={"events": [EVENT, *heavy]}))
+        for name in ("discovered_events", "theater_events", "manual_events", "archive_events"):
+            page.route(f"**/{name}.json*", lambda r: r.fulfill(json=[]))
+        page.route("**/radio_events.json", lambda r: r.fulfill(json=[RADIO]))
+        page.route("**/flyer_events.json", lambda r: r.fulfill(json=[FLYER, {**FLYER,
+                   "imageUrl": "https://example.jp/missing.png"}]))
+        page.route("https://example.jp/flyer.png", lambda r: r.fulfill(
+            content_type="image/svg+xml", body='<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300"/>'))
+        page.route("https://example.jp/missing.png", lambda r: r.fulfill(status=404))
+        page.goto(f"http://127.0.0.1:{self.server.server_port}/", wait_until="networkidle")
+        return page
+
+    def test_mobile_calendar_fit_for_five_and_six_weeks(self):
+        for width, height in [(320, 568), (375, 667), (390, 844), (430, 932)]:
+            with self.subTest(width=width):
+                page = self.page(width, height)
+                expect(page.locator("#calendarGrid .day-cell")).to_have_count(42)
+                self.assertLessEqual(page.locator("#calendarGrid").evaluate(
+                                         "el => el.getBoundingClientRect().bottom"), height)
+                self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width + 1)
+                page.locator("#prevMonth").click()
+                expect(page.locator("#calendarGrid .day-cell")).to_have_count(35)
+                self.assertLessEqual(page.locator("#calendarGrid").evaluate(
+                    "el => el.getBoundingClientRect().bottom"), height)
+                page.get_by_role("button", name="今日", exact=True).click()
+                expect(page.locator("#calendarGrid .selected")).to_have_attribute("data-date", DAY)
+
+    def test_radio_flyer_search_and_large_png(self):
+        page = self.page(390, 844)
+        expect(page.locator('#daySection .event-row').first).to_contain_text("深夜ラジオ特番")
+        page.get_by_label("カレンダーの表示対象").select_option("radio")
+        page.get_by_role("button", name="深夜ラジオ特番", exact=False).click()
+        expect(page.locator("#sheet")).to_contain_text("02:10")
+        expect(page.get_by_role("link", name="放送・聴取ページ")).to_have_attribute("href", RADIO["listenUrl"])
+        page.locator("#sheetClose").click()
+        page.get_by_label("カレンダーの表示対象").select_option("live")
+        expect(page.locator("#daySection")).not_to_contain_text("深夜ラジオ特番")
+        page.get_by_role("button", name="全期間検索").click()
+        page.get_by_role("searchbox").fill("画像テスト公演")
+        page.get_by_role("button", name="検索", exact=True).click()
+        page.locator("#searchResults").get_by_role("button", name="画像テスト公演", exact=False).click()
+        expect(page.locator("#eventFlyers a")).to_have_count(2)
+        expect(page.get_by_role("button", name="フライヤーを拡大")).to_have_count(1)
+        page.get_by_role("button", name="フライヤーを拡大").click()
+        expect(page.locator("#flyerZoom img")).to_be_visible()
+        page.locator("#flyerZoom [data-close]").click()
+        page.locator("#sheetClose").click()
+        page.get_by_role("searchbox").fill("ラジオ 試験局")
+        page.get_by_role("button", name="検索", exact=True).click()
+        expect(page.locator("#searchResults")).to_contain_text("深夜ラジオ特番")
+        page.get_by_role("button", name="メニュー").click()
+        page.get_by_role("button", name="今週の3組").click()
+        expect(page.locator("#weeklyPreview img")).to_be_visible(timeout=10000)
+        with page.expect_download() as download:
+            page.get_by_role("link", name="PNG保存").click()
+        blob = Path(download.value.path()).read_bytes()
+        self.assertEqual(blob[:8], b"\x89PNG\r\n\x1a\n")
+        width, height = (int.from_bytes(blob[i:i+4], "big") for i in (16, 20))
+        self.assertGreater(width, 1100)
+        self.assertGreater(height, 2400)
+        page.get_by_label("軟水", exact=True).uncheck()
+        page.get_by_label("ピュート", exact=True).uncheck()
+        page.get_by_role("button", name="プレビュー").click()
+        expect(page.locator("#weeklyPreview img")).to_be_visible()
+        expect(page.locator("#weeklyStatus")).to_contain_text("2520")
+        page.locator("#weeklyDialog [data-close]").click()
+        page.locator("#monthlyCalendarMode").click()
+        expect(page.locator("#monthlyListView")).to_contain_text("深夜ラジオ特番")

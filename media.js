@@ -74,7 +74,7 @@
       credits.append(badge);
     }
     const actions = node("div", "", "media-card-actions");
-    const source = node("a", "元記事を開く ↗");
+    const source = node("a", row.category === "フライヤー" ? "掲載元を開く ↗" : "元記事を開く ↗");
     source.href = row.url;
     source.target = "_blank";
     source.rel = "noopener noreferrer";
@@ -132,7 +132,7 @@
       results.replaceChildren(...matches.map(row => card(row, actors, update)));
     }
 
-    const categories = [...new Set(articles.map(row => row.category))].sort();
+    const categories = [...new Set(["フライヤー", ...articles.map(row => row.category)])].sort();
     const years = [...new Set(articles.map(row => row.date.slice(0, 4)))].sort().reverse();
     const decades = [...new Set(years.map(year => year.slice(0, 3) + "0"))];
     const savedLabel = node("label", "お気に入りのみ");
@@ -162,10 +162,24 @@
       request = fetch("media_events.json", {cache: "no-store"}).then(response => {
         if (!response.ok) throw Error(response.status);
         return response.json();
-      }).then(data => {
+      }).then(async data => {
+        const flyers = await window.WaraiExtras.catalog("flyer_events.json").catch(() => []);
+        const grouped = new Map();
+        for (const row of flyers) {
+          const url = publicUrl(row.sourceUrl, true);
+          if (!url || !row.permission || !Array.isArray(row.performers)) continue;
+          const prior = grouped.get(url);
+          if (prior) {
+            prior.performers = [...new Set([...prior.performers, ...row.performers])];
+          } else {
+            grouped.set(url, {url, title: row.title, source: row.publisher, date: row.date,
+              performers: row.performers, thumbnail: row.imageUrl, category: "フライヤー"});
+          }
+        }
         articles = Array.isArray(data) ? data.filter(row =>
           row && publicUrl(row.url) && typeof row.title === "string" &&
           typeof row.date === "string" && Array.isArray(row.performers)) : [];
+        articles.push(...grouped.values());
       }).catch(() => {}).finally(() => { request = null; render(); });
     }
     render();

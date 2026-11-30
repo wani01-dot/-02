@@ -102,3 +102,11 @@ python scraper.py
 
 劇場公式サイトの過去情報は `python theater_archive.py --limit-per-theater 125` で追加収集できます。robots.txt が案内するサイトマップとニュース・公演レポート一覧から記事を探索し、記事本文の出演者情報と公開日を照合します。アーカイブには、レポート内で開催日・開演時刻・公演名・出演者を一つの公演に紐付けられたものを追加します。このコマンドの追加分には新着通知用の情報を記録しません。
 `python archive_ticket_sources.py` はTIGETとTicketDiveの公開検索・掲載ページから、確認できた過去公演だけをアーカイブに追加します。チケットサイトの過去ページが公開検索に出ない場合は、既存の履歴をそのまま維持します。
+
+### ラジオ・フライヤーの追加
+
+「Collect and manage media」の `radio` または `flyer` を管理者が手動実行し、`reviewed_entry` に確認済みのJSONを入力します。公演の5分取得と分離し、3時間ごとのメディア取得時に公開ラジオ情報と画像ライセンスを確認します。`backfill` は過去分の調査に使えます。
+
+- ラジオの必須項目は `episodeId`（放送元の固定ID）、`title`、`station`、`cast`（出演者名の配列）、`kind`（放送／再放送／アーカイブ公開）、`airAt`、`sourceUrl` です。`appearance`、`endAt`、`listenUrl`、`listenUntil` を追加できます。日本の深夜表記は `YYYY-MM-DD 25:30` の形式で入力できます。放送日時が決まっていない音声配信は、公開後にメディアとして登録します。
+- フライヤーの必須項目は `title`、`date`、`startTime`、`venue`、`performers`（既存の出演者IDの配列）、`publisher`、`eventUrl`、`sourceUrl`、`imageUrl`、`permission`、`permissionUrl` です。画像の表示・埋め込み条件を確認し、必要なクレジットは `credit` に記載してください。同じ公演の2枚目以降は別の画像URLで追加できます。
+- ラジオの取得元は `supplemental_sources.json` に登録します。放送元公式ページの `BroadcastEvent`、公開RSS、公式ページから案内される同一サイトのRSSを使います。RSSの公開日は放送日時として扱いません。

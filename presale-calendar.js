@@ -151,7 +151,8 @@
       ${row("会場",e.venue)}${row("出演者",names)}${row("販売方式",e.label)}
       ${row("受付開始",`${dateKey(e.start)} ${timeText(e.start)}`)}
       ${e.end?row("受付終了",`${dateKey(e.end)} ${timeText(e.end)}`):""}
-      ${url?`<a class="presale-detail-link" href="${escape(url)}" target="_blank" rel="noopener noreferrer">チケット情報を見る ↗</a>`:""}`;
+      ${url?`<a class="presale-detail-link" href="${escape(url)}" target="_blank" rel="noopener noreferrer">チケット情報を見る ↗</a>`:""}<div id="presaleFlyers"></div>`;
+    window.WaraiExtras.renderFlyers(panel.querySelector("#presaleFlyers"), {...e, trackedPerformers: e.performerIds, records: [{sourceUrl: e.url}]});
     panel.hidden=false;
   }
   function render() {
@@ -206,6 +207,7 @@
       }));
       const events=results.filter(r=>r.status==="fulfilled").flatMap(r=>r.value);
       entries=unique(events.flatMap(normalize));
+      document.dispatchEvent(new Event("warai:weekly-data"));
       if(!events.length)document.getElementById("presaleRows").innerHTML='<p class="presale-empty">公演データを取得できませんでした。</p>';
       else render();
     }catch(error){console.error("Presale load failed",error);}
@@ -255,5 +257,6 @@
   document.head.appendChild(style);
   ensureView();
   document.addEventListener("warai:presale-open",render);
+  window.WaraiSaleEntries = () => entries;
   load();
 })();
