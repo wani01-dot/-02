@@ -70,7 +70,7 @@ def field(text, label, end_labels):
     return clean(m.group(1)) if m else ''
 
 
-def parse_event(url, soup):
+def parse_event(url, soup, *, min_date=None, max_date=None):
     # Text separated by newlines to avoid mixing performers with ticket prices.
     lines = [clean(s) for s in soup.stripped_strings]
     title = ''
@@ -86,7 +86,9 @@ def parse_event(url, soup):
     if not m or not title:
         return []
     when = date(*map(int, m.groups()))
-    if when < date.today() - timedelta(days=3) or when > date.today() + timedelta(days=400):
+    lower = min_date or date.today() - timedelta(days=3)
+    upper = max_date or date.today() + timedelta(days=400)
+    if not lower <= when <= upper:
         return []
     # Only accept a single-date event; multiple-day listings need separate sessions.
     header = flat.split('TICKET INFO', 1)[0]

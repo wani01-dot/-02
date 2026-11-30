@@ -12,6 +12,7 @@ import urllib.robotparser
 from pathlib import Path
 from html.parser import HTMLParser
 
+from notification_dedup import normalized_title, performer_ids
 from performer_matching import cast_matches, normalized_name
 
 BASE = "https://hashigo-live.com"
@@ -71,6 +72,45 @@ def add_record(records, row):
     if not combined.get("sourceUrl"):
         combined["sourceUrl"] = row.get("sourceUrl") or combined.get("url") or ""
     records[key] = combined
+
+
+def merge_title(value):
+    value = re.sub(r"^\s*\d{1,2}:\d{2}\s*開演\s*", "", value)
+    return normalized_title(re.sub(r"※[^※]*料金.*$", "", value))
+
+
+def merge_venue(row):
+    venue = re.sub(r"[（(][^()（）]+[都道府県][）)]$", "", row.get("venue") or "")
+    return normalized_name(venue)
+
+
+def add_confirmed_record(records, row):
+    """Keep separate sessions and venues while retaining corroborating source URLs."""
+    if not row.get("startTime"):
+        add_record(records, row)
+        return
+    matches = []
+    for key, prior in records.items():
+        if (prior["date"] != row["date"] or prior.get("startTime") != row["startTime"]
+                or merge_title(prior["title"]) != merge_title(row["title"])
+                or not performer_ids(prior) & performer_ids(row)):
+            continue
+        venues = {merge_venue(prior), merge_venue(row)} - {""}
+        sources = {prior.get("source"), row.get("source")}
+        same_fany = sources <= {"fany", "FANYオンラインチケット"}
+        report = "theater_report" in sources
+        if len(venues) <= 1 and (all(merge_venue(item) for item in (prior, row))
+                                  or same_fany or report):
+            matches.append(key)
+    if len(matches) == 1:
+        prior = records[matches[0]]
+        url = row.get("sourceUrl")
+        if url and url not in {prior.get("url"), prior.get("sourceUrl")}:
+            refs = list(dict.fromkeys([*prior.get("additionalSourceUrls", []), url]))
+            records[matches[0]] = {**prior, "additionalSourceUrls": refs,
+                                   "trackedPerformers": sorted(performer_ids(prior) | performer_ids(row))}
+    elif not matches:
+        add_record(records, row)
 
 
 def collect_history(records, today, ref):
@@ -222,13 +262,18 @@ def main():
     parser.add_argument("--hashigo", action="store_true", help="Fetch public listings only if robots permits it")
     args = parser.parse_args()
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
-    records = {}
-    for row in json.loads(PATH.read_text(encoding="utf-8")):
-        add_record(records, row)
-    collect_history(records, today, args.history_ref)
-    collect_saved_catalogs(records, today)
+    existing = json.loads(PATH.read_text(encoding="utf-8"))
+    records = {identity(row): row for row in existing}
+    incoming = {}
+    collect_history(incoming, today, args.history_ref)
+    collect_saved_catalogs(incoming, today)
     if args.hashigo:
-        collect_hashigo(records, today)
+        collect_hashigo(incoming, today)
+    for row in incoming.values():
+        if identity(row) in records:
+            add_record(records, row)
+        else:
+            add_confirmed_record(records, row)
     temp = PATH.with_suffix(".tmp")
     temp.write_text(json.dumps(sorted(records.values(),key=lambda r:(r["date"],r["startTime"],r["title"])),ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     temp.replace(PATH)
