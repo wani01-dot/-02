@@ -149,8 +149,8 @@ def markup_rows(html, program, page):
 
 def collect_channel(public, program, *, backfill):
     start = channel_url(program)
-    queue = deque([(start, "html")])
-    visited, rows = set(), {}
+    queue = deque([(start, "html"), (f'{ROOT}/rss/{program["id"]}', "rss")])
+    visited, rows, failures = set(), {}, []
     limit = 650 if backfill else 20
     while queue and len(visited) < limit:
         url, kind = queue.popleft()
@@ -185,8 +185,12 @@ def collect_channel(public, program, *, backfill):
                     merged.update(airAt=old["airAt"], kind=old["kind"])
                 rows[row["id"]] = merged
         except (requests.RequestException, ValueError, TypeError, ElementTree.ParseError) as error:
-            print(f'{program["name"]} {url}: {error}', flush=True)
-    report(f'{program["name"]}: {len(rows)} episodes; {len(visited)} public pages/feeds')
+            detail = f"{urlsplit(url).path}: {error}"
+            failures.append(detail)
+            print(f'{program["name"]} {detail}', flush=True)
+    details = " / ".join(failures[:2]) if not rows else ""
+    report(f'{program["name"]}: {len(rows)} episodes; {len(visited)} public pages/feeds'
+           + (f"; {details}" if details else ""))
     return list(rows.values())
 
 
@@ -203,7 +207,7 @@ def report(line):
 def collect(backfill=False):
     programs = json.loads(PROGRAMS.read_text(encoding="utf-8"))
     try:
-        public = PublicSource(ROOT)
+        public = PublicSource(ROOT, allow_missing_robots=True)
     except (requests.RequestException, ValueError) as error:
         for program in programs:
             report(f'{program["name"]} {channel_url(program)}: 0; robots.txt: {error}')
