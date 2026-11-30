@@ -41,7 +41,8 @@ class DigestTest(unittest.TestCase):
         texts = [item["text"] for item in bubble["body"]["contents"] if item["type"] == "text"]
         buttons = [item["action"] for item in bubble["footer"]["contents"]]
         self.assertEqual(message["type"], "flex")
-        self.assertIn("新着 502 公演", message["altText"])
+        self.assertEqual(message["altText"], "🔴めぞん501件・🟡ピュート1件・🔵軟水1件")
+        self.assertEqual(bubble["header"]["contents"][1]["text"], "新着 502 公演")
         self.assertEqual(texts[1], upcoming["title"])
         self.assertIn("発売間近 11/25 10:00（先行）", texts)
         self.assertIn("販売中", texts)
@@ -52,6 +53,32 @@ class DigestTest(unittest.TestCase):
         self.assertEqual([button["uri"].split("=")[-1] for button in buttons],
                          ["maison", "pyuto", "nansui", "all"])
         self.assertLess(len(json.dumps(bubble, ensure_ascii=False).encode()), 30_000)
+
+    def test_preview_and_header_for_one_two_and_three_acts(self):
+        for ticket_events, alt, header in [
+            ([event("単独")], "🔴めぞん 1公演追加", ["🔴 めぞん 1件"]),
+            ([event("別の公演", "nansui"), event("単独")], "🔴めぞん1件・🔵軟水1件",
+             ["🔴 めぞん 1件", "🔵 軟水 1件"]),
+            ([event("黄色の公演", "pyuto"), event("赤色の公演"), event("青色の公演", "nansui")],
+             "🔴めぞん1件・🟡ピュート1件・🔵軟水1件", ["🔴 めぞん 1件", "🟡 ピュート 1件", "🔵 軟水 1件"]),
+        ]:
+            with self.subTest(alt=alt):
+                message = line.build_line_digest(ticket_events, [], [])
+                self.assertEqual(message["altText"], alt)
+                bubble = message["contents"]
+                self.assertEqual(bubble["header"]["backgroundColor"], "#123744")
+                self.assertEqual([item["text"] for item in bubble["header"]["contents"][1:]],
+                                 [f"新着 {len(ticket_events)} 公演", *header])
+                self.assertEqual(len(bubble["footer"]["contents"]), 4)
+
+    def test_individual_cast_and_multiple_records_for_one_joint_show(self):
+        cast = [event("共演公演", "", performersText="MC：吉野おいなり君／竹内智也"),
+                event("共演公演", "nansui", performersText=["つるまる"]),
+                event("共演公演", "maison")]
+        message = line.build_line_digest(cast, [], [])
+        self.assertEqual(message["altText"], "🔴めぞん1件・🟡ピュート1件・🔵軟水1件")
+        self.assertEqual([item["text"] for item in message["contents"]["header"]["contents"][1:]],
+                         ["新着 1 公演", "🔴 めぞん 1件", "🟡 ピュート 1件", "🔵 軟水 1件"])
 
     def test_sale_fallback_and_empty_digest(self):
         now = datetime(2026, 11, 24, 10, tzinfo=line.JST)
@@ -113,7 +140,9 @@ class DigestTest(unittest.TestCase):
                     post.assert_called_once()
                     messages = post.call_args.kwargs["json"]["messages"]
                     self.assertEqual(len(messages), 1)
-                    self.assertIn(f"新着 {expected_count} 公演", messages[0]["altText"])
+                    self.assertEqual(messages[0]["contents"]["header"]["contents"][1]["text"],
+                                     f"新着 {expected_count} 公演")
+                    self.assertTrue(messages[0]["altText"].startswith("🔴めぞん"))
                     for path in histories:
                         self.assertIn("existing", Path(path).read_text(encoding="utf-8"))
                     self.assertIn(line.stable_notification_key(tickets[0]),

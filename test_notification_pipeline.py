@@ -260,7 +260,8 @@ class DeliveryTest(unittest.TestCase):
         events = [show(title=f"新着 {i}") for i in range(502)]
         key = self.box.stage(self.box.add(events))
         payload = self.box.batches[key]["message"]
-        self.assertIn("502 公演", payload["altText"])
+        self.assertIn("502公演追加", payload["altText"])
+        self.assertEqual(payload["contents"]["header"]["contents"][1]["text"], "新着 502 公演")
         self.assertEqual(sum(r["inDigestDetails"] for r in self.box.records.values()), 6)
         self.assertLess(len(json.dumps(payload["contents"], ensure_ascii=False).encode()), 30_000)
 
