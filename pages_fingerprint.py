@@ -7,7 +7,7 @@ from pathlib import Path
 PUBLIC_DATA = {
     "archive_events.json", "media_events.json", "events.json", "discovered_events.json", "theater_events.json",
     "manual_events.json", "performers.json", "stream_events.json", "external_stream_events.json",
-    "x_accounts.json", "x_posts.json", "radio_events.json", "flyer_events.json",
+    "x_accounts.json", "x_posts.json", "radio_events.json", "flyer_events.json", "radio-programs.json",
 }
 PUBLIC_EXTENSIONS = {".css", ".html", ".ico", ".js", ".png", ".svg", ".webp", ".woff2"}
 

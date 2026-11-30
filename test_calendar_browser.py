@@ -84,6 +84,75 @@ class CalendarBrowserTest(unittest.TestCase):
                 page.get_by_role("button", name="今日", exact=True).click()
                 expect(page.locator("#calendarGrid .selected")).to_have_attribute("data-date", DAY)
 
+    def test_height_only_resize_during_scroll_never_changes_cell_height(self):
+        for width, height in [(320, 568), (375, 667), (390, 844), (430, 932)]:
+            with self.subTest(width=width):
+                page = self.page(width, height)
+                def heights():
+                    return page.locator("#calendarGrid .day-cell").evaluate_all(
+                        "els => els.map(el => el.getBoundingClientRect().height)")
+                for cells in (42, 35):
+                    expect(page.locator("#calendarGrid .day-cell")).to_have_count(cells)
+                    before = heights()
+                    self.assertEqual(len(set(before)), 1)
+                    page.evaluate("window.scrollTo(0, 300)")
+                    page.set_viewport_size({"width": width, "height": height + 95})
+                    expect(page.locator("#calendarGrid .day-cell")).to_have_count(cells)
+                    self.assertEqual(heights(), before)
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(heights(), before)
+                    page.locator("#prevMonth").click()
+                before = heights()
+                page.set_viewport_size({"width": 550, "height": 470})
+                page.wait_for_function("document.documentElement.clientWidth === 550")
+                self.assertNotEqual(heights(), before)
+
+    def test_program_forecast_and_direct_links_and_independent_flyers(self):
+        page = self.page(390, 844)
+        fixture = {
+            "id": "standfm|aaaaaaaaaaaaaaaaaaaaaaaa", "channelId": "6360a978b4418c968d7c6600",
+            "airAt": DAY + "T12:45:00+09:00", "publishedAt": DAY + "T12:45:00+09:00",
+            "title": "ラジオディア提供回", "program": "ラジオディア", "station": "stand.fm",
+            "performers": ["maison", "nansui", "pyuto"], "cast": ["ピュート竹内", "軟水つるまる", "めぞん吉野"],
+            "kind": "アーカイブ公開", "listenUrl": "https://stand.fm/episodes/" + "a" * 24,
+            "sourceUrl": "https://stand.fm/episodes/" + "a" * 24,
+            "channelUrl": "https://stand.fm/channels/6360a978b4418c968d7c6600",
+        }
+        page.route("**/radio_events.json", lambda r: r.fulfill(json=[fixture]))
+        link_only = {**FLYER, "title": "独立リンク型公演", "date": "2024-03-01",
+                     "imageUrl": "https://example.jp/unlicensed.png", "linkOnly": True}
+        page.route("**/flyer_events.json", lambda r: r.fulfill(json=[FLYER, link_only]))
+        page.reload(wait_until="networkidle")
+        page.get_by_label("カレンダーの表示対象").select_option("radio")
+        lunar = page.locator("#daySection").get_by_role("button", name="ラジオディア提供回", exact=False)
+        expect(lunar).to_have_count(1)
+        expect(lunar).to_contain_text("配信済み")
+        lunar.click()
+        expect(page.locator("#sheet").get_by_role("link", name="stand.fmで聴く")).to_have_attribute("href", fixture["listenUrl"])
+        expect(page.locator("#sheet").get_by_role("link", name="チャンネル全体")).to_have_attribute("href", fixture["channelUrl"])
+        page.locator("#sheetClose").click()
+        page.get_by_role("button", name="全期間検索").click()
+        page.get_by_role("searchbox").fill("ラジオディア 提供回")
+        page.get_by_role("button", name="検索", exact=True).click()
+        expect(page.locator("#searchResults").get_by_role("link", name="stand.fmで聴く")).to_have_attribute("href", fixture["listenUrl"])
+        page.get_by_role("button", name="メニュー").click()
+        page.get_by_role("button", name="ラジオ番組一覧").click()
+        expect(page.locator("#programDirectory .radio-program")).to_have_count(4)
+        expect(page.locator("#programDirectory")).to_contain_text("毎週水曜日 23:00")
+        page.locator("#programDirectory [data-close]").click()
+        page.get_by_role("button", name="メニュー").click()
+        page.get_by_role("button", name="フライヤーアーカイブ").click()
+        gallery = page.locator("#flyerArchive")
+        expect(gallery.get_by_role("status")).to_have_text("2件（画像 1・リンクのみ 1）")
+        gallery.get_by_role("button", name="画像テスト公演のフライヤーを拡大").click()
+        expect(page.locator("#flyerZoom img")).to_be_visible()
+        self.assertTrue(page.locator("html").evaluate("el => el.classList.contains('warai-gallery-open')"))
+        page.locator("#flyerZoom [data-close]").click()
+        gallery.get_by_label("年", exact=True).select_option("2024")
+        gallery.get_by_role("searchbox").fill("独立")
+        expect(gallery.get_by_role("status")).to_have_text("1件（画像 0・リンクのみ 1）")
+        expect(gallery.locator("img")).to_have_count(0)
+
     def test_radio_flyer_search_and_large_png(self):
         page = self.page(390, 844)
         expect(page.locator('#daySection .event-row').first).to_contain_text("深夜ラジオ特番")

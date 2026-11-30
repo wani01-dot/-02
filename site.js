@@ -1337,16 +1337,24 @@
   }
 
 
+  let calendarWidth = 0;
   function sizeCalendar() {
-    const bounds = calendarGrid.getBoundingClientRect();
-    if (bounds.width) {
-      calendarGrid.style.setProperty("--calendar-top", `${bounds.top + window.scrollY}px`);
-    }
+    const width = document.documentElement.clientWidth;
+    if (!calendarGrid.offsetWidth || calendarWidth === width) return;
+    calendarWidth = width;
+    const probe = document.createElement("div");
+    probe.className = "calendar-viewport-probe";
+    document.body.append(probe);
+    const stableHeight = probe.offsetHeight - parseFloat(getComputedStyle(probe).paddingBottom);
+    probe.remove();
+    const top = Math.max(218, calendarGrid.getBoundingClientRect().top + window.scrollY);
+    calendarGrid.style.setProperty("--calendar-room", `${Math.max(0, stableHeight - top - 12)}px`);
   }
-  const calendarSizing = new ResizeObserver(sizeCalendar);
-  for (const element of [legend, calendarView.querySelector(".month-header"), calendarGrid]) {
-    calendarSizing.observe(element);
-  }
+  window.addEventListener("resize", sizeCalendar);
+  window.screen.orientation?.addEventListener("change", () => {
+    calendarWidth = 0;
+    requestAnimationFrame(sizeCalendar);
+  });
 
   function renderCalendar() {
 
@@ -1823,7 +1831,7 @@
           </h2>
 
           <div class="day-section-count">
-            0件のライブ
+            0件の予定
           </div>
 
         </div>
@@ -1869,7 +1877,7 @@
         </h2>
 
         <div class="day-section-count">
-          ${dayGroups.length}件のライブ
+          ${dayGroups.length}件の予定
         </div>
 
         <div class="selected-label">
@@ -1981,6 +1989,7 @@
     group, allBadges = false
   ) {
 
+    const listenUrl = window.WaraiPrograms.listenLink(group.radio);
     const performerBadges =
       performers
         .filter(
@@ -2014,7 +2023,7 @@
 
 
     return `
-      <button
+      ${listenUrl ? '<div class="radio-list-entry">' : ""}<button
         class="event-row"
         data-event-key="${escapeHtml(
           group.key
@@ -2042,7 +2051,7 @@
           </div>
 
           <div class="event-venue">
-            📍
+            ${group.radio?.status ? escapeHtml(group.radio.status) + " · " : "📍"}
             ${escapeHtml(
               group.venue
               ||
@@ -2056,7 +2065,7 @@
           ›
         </div>
 
-      </button>
+      </button>${listenUrl ? `<a class="radio-listen" target="_blank" rel="noopener noreferrer" href="${escapeHtml(listenUrl)}">stand.fmで聴く ↗</a></div>` : ""}
     `;
   }
 
@@ -2222,10 +2231,12 @@
       ? `<p><a href="${esc(safeArchiveUrl(url))}" target="_blank" rel="noopener noreferrer">${label} ↗</a></p>` : "";
     sheet.innerHTML = `<div class="sheet-handle"></div><button id="sheetClose" class="sheet-close" aria-label="閉じる">×</button>
       <div class="sheet-title">🎙 ${esc(group.title)}</div>
-      <p>${esc(r.kind)}　${esc(group.date)}　${esc(group.startTime)}${r.endAt ? " 〜 " + esc(window.WaraiExtras.japanTime(r.endAt).join(" ")) : ""}</p>
+      <p>${esc(r.status || r.kind)}　${esc(group.date)}　${esc(group.startTime)}${r.endAt ? " 〜 " + esc(window.WaraiExtras.japanTime(r.endAt).join(" ")) : ""}</p>
       <p>${esc(r.station)}　${esc(r.appearance || "")}　${esc(group.performersText.join("／"))}</p>
       ${r.listenUntil ? `<p>聴取期限 ${esc(window.WaraiExtras.japanTime(r.listenUntil).join(" "))}</p>` : ""}
-      ${link(r.listenUrl, "放送・聴取ページ")}${link(r.sourceUrl, "掲載元")}`;
+      ${r.description ? `<p>${esc(r.description)}</p>` : ""}
+      ${r.channelId ? link(window.WaraiPrograms.listenLink(r), "stand.fmで聴く") + link(r.channelUrl, "チャンネル全体") :
+        link(r.listenUrl, "放送・聴取ページ") + link(r.sourceUrl, "掲載元")}`;
     if (!sheetOverlay.classList.contains("open")) lockBodyForSheet();
     sheetOverlay.classList.add("open");
     sheet.scrollTop = 0;
@@ -3744,7 +3755,7 @@
         if (period === "past" && group.date >= today || period === "future" && group.date < today) return false;
         const japaneseDate = group.date.replace(/^(\d{4})-(\d{2})-(\d{2})$/,
           (_, y, m, d) => `${y}年${Number(m)}月${Number(d)}日`);
-        const text = norm([group.radio ? `ラジオ ${group.radio.kind}` : "", group.title, group.venue, group.date, japaneseDate, group.startTime,
+        const text = norm([group.radio ? `ラジオ ${group.radio.kind} ${group.radio.program || ""} ${group.radio.status || ""}` : "", group.title, group.venue, group.date, japaneseDate, group.startTime,
           ...group.trackedPerformers.map(id => getPerformer(id).name), ...group.performersText,
           ...group.records.map(record => record.source)].join(" "));
         return terms.every(term => text.includes(term));

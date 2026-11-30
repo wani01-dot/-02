@@ -12,6 +12,8 @@ CATALOG = Path("radio_events.json")
 
 
 def revision(row):
+    if row.get("publishedAt"):
+        return row["id"] + "|published"
     return "|".join((row["id"], row["airAt"], row.get("previousAirAt", "")))
 
 
@@ -19,6 +21,8 @@ def radio_message(rows):
     def label(row):
         stamp = datetime.fromisoformat(row["airAt"]).strftime("%m/%d %H:%M")
         before = row.get("previousAirAt")
+        if row.get("publishedAt"):
+            return f"🎙 {stamp} 配信済み {row['title']}（{row['program']}）"
         prefix = f"日時変更 {datetime.fromisoformat(before):%m/%d %H:%M} → " if before else ""
         return f"🎙 {prefix}{stamp} {row['title']}（{row['station']}）"
 
@@ -38,11 +42,12 @@ def notify_recent_radio(store, performers, quota, path=CATALOG):
     enabled = {p["id"] for p in performers if p.get("notify") is True}
     try:
         for row in json.loads(path.read_text(encoding="utf-8")):
-            if not row.get("observedAt") or row["kind"] == "アーカイブ公開":
+            if not row.get("observedAt") or row["kind"] == "アーカイブ公開" and not row.get("publishedAt"):
                 continue
             observed = datetime.fromisoformat(row["observedAt"])
             air = datetime.fromisoformat(row["airAt"])
-            if now < air and timedelta(0) <= now - observed <= timedelta(days=2) and enabled & set(row["performers"]):
+            eligible = timedelta(0) <= now - air <= timedelta(days=2) if row.get("publishedAt") else now < air
+            if eligible and timedelta(0) <= now - observed <= timedelta(days=2) and enabled & set(row["performers"]):
                 active[revision(row)] = row
     except (ValueError, TypeError, KeyError) as exc:
         print(f"Radio catalog unavailable: {type(exc).__name__}")
