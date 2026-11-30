@@ -460,6 +460,7 @@
       theaterResult,
       manualResult,
       archiveResult,
+      extrasResult,
     ] = await Promise.allSettled([
 
       fetch(
@@ -484,6 +485,7 @@
       ),
       fetch(`manual_events.json?t=${Date.now()}`, {cache: "no-store"}),
       fetch("archive_events.json", {cache: "no-store"}),
+      window.WaraiExtras.load(),
 
     ]);
 
@@ -687,7 +689,9 @@
         manualData = Array.isArray(d) ? d : (Array.isArray(d.events) ? d.events : []);
       } catch (e) { console.warn("手動予定を読み込めません:", e); }
     }
+    const radio = extrasResult.status === "fulfilled" ? extrasResult.value : [];
     rawEvents = [
+      ...radio,
       ...eventsData,
       ...discoveredData,
       ...theaterData,
@@ -882,6 +886,7 @@
     return prefix>=6 && prefix/short.length>=0.65;
   }
   function samePerformance(a,b) {
+    if (a.radio || b.radio) return Boolean(a.radio && b.radio && a.radio.id === b.radio.id);
     if(a.date!==b.date)return false;
     const at=String(a.startTime||"").replace(/[^0-9]/g, "");
     const bt=String(b.startTime||"").replace(/[^0-9]/g, "");
@@ -891,6 +896,7 @@
     return similarTitle(a.title,b.title);
   }
   function calendarKey(event) {
+    if (event.radio) return "radio|" + event.radio.id;
     return [event.date||"",matchTitle(event.title),String(event.startTime||"").replace(/[^0-9]/g, "")].join("|");
   }
 
@@ -926,6 +932,7 @@
             key,
             {
               key,
+              radio: event.radio,
 
               date:
                 event.date
@@ -1091,10 +1098,13 @@
   }
 
 
+  let calendarContent = "all";
+
   function visibleGroups() {
 
     return groups.filter(
       group => {
+        if (calendarContent === "radio" && !group.radio || calendarContent === "live" && group.radio) return false;
 
         const isVisible =
           group.trackedPerformers
@@ -1264,6 +1274,14 @@
       `;
 
 
+    const filter = document.createElement("select");
+    filter.className = "calendar-content-filter";
+    filter.setAttribute("aria-label", "カレンダーの表示対象");
+    filter.innerHTML = '<option value="all">公演＋ラジオ</option><option value="live">公演のみ</option><option value="radio">ラジオのみ</option>';
+    filter.value = calendarContent;
+    filter.onchange = () => { calendarContent = filter.value; dayExpanded = false; renderCalendar(); renderSelectedDay(); };
+    legend.append(filter);
+
     legend
       .querySelectorAll(
         "[data-performer-filter]"
@@ -1318,6 +1336,17 @@
       );
   }
 
+
+  function sizeCalendar() {
+    const bounds = calendarGrid.getBoundingClientRect();
+    if (bounds.width) {
+      calendarGrid.style.setProperty("--calendar-top", `${bounds.top + window.scrollY}px`);
+    }
+  }
+  const calendarSizing = new ResizeObserver(sizeCalendar);
+  for (const element of [legend, calendarView.querySelector(".month-header"), calendarGrid]) {
+    calendarSizing.observe(element);
+  }
 
   function renderCalendar() {
 
@@ -1374,6 +1403,8 @@
       *
       7;
 
+
+    calendarGrid.style.setProperty("--weeks", totalCells / 7);
 
     const startDate =
       new Date(
@@ -1499,7 +1530,7 @@
 
 
               return `
-                <div
+                <span
                   class="performer-count"
                 >
 
@@ -1521,7 +1552,7 @@
                     ${count}
                   </span>
 
-                </div>
+                </span>
               `;
             }
           )
@@ -1529,7 +1560,7 @@
 
 
       html += `
-        <div
+        <button type="button"
           class="
             day-cell
             ${
@@ -1550,33 +1581,34 @@
           data-date="${key}"
         >
 
-          <div class="day-number">
-            ${date.getDate()}
-          </div>
+          <span class="day-number">
+            ${date.getDate()}${dayData.groups.some(group => group.radio) ? ' <small aria-label="ラジオあり">🎙</small>' : ""}
+          </span>
 
-          <div class="performer-counts">
+          <span class="performer-counts">
             ${countsHtml}
-          </div>
+          </span>
 
           ${
             dayData.groups.length
               ?
               `
-                <div class="day-total">
+                <span class="day-total">
                   ${dayData.groups.length}件
-                </div>
+                </span>
               `
               :
               ""
           }
 
-        </div>
+        </button>
       `;
     }
 
 
     calendarGrid.innerHTML =
       html;
+    sizeCalendar();
 
 
     calendarGrid
@@ -2004,7 +2036,7 @@
         <div class="event-main">
 
           <div class="event-title">
-            ${escapeHtml(
+            ${group.radio ? "🎙 " : ""}${escapeHtml(
               group.title
             )}
           </div>
@@ -2183,9 +2215,27 @@
     return names.join(" / ");
   }
 
+  function openRadioSheet(group) {
+    const r = group.radio;
+    const esc = escapeHtml;
+    const link = (url, label) => safeArchiveUrl(url)
+      ? `<p><a href="${esc(safeArchiveUrl(url))}" target="_blank" rel="noopener noreferrer">${label} ↗</a></p>` : "";
+    sheet.innerHTML = `<div class="sheet-handle"></div><button id="sheetClose" class="sheet-close" aria-label="閉じる">×</button>
+      <div class="sheet-title">🎙 ${esc(group.title)}</div>
+      <p>${esc(r.kind)}　${esc(group.date)}　${esc(group.startTime)}${r.endAt ? " 〜 " + esc(window.WaraiExtras.japanTime(r.endAt).join(" ")) : ""}</p>
+      <p>${esc(r.station)}　${esc(r.appearance || "")}　${esc(group.performersText.join("／"))}</p>
+      ${r.listenUntil ? `<p>聴取期限 ${esc(window.WaraiExtras.japanTime(r.listenUntil).join(" "))}</p>` : ""}
+      ${link(r.listenUrl, "放送・聴取ページ")}${link(r.sourceUrl, "掲載元")}`;
+    if (!sheetOverlay.classList.contains("open")) lockBodyForSheet();
+    sheetOverlay.classList.add("open");
+    sheet.scrollTop = 0;
+    sheet.querySelector("button").onclick = closeSheet;
+  }
+
   function openEventSheet(
     group
   ) {
+    if (group.radio) return openRadioSheet(group);
 
     const wasOpen =
       sheetOverlay
@@ -2491,6 +2541,7 @@
 
       </div>
 
+      <div id="eventFlyers"></div>
       <button
         id="favoriteButton"
         class="
@@ -2516,6 +2567,8 @@
       </button>
     `;
 
+
+    window.WaraiExtras.renderFlyers(sheet.querySelector("#eventFlyers"), group);
 
     if (
       !wasOpen
@@ -3691,7 +3744,7 @@
         if (period === "past" && group.date >= today || period === "future" && group.date < today) return false;
         const japaneseDate = group.date.replace(/^(\d{4})-(\d{2})-(\d{2})$/,
           (_, y, m, d) => `${y}年${Number(m)}月${Number(d)}日`);
-        const text = norm([group.title, group.venue, group.date, japaneseDate, group.startTime,
+        const text = norm([group.radio ? `ラジオ ${group.radio.kind}` : "", group.title, group.venue, group.date, japaneseDate, group.startTime,
           ...group.trackedPerformers.map(id => getPerformer(id).name), ...group.performersText,
           ...group.records.map(record => record.source)].join(" "));
         return terms.every(term => text.includes(term));
@@ -3719,6 +3772,8 @@
     enter: () => showPage("calendar"),
     getMonth: () => new Date(currentMonth),
     getGroups: () => archiveGroups,
+    search: () => { document.getElementById("normalCalendarMode")?.click(); showPage("search"); document.getElementById("searchInput")?.focus(); },
+    closeDrawer,
     getPerformers: () => performers,
     open: key => {
       const group = archiveGroups.find(item => item.key === key);
@@ -4316,7 +4371,7 @@
 
   document
     .querySelectorAll(
-      ".drawer-item"
+      ".drawer-item[data-page]"
     )
     .forEach(
       item => {
@@ -4446,6 +4501,15 @@
     }
   );
 
+
+  document.getElementById("quickSearch").onclick = () => window.WaraiMonthly.search();
+  document.getElementById("calendarToday").onclick = () => {
+    selectedDate = todayInJapan();
+    currentMonth = parseDateKey(selectedDate);
+    dayExpanded = false;
+    renderCalendar();
+    renderSelectedDay();
+  };
 
   loadData();
 

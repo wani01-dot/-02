@@ -84,6 +84,7 @@
 
     </div>
 
+    <button id="quickSearch" type="button" class="menu-button quick-search" aria-label="全期間検索">⌕</button>
     <button
       id="menuButton"
       class="menu-button"
@@ -128,6 +129,7 @@
           ›
         </button>
 
+        <button id="calendarToday" type="button" class="month-button today-button">今日</button>
       </div>
 
       <div class="week-row">
@@ -190,6 +192,7 @@
     </div>
 
     <div class="drawer-menu">
+      <button type="button" id="weeklyOpen" class="drawer-item"><span class="drawer-icon">▤</span>今週の3組</button>
 
       <button
         class="drawer-item active"
@@ -313,6 +316,29 @@
 
 </div>
 
+<dialog id="weeklyDialog" aria-label="今週の3組">
+  <header><h2>今週の3組</h2><button type="button" data-close aria-label="閉じる">×</button></header>
+  <form id="weeklyControls">
+    <div><button type="button" data-week="0">今週</button><button type="button" data-week="1">来週</button></div>
+    <div><label>開始 <input type="date" name="from" required></label><label>終了 <input type="date" name="to" required></label></div>
+    <fieldset><legend>出演者</legend>
+      <label><input type="checkbox" name="actor" value="nansui" checked>軟水</label>
+      <label><input type="checkbox" name="actor" value="maison" checked>めぞん</label>
+      <label><input type="checkbox" name="actor" value="pyuto" checked>ピュート</label>
+    </fieldset>
+    <fieldset><legend>表示</legend>
+      <label><input type="checkbox" name="kind" value="live" checked>通常公演</label>
+      <label><input type="checkbox" name="kind" value="stream" checked>配信</label>
+      <label><input type="checkbox" name="kind" value="sale" checked>チケット発売</label>
+      <label><input type="checkbox" name="kind" value="radio" checked>ラジオ</label>
+    </fieldset>
+    <div><button type="submit">プレビュー</button><a id="weeklyDownload" hidden download="warai-weekly.png">PNG保存</a><button type="button" id="weeklyShare" hidden>画像を共有</button></div>
+  </form>
+  <p id="weeklyStatus" role="status"></p>
+  <div id="weeklyPreview"></div>
+</dialog>
+<dialog id="flyerZoom" aria-label="フライヤー拡大"><button type="button" data-close aria-label="閉じる">×</button><div></div></dialog>
+<script src="calendar-extras.js"></script>
 <script src="site.js"></script>
 
 <script src="stream-calendar.js"></script>

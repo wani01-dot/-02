@@ -19,7 +19,7 @@ from theater_scraper import THEATERS
 
 REPORT_EVENT = re.compile(
     r"(?P<month>\d{1,2})[/／](?P<day>\d{1,2})\s*[(（](?P<weekday>[月火水木金土日])(?:祝)?[)）]\s*"
-    r"(?P<time>\d{1,2}[:：]\d{2})\s*「"
+    r"(?P<time>\d{1,2}[:：]\d{2})\s*[「｢]"
 )
 CAST_LABEL = re.compile(r"^\s*【(?:出演者?|ゲスト|MC)】\s*(.+)")
 PARTS = re.compile(r"第[一二三123][部回]|\d{1,2}:\d{2}")
@@ -28,9 +28,9 @@ PARTS = re.compile(r"第[一二三123][部回]|\d{1,2}:\d{2}")
 def quoted_title(text):
     depth = 1
     for index, char in enumerate(text):
-        if char == "「":
+        if char in "「｢":
             depth += 1
-        elif char == "」":
+        elif char in "」｣":
             depth -= 1
             if depth == 0:
                 return text[:index].strip()

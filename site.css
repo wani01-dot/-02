@@ -1749,3 +1749,53 @@
 .media-credit, .media-new { padding: 2px 6px; border: 2px solid #43718a; border-radius: 6px; font-size: .76rem; }
 .media-new { color: #9e261c; border-color: #d7a29f; margin-left: 5px; }
 .media-controls input { vertical-align: middle; margin-right: 4px; }
+
+/* Compact live calendar and supplemental schedule dialogs. */
+.app { padding-top: calc(4px + env(safe-area-inset-top)); }
+.app .app-header { gap: 6px; padding: 0 4px 4px; }
+.app .brand-logo { width: 34px; height: 34px; flex-basis: 34px; }
+.app .brand-title { font-size: clamp(19px, 5.6vw, 27px); white-space: nowrap; }
+.app .brand-subtitle, .app .legend-help { display: none; }
+.app .menu-button { width: 40px; height: 40px; flex: 0 0 40px; }
+.app .quick-search { font-size: 28px; }
+.app #calendarModeSwitch { gap: 2px; padding: 2px; margin: 0 2px 4px; grid-template-columns: repeat(5,minmax(0,1fr)); }
+.app #calendarModeSwitch .calendar-mode-button { min-height: 35px; padding: 3px 1px !important; font-size: clamp(10px, 3vw, 13px) !important; }
+.app .legend { gap: 3px; min-height: 35px; margin: 0 2px 4px; padding: 2px 3px; align-items: center; }
+.app .legend-item { min-height: 32px; padding: 2px 3px; gap: 2px; }
+.app .legend-dot { width: 14px; height: 14px; flex-basis: 14px; }
+.calendar-content-filter { margin-left: auto; min-height: 32px; max-width: 100%; padding: 0 2px; font-size: 11px; color: #172b3a; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; }
+#calendarView .month-header { grid-template-columns: 35px 1fr 35px 44px; gap: 3px; padding: 0 3px 3px; }
+#calendarView .month-button { width: 35px; height: 34px; }
+#calendarView .today-button { width: 44px; border-radius: 8px; font-size: 12px; }
+#calendarView .month-title { font-size: clamp(19px, 5.5vw, 27px); }
+#calendarView .weekday { padding: 4px 0; }
+#calendarGrid { grid-auto-rows: minmax(min-content, 1fr); }
+#calendarGrid .day-cell { display: block; text-align: left; font: inherit; color: inherit; border: 0; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); border-radius: 0; overflow: visible; min-height: 65px; padding: 3px 2px 12px; }
+#calendarGrid .day-cell.other-month { color: #687385; }
+#calendarGrid .day-number { display: block; min-height: 15px; }
+#calendarGrid .day-number small { font-size: 9px; }
+#calendarGrid .performer-counts { margin-top: 0; }
+#calendarGrid .mini-badge { width: 14px; height: 14px; flex-basis: 14px; }
+@media (max-width: 600px) {
+  #calendarGrid .day-cell { min-height: clamp(57px, calc((100svh - var(--calendar-top, 218px) - 10px - env(safe-area-inset-bottom)) / var(--weeks, 6)), 130px); }
+  .app { padding-left: max(4px, env(safe-area-inset-left)); padding-right: max(4px, env(safe-area-inset-right)); }
+}
+#weeklyDialog, #flyerZoom { width: min(calc(100% - 16px), 900px); max-height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); padding: 12px; border: 0; border-radius: 14px; color: #172b3a; overflow: auto; }
+#weeklyDialog::backdrop, #flyerZoom::backdrop { background: #15243699; }
+#weeklyDialog header { display: flex; justify-content: space-between; align-items: center; }
+#weeklyDialog h2 { margin: 4px 0; font-size: 21px; }
+#weeklyControls { display: grid; gap: 6px; }
+#weeklyControls fieldset, #weeklyControls div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+#weeklyControls fieldset { border: 1px solid #dbe3ea; border-radius: 6px; }
+#weeklyDialog button, #weeklyDownload, #flyerZoom button { appearance: none; min-height: 40px; padding: 5px 9px; border: 1px solid #ccd7e2; background: #f5f7fa; border-radius: 7px; color: #172b3a; }
+#weeklyPreview { overflow: auto; }
+#weeklyPreview img { display: block; width: max(100%, 690px); height: auto; }
+.flyer-list { display: grid; gap: 8px; margin: 10px 0; }
+.flyer-list figure { margin: 0; }
+.flyer-list button { border: 0; background: none; padding: 0; }
+.flyer-list img, #flyerZoom img { display: block; max-width: 100%; max-height: 72dvh; object-fit: contain; }
+#calendarGrid .day-cell { padding-bottom: 4px; }
+#calendarGrid .performer-counts { padding-right: 3px; }
+#calendarGrid .mini-badge { width: 12px; height: 12px; flex-basis: 12px; }
+#calendarGrid .day-total { font-size: 8px; font-variant-numeric: tabular-nums; }
+#calendarGrid .day-cell:focus-visible { outline: 2px solid #2472a8; outline-offset: -2px; }
