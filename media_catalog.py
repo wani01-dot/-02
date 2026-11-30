@@ -3,6 +3,7 @@ import argparse
 import json
 import re
 import time
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -14,7 +15,7 @@ from xml.etree import ElementTree
 import requests
 from bs4 import BeautifulSoup
 
-from performer_matching import OFFICIAL_PROFILES, normalized_name
+from performer_matching import OFFICIAL_PROFILES, cast_matches, normalized_name
 from theater_scraper import THEATERS
 
 CATALOG = Path("media_events.json")
@@ -51,14 +52,6 @@ def canonical_url(value):
     query = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
              if not k.lower().startswith("utm_") and k.lower() not in {"fbclid", "gclid"}]
     return urlunsplit((parts.scheme, parts.netloc.lower(), parts.path or "/", urlencode(sorted(query)), ""))
-
-
-def actors_in_title(title, comedy_source):
-    text = normalized_name(title)
-    if not comedy_source and not re.search("芸人|よしもと|漫才|お笑い|公演|対談|ライブ|劇場", title):
-        return []
-    return [pid for pid, name in ACTS.items()
-            if any(normalized_name(alias) in text for alias in [name, *OFFICIAL_PROFILES[pid][1]])]
 
 
 def category_for(title):
@@ -125,62 +118,152 @@ class PublicSource:
             return data.decode("utf-8")
 
     def get(self, url):
-        if urlsplit(url).netloc != urlsplit(self.origin).netloc or not self.robots.can_fetch(AGENT, url):
+        if not same_origin(self.origin, url) or not self.robots.can_fetch(AGENT, url):
             raise ValueError("robots.txt disallows collection")
         time.sleep(self.delay)
         return self.request(url)
 
 
-def parse_theater(text, page_url, source, *, recent=False):
+THEATER_PATH = re.compile(r"/20(?:2[0-9])/((?:0[1-9]|1[0-2]))/[^/]+\.html$")
+CAST_TEXT = re.compile(r"(?:^|【)(?:出演者?|ゲスト|MC)(?:】|[:：])\s*(.+)", re.I)
+COMEDY_CONTEXT = re.compile(r"芸人|吉本|よしもと|漫才|お笑い|公演|対談|ライブ|劇場|コント")
+REFERENCE_SUFFIX = r"(?=$|[\s、。！？!?:：・／/×&＆「」『』【】（）()〈〉]|さん|くん|選手|ら|が|の|と|も|に|を|は|で|休演|出演|単独|新ネタ|ライブ|インタビュー)"
+
+
+def body_actors(title, blocks, *, official=False):
+    text = " ".join([title, *blocks])
+    if not official and not COMEDY_CONTEXT.search(text):
+        return []
+    ids = set()
+    for block in blocks:
+        if match := CAST_TEXT.search(block):
+            ids.update(pid for pid, name in ACTS.items()
+                       if cast_matches(match[1], {"id": pid, "name": name}))
+    for pid, name in ACTS.items():
+        # A short personal stage name needs the act attached or a labelled cast field.
+        aliases = [alias for alias in OFFICIAL_PROFILES[pid][1]
+                   if alias not in {"つるまる", "竹内智也", "原一刻", "大川内聡"}]
+        for line in [title, *blocks]:
+            normalized = normalized_name(line)
+            if any(normalized_name(alias) in normalized for alias in aliases):
+                ids.add(pid)
+            # Preserve Japanese word boundaries before normalizing width and kana.
+            line = unicodedata.normalize("NFKC", line)
+            line = re.sub(r"メゾン", "めぞん", line)
+            if not re.search(r"(?:^|[\s、。・／/×&＆「『【（(〈：:]|新ネタ)"
+                             + re.escape(name) + REFERENCE_SUFFIX, line):
+                continue
+            if pid != "nansui":
+                ids.add(pid)
+                continue
+            if re.search(r"硬水|水道|飲料|ミネラル|軟水器|軟水化", line):
+                continue
+            if official or re.search(r"(?:コンビ|芸人)(?:の)?[「『]?軟水|[「『]軟水[」』]", line):
+                ids.add(pid)
+    return sorted(ids)
+
+
+def theater_listing(text, page_url):
     soup = BeautifulSoup(text, "html.parser")
-    rows = []
+    rows = {}
     next_page = None
     for link in soup.select("main a[href]"):
         target = urljoin(page_url, link["href"])
         if urlsplit(target).netloc != urlsplit(page_url).netloc:
             continue
         label = " ".join(link.stripped_strings)
-        if re.fullmatch(r"次の\d+件", label) and urlsplit(target).path == "/news/":
+        if re.fullmatch(r"次の\d+件", label) and urlsplit(target).path == urlsplit(page_url).path:
             next_page = target
-            continue
-        match = NEWS_DATE.match(label)
-        if not match or not re.search(r"/\d{4}/\d{2}/[^/]+\.html$", urlsplit(target).path):
-            continue
-        title = match[4]
-        ids = actors_in_title(title, True)
-        if not ids:
-            continue
-        try:
-            published = date(*map(int, match.groups()[:3])).isoformat()
-            rows.append(article(target, title, published, source, ids, recent=recent))
-        except ValueError:
-            continue
+        elif THEATER_PATH.fullmatch(urlsplit(target).path) and NEWS_DATE.match(label):
+            rows[target] = label
     return rows, next_page
 
 
-def verify_theater_title(public, row, *, recent=False):
-    soup = BeautifulSoup(public.get(row["url"]), "html.parser")
-    heading = soup.select_one("main h2")
-    title = heading.get_text(" ", strip=True) if heading else ""
-    if not title:
+def theater_detail(text, url, source, *, recent=False):
+    soup = BeautifulSoup(text, "html.parser")
+    detail = soup.select_one("main .sec-news-detail, main .sec-reports-detail")
+    if not detail or not detail.h2:
         return None
-    ids = actors_in_title(title, True)
+    stamp = detail.select_one(".year")
+    month = detail.select_one(".monthday")
+    if not stamp or not month:
+        return None
+    match = re.fullmatch(r"(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日",
+                         stamp.get_text(strip=True) + month.get_text(strip=True))
+    if not match:
+        return None
+    title = detail.h2.get_text(" ", strip=True)
+    blocks = [line for block in detail.select("p, li")
+              for line in block.get_text("\n", strip=True).splitlines()]
+    ids = body_actors(title, blocks, official=True)
     if not ids:
         return None
-    return article(row["url"], title, row["date"], row["source"], ids, recent=recent)
+    published = date(*map(int, match.groups())).isoformat()
+    category = "レポート" if "sec-reports-detail" in detail.get("class", []) else None
+    return detail, article(url, title, published, source, ids, category, recent=recent)
 
 
-def parse_feed(text, source, *, recent=False):
+def sitemap_links(public):
+    """Use same-origin sitemaps advertised by robots, never sitemap lastmod as publication."""
+    queue = public.robots.site_maps() or []
+    seen = set()
+    links = set()
+    while queue and len(seen) < 8:
+        url = queue.pop(0)
+        if url in seen or not same_origin(public.origin, url):
+            continue
+        seen.add(url)
+        xml = public.get(url)
+        if "<!DOCTYPE" in xml.upper() or "<!ENTITY" in xml.upper():
+            raise ValueError("Unexpected XML entity")
+        root = ElementTree.fromstring(xml)
+        if root.tag.endswith("sitemapindex"):
+            queue.extend(x.text for x in root.findall("./{*}sitemap/{*}loc") if x.text)
+        else:
+            links.update(x.text for x in root.findall("./{*}url/{*}loc")
+                         if x.text and same_origin(public.origin, x.text)
+                         and THEATER_PATH.fullmatch(urlsplit(x.text).path))
+    return sorted(links)
+
+
+def same_origin(base, url):
+    left, right = urlsplit(base), urlsplit(url)
+    return (left.scheme, left.netloc) == (right.scheme, right.netloc)
+
+
+def parse_feed(text, source, *, recent=False, public=None):
     if "<!DOCTYPE" in text.upper() or "<!ENTITY" in text.upper():
         raise ValueError("Unexpected XML entity")
     root = ElementTree.fromstring(text)
     rows = []
+    detail_budget = 12
     for node in root.findall(".//item") + root.findall(".//{*}entry"):
         title = BeautifulSoup(node.findtext("{*}title") or "", "html.parser").get_text(" ", strip=True)
         link = node.find("{*}link")
         raw_date = node.findtext("{*}pubDate") or node.findtext("{*}published") or node.findtext("{*}date")
-        ids = actors_in_title(title, source in {"お笑いナタリー", "FANY Magazine"})
-        if link is None or not raw_date or not ids:
+        summaries = [node.findtext("{*}" + field) or ""
+                     for field in ("description", "summary", "encoded", "content")]
+        blocks = [line for fragment in summaries
+                  for line in BeautifulSoup(fragment, "html.parser").get_text("\n", strip=True).splitlines()]
+        comedy_publisher = source in {"お笑いナタリー", "FANY Magazine"}
+        ids = body_actors(title, blocks, official=comedy_publisher)
+        if link is None or not raw_date:
+            continue
+        target = link.get("href") or link.text or ""
+        if (not ids and public and detail_budget and same_origin(public.origin, target)
+                and (comedy_publisher or COMEDY_CONTEXT.search(" ".join([title, *blocks])))):
+            detail_budget -= 1
+            try:
+                page = BeautifulSoup(public.get(target), "html.parser")
+                body = page.select_one("article [itemprop=articleBody], article .entry-content, main article")
+                if body:
+                    for irrelevant in body.select("nav, aside, footer, header, script, style"):
+                        irrelevant.decompose()
+                    blocks = [p.get_text(" ", strip=True) for p in body.select("p")]
+                    ids = body_actors(title, blocks, official=False)
+            except (requests.RequestException, ValueError, UnicodeError) as error:
+                print(f"{source}: linked article validation: {type(error).__name__}", flush=True)
+        if not ids:
             continue
         try:
             try:
@@ -189,7 +272,7 @@ def parse_feed(text, source, *, recent=False):
                 stamp = datetime.fromisoformat(raw_date)
             if stamp.tzinfo:
                 stamp = stamp.astimezone(JST)
-            rows.append(article(link.get("href") or link.text, title, stamp.date().isoformat(),
+            rows.append(article(target, title, stamp.date().isoformat(),
                                 source, ids, recent=recent))
         except (TypeError, ValueError):
             continue
@@ -202,7 +285,7 @@ def collect(source, url, kind, pages, recent):
         public = PublicSource(url)
         with public.session:
             if kind == "rss":
-                return parse_feed(public.get(url), source, recent=recent)
+                return parse_feed(public.get(url), source, recent=recent, public=public)
             if kind == "discover":
                 page = BeautifulSoup(public.get(url), "html.parser")
                 for tag in page.select('link[rel="alternate"][href][type]'):
@@ -210,7 +293,7 @@ def collect(source, url, kind, pages, recent):
                         continue
                     feed_url = urljoin(url, tag["href"])
                     if urlsplit(feed_url).netloc == urlsplit(url).netloc:
-                        rows.extend(parse_feed(public.get(feed_url), source, recent=recent))
+                        rows.extend(parse_feed(public.get(feed_url), source, recent=recent, public=public))
                         break
                 if not rows:
                     print(f"{source}: 対象記事を確認できませんでした", flush=True)
@@ -220,12 +303,12 @@ def collect(source, url, kind, pages, recent):
                 if not url or url in seen:
                     break
                 seen.add(url)
-                page_rows, url = parse_theater(public.get(url), url, source, recent=recent)
-                for row in page_rows:
+                page_rows, url = theater_listing(public.get(url), url)
+                for target in page_rows:
                     try:
-                        verified = verify_theater_title(public, row, recent=recent)
+                        verified = theater_detail(public.get(target), target, source, recent=recent)
                         if verified:
-                            rows.append(verified)
+                            rows.append(verified[1])
                     except (requests.RequestException, ValueError, UnicodeError) as error:
                         print(f"{source}: article validation: {type(error).__name__}", flush=True)
             print(f"{source}: {len(seen)} pages, {len(rows)} articles", flush=True)
@@ -234,16 +317,37 @@ def collect(source, url, kind, pages, recent):
     return rows
 
 
+def theater_story(row):
+    if row["source"].endswith("・劇場公式") and urlsplit(row["url"]).hostname.endswith(".yoshimoto.co.jp"):
+        return row["date"], normalized_name(row["title"]), row["category"]
+    return None
+
+
 def merge(existing, incoming):
     records = {canonical_url(row["url"]): row for row in existing}
+    mirrors = {story: key for key, row in records.items() if (story := theater_story(row))}
     for row in incoming:
-        key = canonical_url(row["url"])
+        url = canonical_url(row["url"])
+        story = theater_story(row)
+        key = url if url in records else mirrors.get(story, url)
         if key in records:
             prior = records[key]
-            records[key] = {**prior, "performers": sorted(set(prior["performers"] + row["performers"]))}
+            updated = {**prior, "performers": sorted(set(prior["performers"] + row["performers"]))}
+            if url != key:
+                updated["additionalSourceUrls"] = list(dict.fromkeys(
+                    [*prior.get("additionalSourceUrls", []), url]))
+            records[key] = updated
         else:
             records[key] = row
+            if story:
+                mirrors[story] = key
     return sorted(records.values(), key=lambda row: (row["date"], row["url"]), reverse=True)
+
+
+def write_catalog(path, rows):
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temp.replace(path)
 
 
 def main():
@@ -272,9 +376,7 @@ def main():
             outputs = [pool.submit(collect, *job, args.pages, not args.backfill) for job in jobs]
             rows = [row for result in outputs for row in result.result()]
     result = merge(existing, rows)
-    temp = CATALOG.with_suffix(".tmp")
-    temp.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    temp.replace(CATALOG)
+    write_catalog(CATALOG, result)
     print(f"Media catalog: {len(result)} articles (+{len(result) - len(existing)})")
 
 
