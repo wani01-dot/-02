@@ -192,6 +192,9 @@ def collect_channel(public, program, *, backfill):
 
 def report(line):
     print(line, flush=True)
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        escaped = line.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+        print("::notice title=stand.fm::" + escaped, flush=True)
     if path := os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(path, "a", encoding="utf-8") as handle:
             handle.write(f"- {line}\n")
