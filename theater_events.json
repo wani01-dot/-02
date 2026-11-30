@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-11-30T10:16:50.987425+00:00",
+  "syncedAt": "2026-11-30T10:22:01.365174+00:00",
   "events": [
     {
       "performerId": "pyuto",
@@ -11997,6 +11997,42 @@
       "theaterSourceKey": "theater|shibuya|nansui|2027-01-07|17:00|渋谷kiwami極liveプラス＋新春sp",
       "firstSeenAt": "2026-11-28T06:20:51.373590+00:00",
       "newUntil": "2026-11-30T06:20:51.373590+00:00"
+    },
+    {
+      "performerId": "pyuto",
+      "trackedPerformers": [
+        "pyuto"
+      ],
+      "officialEventId": "23798",
+      "date": "2026-12-03",
+      "openTime": "18:45",
+      "startTime": "19:00",
+      "endTime": "20:15",
+      "title": "ウォシュレッツvol．34",
+      "venue": "神保町よしもと漫才劇場",
+      "source": "theater",
+      "sourceUrl": "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/?id=23798",
+      "theaterId": "jimbocho",
+      "theaterName": "神保町",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/23087/58976",
+      "streamingUrl": "",
+      "ticketStatus": "",
+      "ticketNotice": "各組が新ネタを1本ずつ披露し、最後は全員でエチュードコーナーをお届け！\r\n\r\n■チケット■\r\n全席指定\r\n\r\n〇一般販売：11/14 (土) 10:00\r\n\r\n\r\n■変更履歴■\r\n[追加]\r\nピュート(11/30)",
+      "ticketOptions": [],
+      "salePeriods": [],
+      "performersText": [
+        "[企画ライブ]スーパーサイズ・ミー",
+        "／おミュータンツ",
+        "／ピュート／定点計画"
+      ],
+      "publishedVia": "theater",
+      "hasStreaming": false,
+      "streamingPrice": "",
+      "advancePrice": "\\1,500",
+      "doorPrice": "\\2,000",
+      "theaterSourceKey": "theater|jimbocho|pyuto|2026-12-03|19:00|ウォシュレッツvol．34",
+      "firstSeenAt": "2026-11-30T10:20:55.877737+00:00",
+      "newUntil": "2026-12-02T10:20:55.877737+00:00"
     }
   ]
 }
