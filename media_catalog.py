@@ -88,13 +88,18 @@ def article(url, title, published, source, performers, category=None, thumbnail=
 
 
 class PublicSource:
-    def __init__(self, url):
+    def __init__(self, url, *, allow_missing_robots=False):
         p = urlsplit(url)
         self.origin = f"{p.scheme}://{p.netloc}"
         base = self.origin + "/robots.txt"
         self.session = requests.Session()
         try:
             body = self.request(base)
+        except requests.HTTPError as error:
+            if not (allow_missing_robots and error.response is not None and error.response.status_code == 404):
+                self.session.close()
+                raise
+            body = ""
         except Exception:
             self.session.close()
             raise

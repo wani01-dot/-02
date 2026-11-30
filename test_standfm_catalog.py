@@ -43,7 +43,8 @@ class StandFMTest(TestCase):
             return f'<rss xmlns:atom="urn:atom"><channel>{item}{f"<atom:link rel=\"next\" href=\"{next_url}\"/>" if next_url else ""}</channel></rss>'
         public = Mock()
         public.get.side_effect = {endpoint: f'<link rel="alternate" type="application/rss+xml" href="{feed}"><a href="{A}">同じ回</a>',
-                                  feed: rss(A, next_page), next_page: rss(B), A: ""}.__getitem__
+                                  feed: rss(A, next_page), next_page: rss(B), A: "",
+                                  "https://stand.fm/rss/" + program["id"]: rss(A)}.__getitem__
         rows = collect_channel(public, program, backfill=True)
         self.assertEqual({row["listenUrl"] for row in rows}, {A, B})
 
@@ -70,6 +71,22 @@ class StandFMTest(TestCase):
             notify_recent_radio(store, performers, quota, path)
             post.assert_called_once()
             self.assertEqual(post.call_args.args[0]["contents"]["body"]["contents"][0]["action"]["uri"], B)
+
+    def test_only_missing_robots_is_accepted_for_standfm(self):
+        import requests
+        from media_catalog import PublicSource
+
+        for status in (403, 404, 503):
+            response = requests.Response()
+            response.status_code = status
+            error = requests.HTTPError(response=response)
+            with patch.object(PublicSource, "request", side_effect=error):
+                if status == 404:
+                    with PublicSource("https://stand.fm", allow_missing_robots=True).session:
+                        pass
+                else:
+                    with self.assertRaises(requests.HTTPError):
+                        PublicSource("https://stand.fm", allow_missing_robots=True)
 
     def test_independent_link_flyer_excludes_unrelated_picture(self):
         src = "https://example.jp/notice"
