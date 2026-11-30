@@ -110,3 +110,7 @@ python scraper.py
 - ラジオの必須項目は `episodeId`（放送元の固定ID）、`title`、`station`、`cast`（出演者名の配列）、`kind`（放送／再放送／アーカイブ公開）、`airAt`、`sourceUrl` です。`appearance`、`endAt`、`listenUrl`、`listenUntil` を追加できます。日本の深夜表記は `YYYY-MM-DD 25:30` の形式で入力できます。放送日時が決まっていない音声配信は、公開後にメディアとして登録します。
 - フライヤーの必須項目は `title`、`date`、`startTime`、`venue`、`performers`（既存の出演者IDの配列）、`publisher`、`eventUrl`、`sourceUrl`、`imageUrl`、`permission`、`permissionUrl` です。画像の表示・埋め込み条件を確認し、必要なクレジットは `credit` に記載してください。同じ公演の2枚目以降は別の画像URLで追加できます。
 - ラジオの取得元は `supplemental_sources.json` に登録します。放送元公式ページの `BroadcastEvent`、公開RSS、公式ページから案内される同一サイトのRSSを使います。RSSの公開日は放送日時として扱いません。
+
+- stand.fmの固定チャンネル、更新曜日・時刻は `radio-programs.json` で管理します。曜日は日曜が0、時刻は日本時間です。番組の個別変更は `exceptions` に日付をキーとして追加し、`status` に「休止」または「延期」、移動先が確定した場合は `airAt` に時刻付きISO表記を指定します。自動の更新予定は掲載のみでLINE通知の対象外です。
+- `python supplemental_catalog.py standfm` で4チャンネルを確認できます。チャンネルページから案内された公開RSS、エピソード、次ページをたどります。初回取り込みは通知せず、その後に取得した新着エピソードの公開だけを通知します。
+- 独立フライヤーを手動追加する場合、`eventUrl`、`startTime`、`venue` は省略できます。画像利用の確認ができない場合は `linkOnly: true` を指定してください。画像URLを登録してもページ上では読み込まず、告知元へのリンクを掲載します。

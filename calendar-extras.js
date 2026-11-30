@@ -17,7 +17,7 @@
     } catch { return ""; }
   };
   const venueKey = value => normalize(String(value || "").replace(/[（(](?:東京都|大阪府|京都府|北海道|[^()（）]+県)[）)]$/, ""));
-  let flyers = [];
+  let flyers = [], programs = [];
 
   async function catalog(path) {
     const response = await fetch(path, {cache: "no-store"});
@@ -27,12 +27,15 @@
   }
 
   async function load() {
-    const [radio, images] = await Promise.all([
+    const [radio, images, rules] = await Promise.all([
       catalog("radio_events.json").catch(() => []),
       catalog("flyer_events.json").catch(() => []),
+      catalog("radio-programs.json").catch(() => []),
     ]);
     flyers = images;
-    return radio.flatMap(row => {
+    programs = rules;
+    return window.WaraiPrograms.combine(programs, radio).flatMap(row => {
+      if (row.publishedAt) row = {...row, status: "配信済み"};
       if (!row.id || !Array.isArray(row.performers) || !Number.isFinite(Date.parse(row.airAt))) return [];
       const [date, startTime] = japanTime(row.airAt);
       return [{date, startTime, title: row.title, venue: row.station, source: row.station,
@@ -42,7 +45,8 @@
   }
 
   function sameFlyer(row, group) {
-    const official = group.records.some(record => hostUrl(record.sourceUrl) === hostUrl(row.eventUrl));
+    const eventUrl = hostUrl(row.eventUrl);
+    const official = eventUrl && group.records.some(record => hostUrl(record.sourceUrl) === eventUrl);
     return row.date === group.date && row.startTime === group.startTime &&
       (official || normalize(row.title) === normalize(group.title)) &&
       venueKey(row.venue) === venueKey(group.venue) &&
@@ -100,7 +104,15 @@
     }
   }
 
-  window.WaraiExtras = {load, japanTime, renderFlyers, catalog};
+  window.WaraiExtras = {load, japanTime, renderFlyers, catalog, flyers: () => flyers};
+  const directory = document.getElementById("programDirectory");
+  directory.querySelector("[data-close]").onclick = () => directory.close();
+  document.getElementById("programsOpen").onclick = () => {
+    window.WaraiMonthly.closeDrawer();
+    window.WaraiPrograms.renderProgramDirectory(directory.querySelector("section"), programs,
+      window.WaraiMonthly.getPerformers());
+    directory.showModal();
+  };
   const dialog = document.getElementById("weeklyDialog");
   const form = document.getElementById("weeklyControls");
   const preview = document.getElementById("weeklyPreview");
@@ -132,7 +144,7 @@
     const api = window.WaraiMonthly;
     const regular = api.getGroups().map(group => ({title: group.title, date: group.date,
       time: group.startTime, venue: group.venue, ids: group.trackedPerformers,
-      kind: group.radio ? "radio" : group.records.every(r => r.category === "stream") ? "stream" : "live"}));
+      radio: group.radio, kind: group.radio ? "radio" : group.records.every(r => r.category === "stream") ? "stream" : "live"}));
     const streams = (window.WaraiStreamEntries?.() || []).map(row => ({title: row.title,
       date: row.date || row.streamStart?.slice(0, 10), time: row.startTime || row.streamStart?.slice(11, 16),
       venue: row.venue || row.source, ids: row.performerIds || row.trackedPerformers || [row.performerId], kind: "stream"}));
@@ -191,7 +203,7 @@
         const cells = dates.map(date => (date < from || date > to ? [] : lookup.get(dateKey(date) + "|" + actor.id) || [])
           .map(row => {
             measure.font = font(15, 700);
-            const title = wrap(measure, labels[row.kind] + row.title, column - 16);
+            const title = wrap(measure, labels[row.kind] + row.title + (row.radio?.status ? " ／ " + row.radio.status : ""), column - 16);
             measure.font = font(13);
             const venue = wrap(measure, row.venue, column - 16);
             return {time: row.time || "時刻未定", title, venue,
@@ -255,6 +267,8 @@
   async function render() {
     const attempt = ++generation;
     download.hidden = share.hidden = true;
+    const links = document.getElementById("weeklyListen");
+    links.replaceChildren();
     const from = day(form.elements.from.value);
     const to = day(form.elements.to.value);
     const people = selected("actor");
@@ -268,7 +282,19 @@
     }
     status.textContent = "画像を生成中…";
     try {
-      const canvas = drawImage(from, to, actors, schedule().filter(row => kinds.has(row.kind)));
+      const entries = schedule().filter(row => kinds.has(row.kind));
+      for (const row of entries.filter(row => row.date >= dateKey(from) && row.date <= dateKey(to) &&
+        row.ids.some(id => people.has(id)))) {
+        const url = window.WaraiPrograms.listenLink(row.radio);
+        if (!url) continue;
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = `${row.date} ${row.time} ${row.title} ${row.radio.status || ""} · stand.fmで聴く ↗`;
+        links.append(link);
+      }
+      const canvas = drawImage(from, to, actors, entries);
       const png = await new Promise(resolve => {
         const fallback = setTimeout(() => {
           try {

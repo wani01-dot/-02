@@ -1777,7 +1777,8 @@
 #calendarGrid .performer-counts { margin-top: 0; }
 #calendarGrid .mini-badge { width: 14px; height: 14px; flex-basis: 14px; }
 @media (max-width: 600px) {
-  #calendarGrid .day-cell { min-height: clamp(57px, calc((100svh - var(--calendar-top, 218px) - 10px - env(safe-area-inset-bottom)) / var(--weeks, 6)), 130px); }
+  #calendarGrid { grid-auto-rows: clamp(57px, calc(var(--calendar-room, 345px) / var(--weeks, 6)), 130px); }
+  #calendarGrid .day-cell { min-height: 0; }
   .app { padding-left: max(4px, env(safe-area-inset-left)); padding-right: max(4px, env(safe-area-inset-right)); }
 }
 #weeklyDialog, #flyerZoom { width: min(calc(100% - 16px), 900px); max-height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); padding: 12px; border: 0; border-radius: 14px; color: #172b3a; overflow: auto; }
@@ -1799,3 +1800,27 @@
 #calendarGrid .mini-badge { width: 12px; height: 12px; flex-basis: 12px; }
 #calendarGrid .day-total { font-size: 8px; font-variant-numeric: tabular-nums; }
 #calendarGrid .day-cell:focus-visible { outline: 2px solid #2472a8; outline-offset: -2px; }
+
+.calendar-viewport-probe { position: fixed; inset: 0 auto auto 0; width: 0; height: 100vh; height: 100svh; padding-bottom: env(safe-area-inset-bottom); visibility: hidden; pointer-events: none; }
+.radio-listen { display: inline-flex; align-items: center; min-height: 34px; color: #235a8e; font-weight: 700; font-size: 12px; padding: 4px 10px; }
+#weeklyListen { display: grid; gap: 8px; margin-top: 12px; }
+#weeklyListen a, .radio-program a { color: #235a8e; font-size: 14px; }
+#programDirectory, #flyerArchive { width: min(calc(100% - 14px), 1000px); max-height: 90svh; overflow: auto; border: 0; border-radius: 12px; background: white; color: #172b3a; }
+#programDirectory::backdrop, #flyerArchive::backdrop { background: #15243699; }
+#programDirectory header, #flyerArchive header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#programDirectory h2, #flyerArchive h2 { font-size: 18px; }
+#programDirectory [data-close], #flyerArchive [data-close], #flyerZoom [data-close] { position: sticky; top: 0; z-index: 2; min-width: 44px; min-height: 44px; color: #152436; background: white; border: 1px solid #cad6e2; border-radius: 8px; }
+.radio-program { padding: 10px 2px; border-bottom: 1px solid #e0e6ee; }
+.radio-program h3, .radio-program p { margin: 3px 0; }
+html.warai-gallery-open, html.warai-gallery-open body { overflow: hidden; overscroll-behavior: none; }
+#flyerArchive, #flyerZoom { overscroll-behavior: contain; }
+.flyer-gallery { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+@media (min-width: 650px) { .flyer-gallery { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (min-width: 920px) { .flyer-gallery { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+.flyer-card { min-width: 0; display: flex; flex-direction: column; gap: 5px; padding: 7px; border: 1px solid #e2e7ee; border-radius: 8px; overflow-wrap: anywhere; }
+.flyer-card h3 { font-size: 14px; line-height: 1.4; margin: 2px 0; }
+.flyer-card p, .flyer-card a { font-size: 12px; margin: 0; }
+.flyer-card button { color: inherit; background: #f5f7fa; border: 1px solid #e2e7ee; border-radius: 5px; min-height: 34px; padding: 3px; }
+.flyer-card img { display: block; width: 100%; height: auto; max-height: 280px; object-fit: contain; }
+.flyer-placeholder { background: #f1f4f8; color: #58667a; padding: 10px; }
+.flyer-filters input { width: 100%; font-size: 16px; }

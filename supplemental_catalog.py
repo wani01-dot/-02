@@ -14,6 +14,7 @@ from bs4 import BeautifulSoup
 
 from media_catalog import ACTS, CATALOG, JST, PublicSource, article, body_actors, canonical_url, merge, same_origin, write_catalog
 from performer_matching import cast_matches
+import standfm_catalog
 
 RADIO = Path("radio_events.json")
 FLYERS = Path("flyer_events.json")
@@ -87,22 +88,50 @@ def radio_record(row):
 def flyer_record(row):
     ids = row.get("performers", [])
     permission = row.get("permission", "").strip()
+    link_only = row.get("linkOnly") is True
+    start = row.get("startTime", "").strip()
     if (not isinstance(ids, list) or not ids or set(ids) - ACTS.keys()
-            or not row["title"].strip() or not row["venue"].strip() or not row["publisher"].strip()
-            or not permission or not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", row["startTime"])):
-        raise ValueError("Confirmed event identity and embedding permission required")
+            or not row["title"].strip() or not row["publisher"].strip()
+            or not (link_only or permission and row.get("imageUrl") and row.get("permissionUrl"))
+            or start and not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", start)):
+        raise ValueError("Confirmed flyer details or embedding permission required")
     day = date.fromisoformat(row["date"])
     if day.year < 2020:
         raise ValueError("Event precedes catalog range")
-    return {**({"credit": row["credit"].strip()} if row.get("credit") else {}),
-            **{field: row[field].strip() for field in ("title", "venue", "publisher", "startTime")},
-            "date": day.isoformat(), "performers": sorted(set(ids)), "permission": permission,
-            **{field: https(row[field]) for field in ("eventUrl", "sourceUrl", "imageUrl", "permissionUrl")}}
+    result = {"title": row["title"].strip(), "venue": row.get("venue", "").strip(), "publisher": row["publisher"].strip(),
+              "startTime": start, "date": day.isoformat(), "performers": sorted(set(ids)),
+              "sourceUrl": https(row["sourceUrl"]), "linkOnly": link_only,
+              "acquiredAt": row.get("acquiredAt") or datetime.now(JST).date().isoformat()}
+    if row.get("dateEnd"):
+        end = date.fromisoformat(row["dateEnd"])
+        if end < day:
+            raise ValueError("Event end precedes start")
+        result["dateEnd"] = end.isoformat()
+    for field in ("eventUrl", "imageUrl"):
+        if row.get(field):
+            result[field] = https(row[field])
+    if not link_only:
+        result.update(permission=permission, permissionUrl=https(row["permissionUrl"]))
+        if row.get("credit"):
+            result["credit"] = row["credit"].strip()
+    return result
 
 
 def merge_radio(existing, incoming, now, *, backfill):
     rows = {row["id"]: row for row in existing}
+    known_channels = {row.get("channelId") for row in existing if row.get("publishedAt")}
     for row in incoming:
+        if row.get("channelId"):
+            prior = rows.get(row["id"], {})
+            if prior.get("castConfirmed") and not row.get("castConfirmed"):
+                row = {**row, "performers": prior["performers"], "cast": prior["cast"], "castConfirmed": True}
+            if prior.get("publishedAt") and not row.get("publishedAt"):
+                continue
+            fresh = row.get("publishedAt") and timedelta(0) <= now - timestamp(row["publishedAt"]) <= timedelta(days=2)
+            if not backfill and fresh and not prior.get("publishedAt") and row["channelId"] in known_channels:
+                row = {**row, "observedAt": now.isoformat()}
+            rows[row["id"]] = {**prior, **row}
+            continue
         key = row["id"]
         stamp = timestamp(row["airAt"])
         old = rows.get(key)
@@ -126,12 +155,15 @@ def merge_radio(existing, incoming, now, *, backfill):
 def merge_flyers(existing, incoming):
     def key(row):
         return (row["date"], row["startTime"], name_key(row["title"]),
-                name_key(row["venue"]), row["imageUrl"])
+                name_key(row.get("venue", "")), row.get("imageUrl") or row["sourceUrl"])
 
     rows = {key(row): row for row in existing}
     for row in incoming:
-        rows.setdefault(key(row), row)
-    return sorted(rows.values(), key=lambda row: (row["date"], row["eventUrl"], row["imageUrl"]))
+        identity = key(row)
+        previous = rows.get(identity)
+        if previous is None or previous.get("linkOnly") and not row.get("linkOnly"):
+            rows[identity] = {**(previous or {}), **row}
+    return sorted(rows.values(), key=lambda row: (row["date"], row["sourceUrl"], row.get("imageUrl", "")))
 
 
 def structured(page):
@@ -345,11 +377,40 @@ def flyer_sources(backfill):
                "venue": venue, "performers": sorted(ids), "publisher": publisher}
 
 
+def independent_flyers(page, source, publisher):
+    for node in structured(page):
+        if not any(kind == "Event" or kind.endswith("Event") for kind in list_value(node.get("@type"))
+                   if isinstance(kind, str)):
+            continue
+        for image in list_value(node.get("image")):
+            if not isinstance(image, dict) or not re.search(
+                    r"告知画像|フライヤー|ポスター|flyer|poster",
+                    str(image.get("caption") or image.get("name") or ""), re.I):
+                continue
+            try:
+                start = timestamp(node["startDate"])
+                location = node.get("location") or {}
+                ids = people(schema_cast(node))
+                licensed = permitted_license(image.get("license")) and bool(image.get("creditText"))
+                yield flyer_record({"title": node["name"], "date": start.date().isoformat(),
+                    "startTime": start.strftime("%H:%M"), "venue": location.get("name") or "",
+                    "performers": ids, "publisher": publisher, "sourceUrl": source,
+                    "imageUrl": image["contentUrl"], "linkOnly": not licensed,
+                    "permission": "公式掲載の画像ライセンス" if licensed else "",
+                    "permissionUrl": image.get("license"), "credit": image.get("creditText")})
+            except FAILURES:
+                continue
+
+
 def collect_flyers(explicit, backfill):
     rows = []
     sessions = {}
     try:
-        for event in [*explicit, *flyer_sources(backfill)]:
+        articles = [dict(sourceUrl=row["url"], publisher=row["source"]) for row in read(CATALOG)
+                    if row["source"].endswith("・劇場公式") and re.search(r"開催|公演|チケット", row["title"])]
+        offset = int(datetime.now(JST).timestamp()) // 10800 % max(len(articles), 1)
+        editorial = (articles[offset:] + articles[:offset])[:12 if backfill else 3]
+        for event in [*explicit, *flyer_sources(backfill), *editorial]:
             url = event["sourceUrl"]
             origin = urlsplit(url).netloc
             try:
@@ -358,7 +419,10 @@ def collect_flyers(explicit, backfill):
                     sessions[origin] = PublicSource(url)
                 public = sessions[origin]
                 if public:
-                    rows.extend(licensed_flyers(public.get(url), event))
+                    page = public.get(url)
+                    if "eventUrl" in event:
+                        rows.extend(licensed_flyers(page, event))
+                    rows.extend(independent_flyers(page, url, event["publisher"]))
             except FAILURES as error:
                 print(f"{origin}: flyer {type(error).__name__}")
     finally:
@@ -370,7 +434,7 @@ def collect_flyers(explicit, backfill):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("collect", "backfill", "radio", "flyer"))
+    parser.add_argument("mode", choices=("collect", "backfill", "standfm", "radio", "flyer"))
     parser.add_argument("--input", type=Path, help="Reviewed JSON object for a manual addition")
     args = parser.parse_args()
     media, radio, flyers = [], [], []
@@ -382,10 +446,13 @@ def main():
             radio = [radio_record(row)]
         else:
             flyers = [flyer_record(row)]
+    elif args.mode == "standfm":
+        radio = standfm_catalog.collect()
     else:
         config = read(SOURCES)
         radio, media = collect_radio(config["radio"], recent=args.mode == "collect")
         flyers = collect_flyers(config["flyers"], args.mode == "backfill")
+        radio.extend(standfm_catalog.collect(backfill=args.mode == "backfill"))
     for path, rows in (
         (RADIO, merge_radio(read(RADIO), radio, datetime.now(JST), backfill=args.mode in {"backfill", "flyer"})),
         (FLYERS, merge_flyers(read(FLYERS), flyers)),

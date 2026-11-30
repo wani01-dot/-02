@@ -1,8 +1,14 @@
 name: Collect and manage media
 
 on:
+  push:
+    branches: [main]
+    paths: [radio-programs.json, standfm_catalog.py]
   schedule:
     - cron: "17 */3 * * *"
+    - cron: "10 3 * * 1"
+    - cron: "10 14 * * 3"
+    - cron: "10 9 * * 4,5"
   workflow_dispatch:
     inputs:
       mode:
@@ -45,7 +51,7 @@ jobs:
   collect:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: ${{ inputs.mode == 'backfill' && 60 || 15 }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,6 +66,8 @@ jobs:
 
       - name: Collect media without LINE credentials
         env:
+          TRIGGER: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
           MODE: ${{ inputs.mode }}
           URL: ${{ inputs.url }}
           TITLE: ${{ inputs.title }}
@@ -75,6 +83,9 @@ jobs:
           import subprocess
           import sys
           mode = os.environ["MODE"]
+          if os.environ["TRIGGER"] == "push" or os.environ["SCHEDULE"] and os.environ["SCHEDULE"] != "17 */3 * * *":
+              subprocess.run([sys.executable, "supplemental_catalog.py", "standfm"], check=True)
+              sys.exit()
           cmd = [sys.executable, "media_catalog.py"]
           if mode in {"radio", "flyer"}:
               from pathlib import Path

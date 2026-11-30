@@ -42,11 +42,12 @@
           <time class="monthly-date" datetime="${date}" data-weekday="${weekday}">${day} ${weekdays[weekday]}</time>
           <div>${events.map(group => {
             const cast = performers.filter(p => group.trackedPerformers.includes(p.id));
+            const url = window.WaraiPrograms.listenLink(group.radio);
             return `<button type="button" class="monthly-event" data-key="${escape(group.key)}">
               ${cast.map(p => `<span class="mini-badge" style="background:${escape(p.color)}">${escape(p.short || p.name)}</span>`).join("")}
               ${group.radio ? "🎙 " : ""}${escape(group.startTime || "--:--")} ${escape(group.title)}
-              <small>${escape([group.radio?.kind, group.records.some(row => row.category === "stream") ? "配信" : "", group.venue, cast.map(p => p.name).join("・")].filter(Boolean).join("　"))}</small>
-            </button>`;
+              <small>${escape([group.radio?.status || group.radio?.kind, group.records.some(row => row.category === "stream") ? "配信" : "", group.venue, cast.map(p => p.name).join("・")].filter(Boolean).join("　"))}</small>
+            </button>${url ? `<a class="radio-listen" target="_blank" rel="noopener noreferrer" href="${escape(url)}">stand.fmで聴く ↗</a>` : ""}`;
           }).join("")}</div></div>`;
       }).join("")}`;
 
