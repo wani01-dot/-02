@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 from notification_dedup import matches_any, same_show
+from performer_matching import cast_matches
 
 
 NEW_EVENTS_FILE = "new_events.json"
@@ -1221,6 +1222,16 @@ def build_line_digest(ticket_events, theater_events, stream_events, *, related=(
         event = group["event"]
         records = group["events"] + [item for item in related if same_show(event, item)]
         ids = {pid for item in records for pid in event_performer_ids(item)}
+        cast = []
+        for item in records:
+            names = item.get("performersText")
+            if isinstance(names, str):
+                cast.append(names)
+            elif isinstance(names, list):
+                cast.extend(name for name in names if isinstance(name, str))
+        for pid, label in DIGEST_PERFORMERS.items():
+            if pid not in ids and cast_matches(cast, {"id": pid, "name": label[1:]}):
+                ids.add(pid)
         for pid in counts.keys() & ids:
             counts[pid] += 1
         streaming = any(
@@ -1276,9 +1287,18 @@ def build_line_digest(ticket_events, theater_events, stream_events, *, related=(
     if total > DIGEST_LIMIT:
         body.append(flex_text(f"ほか {total - DIGEST_LIMIT}件はカレンダーへ", size="sm", color="#425866"))
 
+    added = [(label, counts[pid]) for pid, label in DIGEST_PERFORMERS.items() if counts[pid]]
+    if len(added) == 1:
+        label, count = added[0]
+        alt_text = f"{label} {count}公演追加"
+    elif added:
+        alt_text = "・".join(f"{label}{count}件" for label, count in added)
+    else:
+        alt_text = f"ワラいどっとこむ｜新着 {total} 公演"
+
     return {
         "type": "flex",
-        "altText": f"ワラいどっとこむ｜新着 {total} 公演",
+        "altText": alt_text,
         "contents": {
             "type": "bubble",
             "size": "mega",
@@ -1290,6 +1310,8 @@ def build_line_digest(ticket_events, theater_events, stream_events, *, related=(
                 "contents": [
                     flex_text("ワラいどっとこむ｜新着ライブ", size="sm", color="#D5EEF0"),
                     flex_text(f"新着 {total} 公演", size="xl", weight="bold", color="#FFFFFF"),
+                    *(flex_text(f"{label[0]} {label[1:]} {count}件", size="sm", color="#FFFFFF")
+                      for label, count in added),
                 ],
             },
             "body": {"type": "box", "layout": "vertical", "spacing": "sm", "contents": body},
