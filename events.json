@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-02T08:32:03.271058+00:00",
+  "syncedAt": "2026-12-02T08:36:56.725834+00:00",
   "performers": [
     {
       "id": "maison",
@@ -713,6 +713,46 @@
       ],
       "firstSeenAt": "2026-12-02T08:31:03.791661+00:00",
       "newUntil": "2026-12-04T08:31:03.791661+00:00"
+    },
+    {
+      "performerId": "pyuto",
+      "date": "2026-12-27",
+      "openTime": "17:20",
+      "startTime": "17:40",
+      "title": "12/27(日) こんとっとっと",
+      "venue": "シアターミネルヴァ(東京都)",
+      "source": "tiget",
+      "sourceUrl": "https://tiget.net/events/542789",
+      "ticketStatus": "予定数終了",
+      "ticketOptions": [],
+      "saleStartAt": "2026-12-27T17:20:00+09:00",
+      "saleEndAt": "",
+      "saleCategory": "first_come",
+      "salePeriods": [
+        {
+          "category": "first_come",
+          "label": "販売開始",
+          "startAt": "2026-12-27T17:20:00+09:00",
+          "endAt": ""
+        }
+      ],
+      "performersText": [
+        "あなたとネ",
+        "海老車",
+        "ザンゾウ",
+        "さんだる",
+        "清水駿平",
+        "それもまた一興",
+        "定点計画",
+        "軟水",
+        "ピュート",
+        "ファイヤーサンダー",
+        "リバーマン"
+      ],
+      "trackedPerformers": [
+        "pyuto",
+        "nansui"
+      ]
     }
   ]
 }
