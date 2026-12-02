@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026-12-01T11:07:56.548152+00:00",
-  "total": 262,
+  "syncedAt": "2026-12-02T09:04:45.579199+00:00",
+  "total": 263,
   "ticketListedCount": 0,
-  "ticketUnlistedCount": 262,
+  "ticketUnlistedCount": 263,
   "ticketOptionCount": 0,
   "salePeriodCount": 0,
   "events": [
@@ -2509,49 +2509,6 @@
       "saleLabel": ""
     },
     {
-      "performerId": "maison",
-      "date": "2026-11-28",
-      "openTime": "15:50",
-      "startTime": "16:00",
-      "title": "販売情報",
-      "venue": "新宿ハイジアV-1",
-      "discoverySource": "ticketdive-official",
-      "discoveryUrl": "https://ticketdive.com/event/IZAIKUSA3",
-      "theaterId": "",
-      "theaterName": "",
-      "performersText": [
-        "イチゴ",
-        "ヤーレンズ",
-        "めぞん",
-        "キュウ",
-        "オッパショ石",
-        "十九人",
-        "しんみ"
-      ],
-      "newUntil": "",
-      "trackedPerformers": [
-        "maison"
-      ],
-      "discoverySources": [
-        "ticketdive-official"
-      ],
-      "discoveryUrls": [
-        "https://ticketdive.com/event/IZAIKUSA3"
-      ],
-      "ticketMatches": [],
-      "ticketListed": false,
-      "ticketOptions": [],
-      "salePeriods": [],
-      "status": "ticket_unlisted",
-      "ticketStatus": "チケットサイト公開待ち",
-      "source": "discovery",
-      "sourceUrl": "",
-      "saleStartAt": "",
-      "saleEndAt": "",
-      "saleCategory": "",
-      "saleLabel": ""
-    },
-    {
       "performerId": "nansui",
       "date": "2026-11-28",
       "openTime": "18:45",
@@ -3226,7 +3183,8 @@
       "performersText": [
         "ザ・パンチ",
         "／すゑひろがりず",
-        "／小森園ひろし／ネルソンズ",
+        "／小森園ひろし",
+        "／ネルソンズ",
         "／オズワルド",
         "／空気階段",
         "／ガンバレルーヤ",
@@ -3270,7 +3228,8 @@
       "performersText": [
         "ザ・パンチ",
         "／すゑひろがりず",
-        "／小森園ひろし／ネルソンズ",
+        "／小森園ひろし",
+        "／ネルソンズ",
         "／オズワルド",
         "／空気階段",
         "／ガンバレルーヤ",
@@ -3590,6 +3549,48 @@
       ],
       "discoveryUrls": [
         "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/?id=23798"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
+      "performerId": "pyuto",
+      "date": "2026-12-03",
+      "openTime": "20:45",
+      "startTime": "21:00",
+      "title": "プレミアム神保町～会場だけの60分～",
+      "venue": "神保町よしもと漫才劇場",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/?id=24849",
+      "theaterId": "jimbocho",
+      "theaterName": "神保町",
+      "performersText": [
+        "[企画ライブ]くらげ／ぶったま",
+        "／ミカボ／ビューティフルトーキョーマンズ",
+        "／ピュート／イワサキ",
+        "／ザンゾウ",
+        "／フジーズ／ボブのコーラ",
+        "／ただならぬ刀"
+      ],
+      "newUntil": "2026-12-04T08:01:32.906375+00:00",
+      "trackedPerformers": [
+        "pyuto"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/?id=24849"
       ],
       "ticketMatches": [],
       "ticketListed": false,
@@ -10234,6 +10235,43 @@
       ],
       "discoveryUrls": [
         "https://dotonbori.yoshimoto.co.jp/schedule/?id=24743"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
+      "performerId": "nansui",
+      "date": "2027-01-24",
+      "openTime": "15:10",
+      "startTime": "15:30",
+      "title": "ファティゲなおばあちゃん in大阪",
+      "venue": "Yogibo META VALLEY",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://dotonbori.yoshimoto.co.jp/schedule/?id=24969",
+      "theaterId": "dotonbori",
+      "theaterName": "道頓堀",
+      "performersText": [
+        "軟水／ぺ／伝書鳩"
+      ],
+      "newUntil": "2026-12-04T08:21:13.923670+00:00",
+      "trackedPerformers": [
+        "nansui"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://dotonbori.yoshimoto.co.jp/schedule/?id=24969"
       ],
       "ticketMatches": [],
       "ticketListed": false,
