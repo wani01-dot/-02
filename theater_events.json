@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-02T08:02:07.545788+00:00",
+  "syncedAt": "2026-12-02T08:22:06.444881+00:00",
   "events": [
     {
       "performerId": "pyuto",
@@ -12309,6 +12309,40 @@
       "theaterSourceKey": "theater|jimbocho|pyuto|2026-12-03|21:00|プレミアム神保町会場だけの60分",
       "firstSeenAt": "2026-12-02T08:01:32.906375+00:00",
       "newUntil": "2026-12-04T08:01:32.906375+00:00"
+    },
+    {
+      "performerId": "nansui",
+      "trackedPerformers": [
+        "nansui"
+      ],
+      "officialEventId": "24969",
+      "date": "2027-01-24",
+      "openTime": "15:10",
+      "startTime": "15:30",
+      "endTime": "16:30",
+      "title": "ファティゲなおばあちゃん in大阪",
+      "venue": "Yogibo META VALLEY",
+      "source": "theater",
+      "sourceUrl": "https://dotonbori.yoshimoto.co.jp/schedule/?id=24969",
+      "theaterId": "dotonbori",
+      "theaterName": "道頓堀",
+      "ticketUrl": "",
+      "streamingUrl": "",
+      "ticketStatus": "",
+      "ticketNotice": "★チケット発売日\r\n＜プレミアム会員・ID会員先行＞\r\n先行受付：12/10(木)11:00～12/12(土)11:00\r\n一般発売：12/15(火)10:00\r\n※先行申込での決済方法は、「クレジットカード」のみとなります。\r\n※先行販売で完売した場合は、一般販売はございません。\r\n※前売券が完売した際には、当日券がない場合がございます。\r\n\r\n※シアター内にカフェがございます、飲食の持ち込みはご遠慮ください。",
+      "ticketOptions": [],
+      "salePeriods": [],
+      "performersText": [
+        "軟水／ぺ／伝書鳩"
+      ],
+      "publishedVia": "theater",
+      "hasStreaming": true,
+      "streamingPrice": "\\1,300",
+      "advancePrice": "整理番号付 自由席  \\1,800",
+      "doorPrice": "整理番号付 自由席  \\2,100",
+      "theaterSourceKey": "theater|dotonbori|nansui|2027-01-24|15:30|ファティゲなおばあちゃんin大阪",
+      "firstSeenAt": "2026-12-02T08:21:13.923670+00:00",
+      "newUntil": "2026-12-04T08:21:13.923670+00:00"
     }
   ]
 }
