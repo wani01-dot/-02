@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-01T12:56:49.642930+00:00",
+  "syncedAt": "2026-12-02T08:02:07.545788+00:00",
   "events": [
     {
       "performerId": "pyuto",
@@ -12270,6 +12270,45 @@
       "theaterSourceKey": "theater|manzaigekijyo|maison|2026-12-29|15:20|1520開演/マンゲキお笑いライブ年末sp",
       "firstSeenAt": "2026-11-30T15:35:55.129850+00:00",
       "newUntil": "2026-12-02T15:35:55.129850+00:00"
+    },
+    {
+      "performerId": "pyuto",
+      "trackedPerformers": [
+        "pyuto"
+      ],
+      "officialEventId": "24849",
+      "date": "2026-12-03",
+      "openTime": "20:45",
+      "startTime": "21:00",
+      "endTime": "22:00",
+      "title": "プレミアム神保町～会場だけの60分～",
+      "venue": "神保町よしもと漫才劇場",
+      "source": "theater",
+      "sourceUrl": "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/?id=24849",
+      "theaterId": "jimbocho",
+      "theaterName": "神保町",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/23801/60890",
+      "streamingUrl": "",
+      "ticketStatus": "",
+      "ticketNotice": "厳選された出演者によるネタライブ！\r\n配信無しでお送りする、劇場でしか見られないネタライブをお楽しみください！！\r\n\r\n■チケット■\r\n全席指定\r\n\r\n〇一般販売： 12/1（火）10:00  \r\n\r\n■変更履歴■\r\n[追加]\r\nくらげ、ミカボ、ピュート、フジーズ、ただならぬ刀(12/2)",
+      "ticketOptions": [],
+      "salePeriods": [],
+      "performersText": [
+        "[企画ライブ]くらげ／ぶったま",
+        "／ミカボ／ビューティフルトーキョーマンズ",
+        "／ピュート／イワサキ",
+        "／ザンゾウ",
+        "／フジーズ／ボブのコーラ",
+        "／ただならぬ刀"
+      ],
+      "publishedVia": "theater",
+      "hasStreaming": false,
+      "streamingPrice": "",
+      "advancePrice": "\\1,800",
+      "doorPrice": "\\2,300",
+      "theaterSourceKey": "theater|jimbocho|pyuto|2026-12-03|21:00|プレミアム神保町会場だけの60分",
+      "firstSeenAt": "2026-12-02T08:01:32.906375+00:00",
+      "newUntil": "2026-12-04T08:01:32.906375+00:00"
     }
   ]
 }
