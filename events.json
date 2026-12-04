@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-03T14:26:43.142077+00:00",
+  "syncedAt": "2026-12-04T04:41:54.479987+00:00",
   "performers": [
     {
       "id": "maison",
@@ -732,6 +732,71 @@
         "pyuto",
         "nansui"
       ]
+    },
+    {
+      "performerId": "maison",
+      "date": "2026-12-14",
+      "openTime": "18:00",
+      "startTime": "19:00",
+      "title": "M-1グランプリ2026 決勝直前スペシャルライブ inオリックス劇場",
+      "venue": "オリックス劇場（大阪府）",
+      "source": "eplus",
+      "sourceUrl": "https://eplus.jp/sf/detail/3988270003-P0030003P021001?P1=0175",
+      "ticketStatus": "販売中",
+      "ticketOptions": [
+        {
+          "name": "先着",
+          "type": "先着",
+          "status": "販売中",
+          "price": "",
+          "saleStartAt": "2026-11-21T10:00:00+09:00",
+          "saleEndAt": "2026-12-12T18:00:00+09:00",
+          "saleCategory": "first_come",
+          "saleLabel": "",
+          "salePeriods": [
+            {
+              "category": "first_come",
+              "label": "",
+              "startAt": "2026-11-21T10:00:00+09:00",
+              "endAt": "2026-12-12T18:00:00+09:00"
+            }
+          ]
+        }
+      ],
+      "saleStartAt": "2026-11-21T10:00:00+09:00",
+      "saleEndAt": "2026-12-12T18:00:00+09:00",
+      "saleCategory": "first_come",
+      "salePeriods": [
+        {
+          "category": "first_come",
+          "label": "",
+          "startAt": "2026-11-21T10:00:00+09:00",
+          "endAt": "2026-12-12T18:00:00+09:00"
+        }
+      ],
+      "performersText": [
+        "MC:スーパーマラドーナ",
+        "十九人(ASH&Dコーポレーション)",
+        "大王",
+        "豪快キャプテン",
+        "ひつじねいり(マセキ芸能社)",
+        "めぞん",
+        "フランツ(マセキ芸能社)",
+        "華山",
+        "ネコニスズ(タイタン)",
+        "しんみ(プロダクション人力舎)",
+        "ドーナツ･ピーナツ",
+        "スタミナパン(SMA)",
+        "ジョックロック",
+        "三遊間",
+        "空前メテオ",
+        "キュウ(タイタン)"
+      ],
+      "trackedPerformers": [
+        "maison"
+      ],
+      "firstSeenAt": "2026-12-04T04:41:09.280645+00:00",
+      "newUntil": "2026-12-06T04:41:09.280645+00:00"
     }
   ]
 }
