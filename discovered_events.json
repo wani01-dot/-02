@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026-12-03T11:41:38.158916+00:00",
-  "total": 263,
+  "syncedAt": "2026-12-04T07:25:02.980051+00:00",
+  "total": 268,
   "ticketListedCount": 0,
-  "ticketUnlistedCount": 263,
+  "ticketUnlistedCount": 268,
   "ticketOptionCount": 0,
   "salePeriodCount": 0,
   "events": [
@@ -3752,6 +3752,8 @@
         "／ネイビーズアフロ",
         "／豪快キャプテン",
         "／cacao",
+        "／空前メテオ",
+        "／ジョックロック",
         "／前説：おもしろジャンケン"
       ],
       "newUntil": "",
@@ -3900,6 +3902,8 @@
         "／ドーナツ・ピーナツ",
         "／フースーヤ",
         "／cacao",
+        "／空前メテオ",
+        "／ジョックロック",
         "／前説：おもしろジャンケン"
       ],
       "newUntil": "",
@@ -3997,6 +4001,8 @@
         "／もも",
         "／愛凛冴",
         "／cacao",
+        "／空前メテオ",
+        "／ジョックロック",
         "／前説：おもしろジャンケン"
       ],
       "newUntil": "",
@@ -4110,6 +4116,53 @@
       "saleLabel": ""
     },
     {
+      "performerId": "maison",
+      "date": "2026-12-07",
+      "openTime": "16:45",
+      "startTime": "17:00",
+      "title": "渋谷よしもと漫才劇場 寄席SP",
+      "venue": "渋谷よしもと漫才劇場",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://shibuya-manzaigekijyo.yoshimoto.co.jp/schedule/?id=22961",
+      "theaterId": "shibuya",
+      "theaterName": "渋谷",
+      "performersText": [
+        "[ネタ＆コーナーライブ]中田カウス 漫才のDENDO NEXT／もりやすバンバンビガロ",
+        "／ダンビラムーチョ",
+        "／蛙亭",
+        "／ダブルヒガシ",
+        "／エバース",
+        "／めぞん",
+        "／kento fukaya",
+        "／そいつどいつ",
+        "／ミカボ",
+        "／金魚番長",
+        "／大王"
+      ],
+      "newUntil": "2026-12-06T05:25:54.450538+00:00",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://shibuya-manzaigekijyo.yoshimoto.co.jp/schedule/?id=22961"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
       "performerId": "nansui",
       "date": "2026-12-07",
       "openTime": "19:00",
@@ -4179,7 +4232,8 @@
         "イチキップリン",
         "ヒロユキMc-Ⅱ",
         "ストレッチーズ",
-        "マシンガンズ"
+        "マシンガンズ",
+        "十九人"
       ],
       "newUntil": "",
       "trackedPerformers": [
@@ -7097,12 +7151,15 @@
       "theaterName": "六本木",
       "performersText": [
         "レインボー",
+        "／ヒューマン中村",
         "／そいつどいつ",
         "／いぬ",
         "／カゲヤマ",
         "／アイロンヘッド",
+        "／やさしいズ",
         "／9番街レトロ",
         "／軟水",
+        "／ソマオ・ミートボール",
         "／他",
         "【コーナー出演者】 MC：木本悠斗"
       ],
@@ -8449,6 +8506,94 @@
       "saleLabel": ""
     },
     {
+      "performerId": "maison",
+      "date": "2027-01-05",
+      "openTime": "13:30",
+      "startTime": "14:00",
+      "title": "幕張平日ネタSP14時",
+      "venue": "よしもと幕張イオンモール劇場",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://makuhari.yoshimoto.co.jp/schedule/?id=24877",
+      "theaterId": "makuhari",
+      "theaterName": "幕張",
+      "performersText": [
+        "はりけ～んず",
+        "／囲碁将棋",
+        "／ななまがり",
+        "／ツートライブ",
+        "／オズワルド",
+        "／9番街レトロ",
+        "／めぞん",
+        "／そいつどいつ"
+      ],
+      "newUntil": "2026-12-06T02:46:08.850272+00:00",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://makuhari.yoshimoto.co.jp/schedule/?id=24877"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
+      "performerId": "maison",
+      "date": "2027-01-05",
+      "openTime": "15:30",
+      "startTime": "16:00",
+      "title": "幕張平日ネタSP16時",
+      "venue": "よしもと幕張イオンモール劇場",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://makuhari.yoshimoto.co.jp/schedule/?id=24878",
+      "theaterId": "makuhari",
+      "theaterName": "幕張",
+      "performersText": [
+        "はりけ～んず",
+        "／囲碁将棋",
+        "／ななまがり",
+        "／ツートライブ",
+        "／オズワルド",
+        "／9番街レトロ",
+        "／めぞん",
+        "／そいつどいつ"
+      ],
+      "newUntil": "2026-12-06T02:46:08.850272+00:00",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://makuhari.yoshimoto.co.jp/schedule/?id=24878"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
       "performerId": "nansui",
       "date": "2027-01-05",
       "openTime": "18:00",
@@ -9498,6 +9643,52 @@
       "saleLabel": ""
     },
     {
+      "performerId": "nansui",
+      "date": "2027-01-17",
+      "openTime": "11:45",
+      "startTime": "12:00",
+      "title": "六本木お笑いコントライブ！ ※子ども料金、高校生料金あり",
+      "venue": "よしもと六本木シアター",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://roppongi.yoshimoto.co.jp/schedule/?id=23957",
+      "theaterId": "roppongi",
+      "theaterName": "六本木",
+      "performersText": [
+        "しずる",
+        "／ななまがり",
+        "／アイロンヘッド",
+        "／ドンデコルテ",
+        "／カゲヤマ",
+        "／エレガント人生",
+        "／世間知らズ",
+        "／軟水",
+        "／ヨネダ2000",
+        "／他"
+      ],
+      "newUntil": "2026-12-05T14:25:47.452201+00:00",
+      "trackedPerformers": [
+        "nansui"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://roppongi.yoshimoto.co.jp/schedule/?id=23957"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
       "performerId": "pyuto",
       "date": "2027-01-17",
       "openTime": "12:30",
@@ -9566,6 +9757,52 @@
       ],
       "discoveryUrls": [
         "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
+      "performerId": "nansui",
+      "date": "2027-01-17",
+      "openTime": "14:15",
+      "startTime": "14:30",
+      "title": "六本木お笑いコントライブ！ ※子ども料金、高校生料金あり",
+      "venue": "よしもと六本木シアター",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://roppongi.yoshimoto.co.jp/schedule/?id=23962",
+      "theaterId": "roppongi",
+      "theaterName": "六本木",
+      "performersText": [
+        "しずる",
+        "／ななまがり",
+        "／アイロンヘッド",
+        "／ドンデコルテ",
+        "／カゲヤマ",
+        "／エレガント人生",
+        "／世間知らズ",
+        "／軟水",
+        "／ヨネダ2000",
+        "／他"
+      ],
+      "newUntil": "2026-12-05T14:25:47.452201+00:00",
+      "trackedPerformers": [
+        "nansui"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://roppongi.yoshimoto.co.jp/schedule/?id=23962"
       ],
       "ticketMatches": [],
       "ticketListed": false,
