@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-04T04:46:55.601312+00:00",
+  "syncedAt": "2026-12-04T05:26:57.226514+00:00",
   "events": [
     {
       "performerId": "pyuto",
@@ -12518,6 +12518,49 @@
       "theaterSourceKey": "theater|makuhari|maison|2027-01-05|16:00|幕張平日ネタsp16時",
       "firstSeenAt": "2026-12-04T02:46:08.850272+00:00",
       "newUntil": "2026-12-06T02:46:08.850272+00:00"
+    },
+    {
+      "performerId": "maison",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "officialEventId": "22961",
+      "date": "2026-12-07",
+      "openTime": "16:45",
+      "startTime": "17:00",
+      "endTime": "18:15",
+      "title": "渋谷よしもと漫才劇場　寄席SP",
+      "venue": "渋谷よしもと漫才劇場",
+      "source": "theater",
+      "sourceUrl": "https://shibuya-manzaigekijyo.yoshimoto.co.jp/schedule/?id=22961",
+      "theaterId": "shibuya",
+      "theaterName": "渋谷",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/22398/56705",
+      "streamingUrl": "",
+      "ticketStatus": "",
+      "ticketNotice": "渋谷/神保町よしもと漫才劇場所属メンバーのネタと、中田カウス師匠が若手漫才師と貴重なトークを展開する「漫才のDENDO NEXT」をお送りするスペシャルな7５分！\r\n\r\n■チケット情報■\r\n全席指定\r\n\r\n＜プレミアム会員先行＞\r\n抽選受付：10/25(日) 11:00 〜 10/28(水) 11:00\r\n\r\n＜FANY ID会員先行＞\r\n抽選受付：10/25(日) 11:00 〜 10/28(水) 11:00\r\n\r\n一般発売：11/5(木) 10:00\r\n\r\n※劇場内での飲食不可（ペットボトル等ふたができるお飲み物は可）\r\n\r\n■変更履歴■\r\n[追加]\r\nもりやすバンバンビガロ、金魚番長(11/21)\r\n\r\n※都合により、出演者が変更になる可能性がございます。",
+      "ticketOptions": [],
+      "salePeriods": [],
+      "performersText": [
+        "[ネタ＆コーナーライブ]中田カウス 漫才のDENDO NEXT／もりやすバンバンビガロ",
+        "／ダンビラムーチョ",
+        "／蛙亭",
+        "／ダブルヒガシ",
+        "／エバース",
+        "／めぞん／kento fukaya",
+        "／そいつどいつ",
+        "／ミカボ",
+        "／金魚番長",
+        "／大王"
+      ],
+      "publishedVia": "theater",
+      "hasStreaming": false,
+      "streamingPrice": "",
+      "advancePrice": "\\3,000",
+      "doorPrice": "\\3,300",
+      "theaterSourceKey": "theater|shibuya|maison|2026-12-07|17:00|渋谷よしもと漫才劇場寄席sp",
+      "firstSeenAt": "2026-12-04T05:25:54.450538+00:00",
+      "newUntil": "2026-12-06T05:25:54.450538+00:00"
     }
   ]
 }
