@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-04T02:31:56.890106+00:00",
+  "syncedAt": "2026-12-04T02:47:01.486374+00:00",
   "events": [
     {
       "performerId": "pyuto",
@@ -12436,6 +12436,74 @@
       "theaterSourceKey": "theater|roppongi|nansui|2027-01-17|14:30|六本木お笑いコントライブ※子ども料金、高校生料金あり",
       "firstSeenAt": "2026-12-03T14:25:47.452201+00:00",
       "newUntil": "2026-12-05T14:25:47.452201+00:00"
+    },
+    {
+      "performerId": "maison",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "officialEventId": "24877",
+      "date": "2027-01-05",
+      "openTime": "13:30",
+      "startTime": "14:00",
+      "endTime": "15:00",
+      "title": "幕張平日ネタSP14時",
+      "venue": "よしもと幕張イオンモール劇場",
+      "source": "theater",
+      "sourceUrl": "https://makuhari.yoshimoto.co.jp/schedule/?id=24877",
+      "theaterId": "makuhari",
+      "theaterName": "幕張",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/22158/56936",
+      "streamingUrl": "",
+      "ticketStatus": "",
+      "ticketNotice": "■チケット情報■\r\n\r\n＜FANY ID会員先行＞\r\n抽選受付：12/5(土) 11:00 〜 12/7(月) 11:00\r\n当落発表：12/8(火) 18:00頃\r\n\r\n一般発売：12/12(土) 10:00\r\n\r\n※5歳以上または身長110cm以上の方はお席が必要となります。（膝上でのお子様の観劇は1名様のみ可能です。）",
+      "ticketOptions": [],
+      "salePeriods": [],
+      "performersText": [
+        "はりけ～んず／囲碁将棋／ななまがり／ツートライブ／オズワルド／9番街レトロ／めぞん"
+      ],
+      "publishedVia": "theater",
+      "hasStreaming": false,
+      "streamingPrice": "",
+      "advancePrice": "\\2,500/子供前売\\1,300",
+      "doorPrice": "\\3,000/子供当日\\1,800",
+      "theaterSourceKey": "theater|makuhari|maison|2027-01-05|14:00|幕張平日ネタsp14時",
+      "firstSeenAt": "2026-12-04T02:46:08.850272+00:00",
+      "newUntil": "2026-12-06T02:46:08.850272+00:00"
+    },
+    {
+      "performerId": "maison",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "officialEventId": "24878",
+      "date": "2027-01-05",
+      "openTime": "15:30",
+      "startTime": "16:00",
+      "endTime": "17:00",
+      "title": "幕張平日ネタSP16時",
+      "venue": "よしもと幕張イオンモール劇場",
+      "source": "theater",
+      "sourceUrl": "https://makuhari.yoshimoto.co.jp/schedule/?id=24878",
+      "theaterId": "makuhari",
+      "theaterName": "幕張",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/22158/56276",
+      "streamingUrl": "",
+      "ticketStatus": "",
+      "ticketNotice": "■チケット情報■\r\n\r\n＜FANY ID会員先行＞\r\n抽選受付：12/5(土) 11:00 〜 12/7(月) 11:00\r\n当落発表：12/8(火) 18:00頃\r\n\r\n一般発売：12/12(土) 10:00\r\n\r\n※5歳以上または身長110cm以上の方はお席が必要となります。（膝上でのお子様の観劇は1名様のみ可能です。）",
+      "ticketOptions": [],
+      "salePeriods": [],
+      "performersText": [
+        "はりけ～んず／囲碁将棋／ななまがり／ツートライブ／オズワルド／9番街レトロ／めぞん"
+      ],
+      "publishedVia": "theater",
+      "hasStreaming": false,
+      "streamingPrice": "",
+      "advancePrice": "\\2,500/子供前売\\1,300",
+      "doorPrice": "\\3,000/子供当日\\1,800",
+      "theaterSourceKey": "theater|makuhari|maison|2027-01-05|16:00|幕張平日ネタsp16時",
+      "firstSeenAt": "2026-12-04T02:46:08.850272+00:00",
+      "newUntil": "2026-12-06T02:46:08.850272+00:00"
     }
   ]
 }
