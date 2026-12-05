@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026-12-04T23:27:42.690845+00:00",
-  "total": 268,
+  "syncedAt": "2026-12-05T04:40:01.264336+00:00",
+  "total": 269,
   "ticketListedCount": 0,
-  "ticketUnlistedCount": 268,
+  "ticketUnlistedCount": 269,
   "ticketOptionCount": 0,
   "salePeriodCount": 0,
   "events": [
@@ -10982,6 +10982,51 @@
       ],
       "discoveryUrls": [
         "https://shibuya-manzaigekijyo.yoshimoto.co.jp/schedule/?id=24579"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
+      "performerId": "maison",
+      "date": "2027-01-27",
+      "openTime": "17:30",
+      "startTime": "18:00",
+      "title": "とあが本当に歩いて帰る可能性がある幕張コーナーバトル",
+      "venue": "よしもと幕張イオンモール劇場",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://makuhari.yoshimoto.co.jp/schedule/?id=24093",
+      "theaterId": "makuhari",
+      "theaterName": "幕張",
+      "performersText": [
+        "めぞん吉野",
+        "／ボブのコーラ とあ",
+        "／カゲヤマ",
+        "／生ファラオ",
+        "／ソマオ・ミートボール",
+        "／プリズンクイズチャンネル",
+        "／ボブのコーラ 本田たかお",
+        "／【コーチ】めぞん原",
+        "／【MC】ド桜 村田"
+      ],
+      "newUntil": "2026-12-07T00:55:53.529412+00:00",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://makuhari.yoshimoto.co.jp/schedule/?id=24093"
       ],
       "ticketMatches": [],
       "ticketListed": false,
