@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026-12-05T04:40:01.264336+00:00",
-  "total": 269,
+  "syncedAt": "2026-12-05T13:49:40.188382+00:00",
+  "total": 270,
   "ticketListedCount": 0,
-  "ticketUnlistedCount": 269,
+  "ticketUnlistedCount": 270,
   "ticketOptionCount": 0,
   "salePeriodCount": 0,
   "events": [
@@ -4213,7 +4213,7 @@
       "performerId": "maison",
       "date": "2026-12-07",
       "openTime": "19:00",
-      "startTime": "19:15",
+      "startTime": "19:20",
       "title": "販売情報",
       "venue": "としま区民センター多目的ホール",
       "discoverySource": "ticketdive-official",
@@ -4236,7 +4236,8 @@
         "ヒロユキMc-Ⅱ",
         "ストレッチーズ",
         "マシンガンズ",
-        "十九人"
+        "十九人",
+        "ヤーレンズ"
       ],
       "newUntil": "",
       "trackedPerformers": [
@@ -4288,6 +4289,53 @@
       ],
       "discoveryUrls": [
         "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/?id=23289"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
+      "performerId": "maison",
+      "date": "2026-12-09",
+      "openTime": "17:00",
+      "startTime": "17:15",
+      "title": "渋谷Kiwami極LIVE",
+      "venue": "渋谷よしもと漫才劇場",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://shibuya-manzaigekijyo.yoshimoto.co.jp/schedule/?id=22962",
+      "theaterId": "shibuya",
+      "theaterName": "渋谷",
+      "performersText": [
+        "[ネタ＆コーナーライブ]蛙亭",
+        "／めぞん",
+        "／いぬ",
+        "／九条ジョー",
+        "／ラニーノーズ",
+        "／世間知らズ",
+        "／おミュータンツ",
+        "／ブラゴーリ",
+        "／ソマオ・ミートボール",
+        "／他",
+        "[ コーナー出演者]MC：九条ジョー"
+      ],
+      "newUntil": "2026-12-07T06:55:48.533591+00:00",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://shibuya-manzaigekijyo.yoshimoto.co.jp/schedule/?id=22962"
       ],
       "ticketMatches": [],
       "ticketListed": false,
@@ -5095,8 +5143,8 @@
         "／めぞん",
         "／ケビンス",
         "／ソマオ・ミートボール",
-        "／大王",
-        "／他"
+        "／インテイク",
+        "／大王"
       ],
       "newUntil": "",
       "trackedPerformers": [
@@ -5142,8 +5190,8 @@
         "／めぞん",
         "／ケビンス",
         "／ソマオ・ミートボール",
-        "／大王",
-        "／他"
+        "／インテイク",
+        "／大王"
       ],
       "newUntil": "",
       "trackedPerformers": [
@@ -5189,8 +5237,8 @@
         "／めぞん",
         "／ケビンス",
         "／ソマオ・ミートボール",
-        "／大王",
-        "／他"
+        "／インテイク",
+        "／大王"
       ],
       "newUntil": "",
       "trackedPerformers": [
@@ -5460,7 +5508,8 @@
         "[企画ライブ]生ファラオ",
         "／エルフ",
         "／ビューティフルトーキョーマンズ",
-        "／めぞん"
+        "／めぞん",
+        "／King Boy"
       ],
       "newUntil": "",
       "trackedPerformers": [
@@ -10469,7 +10518,7 @@
         "／愛凛冴",
         "／天才ピアニスト",
         "／軟水",
-        "／他／[MC] 未定"
+        "／他／[MC]祇園"
       ],
       "newUntil": "2026-12-02T12:15:58.850643+00:00",
       "trackedPerformers": [
