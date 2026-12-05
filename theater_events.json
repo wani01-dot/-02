@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-05T06:46:58.804645+00:00",
+  "syncedAt": "2026-12-05T06:56:49.082629+00:00",
   "events": [
     {
       "performerId": "pyuto",
@@ -12619,6 +12619,52 @@
       "theaterSourceKey": "theater|makuhari|maison|2027-01-27|18:00|とあが本当に歩いて帰る可能性がある幕張コナバトル",
       "firstSeenAt": "2026-12-05T00:55:53.529412+00:00",
       "newUntil": "2026-12-07T00:55:53.529412+00:00"
+    },
+    {
+      "performerId": "maison",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "officialEventId": "22962",
+      "date": "2026-12-09",
+      "openTime": "17:00",
+      "startTime": "17:15",
+      "endTime": "18:25",
+      "title": "渋谷Kiwami極LIVE",
+      "venue": "渋谷よしもと漫才劇場",
+      "source": "theater",
+      "sourceUrl": "https://shibuya-manzaigekijyo.yoshimoto.co.jp/schedule/?id=22962",
+      "theaterId": "shibuya",
+      "theaterName": "渋谷",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/22196/56321",
+      "streamingUrl": "",
+      "ticketStatus": "",
+      "ticketNotice": "芸歴9年目以上の極メンバーが出演するネタとコーナーの70分！\r\n\r\n■チケット情報■\r\n全席指定\r\n\r\n＜プレミアム会員先行＞\r\n抽選受付：10/25(日) 11:00 〜 10/28(水) 11:00\r\n\r\n＜FANY ID会員先行＞\r\n抽選受付：10/25(日) 11:00 〜 10/28(水) 11:00\r\n\r\n一般発売：11/5(木) 10:00\r\n\r\n※劇場内での飲食不可（ペットボトル等ふたができるお飲み物は可）",
+      "ticketOptions": [],
+      "salePeriods": [],
+      "performersText": [
+        "[ネタ＆コーナーライブ]蛙亭",
+        "／めぞん／いぬ",
+        "／九条ジョー",
+        "／ラニーノーズ",
+        "／世間知らズ",
+        "／おミュータンツ",
+        "／ブラゴーリ",
+        "／ソマオ・ミートボール",
+        "／他",
+        "[ コーナー出演者]MC：九条ジョー",
+        "／ブラゴーリ",
+        "／ソマオ・ミートボール",
+        "／めぞん／他"
+      ],
+      "publishedVia": "theater",
+      "hasStreaming": false,
+      "streamingPrice": "",
+      "advancePrice": "\\1,500",
+      "doorPrice": "\\1,800",
+      "theaterSourceKey": "theater|shibuya|maison|2026-12-09|17:15|渋谷kiwami極live",
+      "firstSeenAt": "2026-12-05T06:55:48.533591+00:00",
+      "newUntil": "2026-12-07T06:55:48.533591+00:00"
     }
   ]
 }
