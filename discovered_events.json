@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026-12-06T03:07:45.853302+00:00",
-  "total": 271,
+  "syncedAt": "2026-12-06T12:01:27.679523+00:00",
+  "total": 272,
   "ticketListedCount": 0,
-  "ticketUnlistedCount": 271,
+  "ticketUnlistedCount": 272,
   "ticketOptionCount": 0,
   "salePeriodCount": 0,
   "events": [
@@ -5339,7 +5339,8 @@
         "／ダンビラムーチョ",
         "／ラニーノーズ",
         "／九条ジョー",
-        "／ピュート／ナユタ"
+        "／ピュート",
+        "／ナユタ"
       ],
       "newUntil": "2026-12-08T02:55:49.660605+00:00",
       "trackedPerformers": [
@@ -7730,8 +7731,8 @@
       "theaterName": "大宮",
       "performersText": [
         "ぼる塾",
-        "／ゆにばーす",
         "／ニッポンの社長",
+        "／ゆにばーす",
         "／めぞん",
         "／ケビンス",
         "／他"
@@ -7772,8 +7773,8 @@
       "theaterName": "大宮",
       "performersText": [
         "ぼる塾",
-        "／ゆにばーす",
         "／ニッポンの社長",
+        "／ゆにばーす",
         "／めぞん",
         "／ケビンス",
         "／他"
@@ -7866,8 +7867,8 @@
       "theaterName": "大宮",
       "performersText": [
         "ぼる塾",
-        "／ゆにばーす",
         "／ニッポンの社長",
+        "／ゆにばーす",
         "／めぞん",
         "／ケビンス",
         "／他"
@@ -8454,6 +8455,48 @@
       ],
       "discoveryUrls": [
         "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/?id=24126"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
+      "performerId": "maison",
+      "date": "2027-01-04",
+      "openTime": "16:15",
+      "startTime": "16:30",
+      "title": "お正月特別版！おおみや夕方寄席！",
+      "venue": "大宮ラクーンよしもと劇場",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://omiya.yoshimoto.co.jp/schedule/?id=24913",
+      "theaterId": "omiya",
+      "theaterName": "大宮",
+      "performersText": [
+        "デルマパンゲ",
+        "／相席スタート",
+        "／ツートライブ",
+        "／オズワルド",
+        "／めぞん",
+        "／他"
+      ],
+      "newUntil": "2026-12-08T04:56:00.756232+00:00",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://omiya.yoshimoto.co.jp/schedule/?id=24913"
       ],
       "ticketMatches": [],
       "ticketListed": false,
