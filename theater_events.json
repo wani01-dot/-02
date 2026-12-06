@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-06T02:31:56.656853+00:00",
+  "syncedAt": "2026-12-06T02:56:54.657119+00:00",
   "events": [
     {
       "performerId": "pyuto",
@@ -12667,6 +12667,47 @@
       "theaterSourceKey": "theater|shibuya|maison|2026-12-09|17:15|渋谷kiwami極live",
       "firstSeenAt": "2026-12-05T06:55:48.533591+00:00",
       "newUntil": "2026-12-07T06:55:48.533591+00:00"
+    },
+    {
+      "performerId": "pyuto",
+      "trackedPerformers": [
+        "pyuto"
+      ],
+      "officialEventId": "23236",
+      "date": "2026-12-14",
+      "openTime": "19:15",
+      "startTime": "19:30",
+      "endTime": "20:45",
+      "title": "六本木コントライブNEXT！　※コントパス対象※",
+      "venue": "よしもと六本木シアター",
+      "source": "theater",
+      "sourceUrl": "https://roppongi.yoshimoto.co.jp/schedule/?id=23236",
+      "theaterId": "roppongi",
+      "theaterName": "六本木",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/22219/56410",
+      "streamingUrl": "",
+      "ticketStatus": "",
+      "ticketNotice": "次世代を担うNEXT若手コント師を中心としたコントライブ！\r\nKOCファイナリストや熟練のコント師たちも出演！\r\n\r\n------------------------------------\r\n※コントパス対象公演です。\r\n------------------------------------\r\n\r\n＼コントパス／6,000円（税込）\r\n2026年12月の「六本木コントライブNEXT！」（全10公演）がこのパス1枚で見放題！\r\n\r\n※YOSHIMOTO ROPPONGI THEATER 窓口でもお買い求めいただけます。\r\n------------------------------------\r\n\r\n【ご入場方法】\r\n1.「コントパス」整理番号1番～のお客様\r\n2. 前売券・当日券の整理番号201番～のお客様\r\n\r\n■会場チケット■\r\n整理番号付き自由席\r\n〇先行受付：10/25（日）11:00～10/28（水）11:00\r\n〇一般販売：11/5（木）10:00\r\n\r\n■変更履歴■\r\n[追加]\r\nカゲヤマ（11/8）\r\nダンビラムーチョ（11/8）\r\nラニーノーズ（11/8）\r\n九条ジョー（11/8）\r\nナユタ（11/8）\r\nピュート（12/6）\r\n\r\n※都合により、出演者が変更になる可能性がございます。\r\n※前売券が完売した際には、当日券がない場合がございます",
+      "ticketOptions": [],
+      "salePeriods": [],
+      "performersText": [
+        "ジャングルポケット",
+        "／ななまがり",
+        "／カゲヤマ",
+        "／おかずクラブ",
+        "／ダンビラムーチョ",
+        "／ラニーノーズ",
+        "／九条ジョー",
+        "／ピュート／ナユタ"
+      ],
+      "publishedVia": "theater",
+      "hasStreaming": false,
+      "streamingPrice": "",
+      "advancePrice": "\\2,000",
+      "doorPrice": "\\2,300",
+      "theaterSourceKey": "theater|roppongi|pyuto|2026-12-14|19:30|六本木コントライブnext※コントパス対象※",
+      "firstSeenAt": "2026-12-06T02:55:49.660605+00:00",
+      "newUntil": "2026-12-08T02:55:49.660605+00:00"
     }
   ]
 }
