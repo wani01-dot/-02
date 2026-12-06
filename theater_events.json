@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-06T04:02:24.261269+00:00",
+  "syncedAt": "2026-12-06T04:56:55.271588+00:00",
   "events": [
     {
       "performerId": "pyuto",
@@ -12709,6 +12709,40 @@
       "theaterSourceKey": "theater|roppongi|pyuto|2026-12-14|19:30|六本木コントライブnext※コントパス対象※",
       "firstSeenAt": "2026-12-06T02:55:49.660605+00:00",
       "newUntil": "2026-12-08T02:55:49.660605+00:00"
+    },
+    {
+      "performerId": "maison",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "officialEventId": "24913",
+      "date": "2027-01-04",
+      "openTime": "16:15",
+      "startTime": "16:30",
+      "endTime": "17:30",
+      "title": "お正月特別版！おおみや夕方寄席！",
+      "venue": "大宮ラクーンよしもと劇場",
+      "source": "theater",
+      "sourceUrl": "https://omiya.yoshimoto.co.jp/schedule/?id=24913",
+      "theaterId": "omiya",
+      "theaterName": "大宮",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/24016/61451",
+      "streamingUrl": "",
+      "ticketStatus": "",
+      "ticketNotice": "前売券が完売した際には、当日券がない場合がございます。\r\n\r\n【チケット情報】\r\n先行期間：12/7（月）11:00～12/9（水）11:00\r\n当落発表：12/10（木）18:00頃\r\nオンライン・一般発売：12/11（金）10:00\r\n※都合により出演者が変更になる場合がございます\r\n\r\n★学生割引有（当日窓口のみ）\r\n　高校生以下は学生証提示で1000円！\r\n　当日券を窓口で購入されるお客様が対象となります。",
+      "ticketOptions": [],
+      "salePeriods": [],
+      "performersText": [
+        "デルマパンゲ／相席スタート／ツートライブ／オズワルド／めぞん／他"
+      ],
+      "publishedVia": "theater",
+      "hasStreaming": true,
+      "streamingPrice": "\\1,300",
+      "advancePrice": "\\2,100",
+      "doorPrice": "\\2,400",
+      "theaterSourceKey": "theater|omiya|maison|2027-01-04|16:30|お正月特別版おおみや夕方寄席",
+      "firstSeenAt": "2026-12-06T04:56:00.756232+00:00",
+      "newUntil": "2026-12-08T04:56:00.756232+00:00"
     }
   ]
 }
