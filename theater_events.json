@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-07T07:02:15.083984+00:00",
+  "syncedAt": "2026-12-07T07:51:58.687652+00:00",
   "events": [
     {
       "performerId": "pyuto",
@@ -12846,6 +12846,40 @@
       "theaterSourceKey": "theater|makuhari|maison|2027-01-05|19:30|しりとり30",
       "firstSeenAt": "2026-12-07T03:05:52.385018+00:00",
       "newUntil": "2026-12-09T03:05:52.385018+00:00"
+    },
+    {
+      "performerId": "maison",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "officialEventId": "25014",
+      "date": "2027-01-04",
+      "openTime": "20:45",
+      "startTime": "21:00",
+      "endTime": "22:00",
+      "title": "ミカボnoコント寄席",
+      "venue": "よしもと六本木シアター",
+      "source": "theater",
+      "sourceUrl": "https://roppongi.yoshimoto.co.jp/schedule/?id=25014",
+      "theaterId": "roppongi",
+      "theaterName": "六本木",
+      "ticketUrl": "",
+      "streamingUrl": "",
+      "ticketStatus": "",
+      "ticketNotice": "新年あけましておめでとうございます\r\n生粋のコント師をお呼びしました。\r\nネタにコーナーにぜひおたのしみに！\r\n\r\n■会場チケット■\r\n全席指定\r\n〇先行受付： 12/13 (日) 11:00 ～ 12/15 (火) 11:00\r\n〇一般販売： 12/17 (木) 10:00\r\n\r\n※都合により、出演者が変更になる可能性がございます。\r\n※前売券が完売した際には、当日券がない場合がございます",
+      "ticketOptions": [],
+      "salePeriods": [],
+      "performersText": [
+        "ミカボ／ド桜／シンクロニシティ／めぞん／他"
+      ],
+      "publishedVia": "theater",
+      "hasStreaming": false,
+      "streamingPrice": "",
+      "advancePrice": "\\2,000",
+      "doorPrice": "\\2,500",
+      "theaterSourceKey": "theater|roppongi|maison|2027-01-04|21:00|ミカボnoコント寄席",
+      "firstSeenAt": "2026-12-07T07:50:59.988432+00:00",
+      "newUntil": "2026-12-09T07:50:59.988432+00:00"
     }
   ]
 }
