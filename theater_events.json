@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-06T13:56:54.958521+00:00",
+  "syncedAt": "2026-12-07T03:06:49.369264+00:00",
   "events": [
     {
       "performerId": "pyuto",
@@ -12748,6 +12748,74 @@
       "theaterSourceKey": "theater|omiya|maison|2027-01-04|16:30|お正月特別版おおみや夕方寄席",
       "firstSeenAt": "2026-12-06T04:56:00.756232+00:00",
       "newUntil": "2026-12-08T04:56:00.756232+00:00"
+    },
+    {
+      "performerId": "maison",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "officialEventId": "24881",
+      "date": "2027-01-05",
+      "openTime": "17:30",
+      "startTime": "17:45",
+      "endTime": "19:00",
+      "title": "あわせましょうポーカー！",
+      "venue": "よしもと幕張イオンモール劇場",
+      "source": "theater",
+      "sourceUrl": "https://makuhari.yoshimoto.co.jp/schedule/?id=24881",
+      "theaterId": "makuhari",
+      "theaterName": "幕張",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/24074/61515",
+      "streamingUrl": "",
+      "ticketStatus": "",
+      "ticketNotice": "■チケット情報■\r\n\r\n＜FANY ID会員先行＞\r\n抽選受付：12/8(火) 11:00 〜 12/10(木) 11:00\r\n当落発表：12/11(金) 18:00頃\r\n\r\n一般発売：12/12(土) 10:00\r\n\r\nオンラインチケット発売：12/12(土) 10:00\r\n\r\n※未就学児入場不可",
+      "ticketOptions": [],
+      "salePeriods": [],
+      "performersText": [
+        "囲碁将棋／ななまがり／ツートライブ／オズワルド／9番街レトロ／めぞん／【MC】ヒロユキMcーⅡ"
+      ],
+      "publishedVia": "theater",
+      "hasStreaming": true,
+      "streamingPrice": "\\1,500",
+      "advancePrice": "\\2,300",
+      "doorPrice": "\\2,800",
+      "theaterSourceKey": "theater|makuhari|maison|2027-01-05|17:45|あわせましょうポカ",
+      "firstSeenAt": "2026-12-07T03:05:52.385018+00:00",
+      "newUntil": "2026-12-09T03:05:52.385018+00:00"
+    },
+    {
+      "performerId": "maison",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "officialEventId": "24882",
+      "date": "2027-01-05",
+      "openTime": "19:15",
+      "startTime": "19:30",
+      "endTime": "20:30",
+      "title": "しりとり30！",
+      "venue": "よしもと幕張イオンモール劇場",
+      "source": "theater",
+      "sourceUrl": "https://makuhari.yoshimoto.co.jp/schedule/?id=24882",
+      "theaterId": "makuhari",
+      "theaterName": "幕張",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/24075/61514",
+      "streamingUrl": "",
+      "ticketStatus": "",
+      "ticketNotice": "■チケット情報■\r\n\r\n＜FANY ID会員先行＞\r\n抽選受付：12/8(火) 11:00 〜 12/10(木) 11:00\r\n当落発表：12/11(金) 18:00頃\r\n\r\n一般発売：12/12(土) 10:00\r\n\r\nオンラインチケット発売：12/12(土) 10:00\r\n\r\n※未就学児入場不可",
+      "ticketOptions": [],
+      "salePeriods": [],
+      "performersText": [
+        "囲碁将棋／ななまがり／ツートライブ／オズワルド／9番街レトロ／めぞん／【MC】ヒロユキMcーⅡ"
+      ],
+      "publishedVia": "theater",
+      "hasStreaming": true,
+      "streamingPrice": "\\1,500",
+      "advancePrice": "\\2,300",
+      "doorPrice": "\\2,800",
+      "theaterSourceKey": "theater|makuhari|maison|2027-01-05|19:30|しりとり30",
+      "firstSeenAt": "2026-12-07T03:05:52.385018+00:00",
+      "newUntil": "2026-12-09T03:05:52.385018+00:00"
     }
   ]
 }
