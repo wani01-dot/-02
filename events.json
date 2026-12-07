@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-07T10:06:54.580493+00:00",
+  "syncedAt": "2026-12-07T15:01:47.441063+00:00",
   "performers": [
     {
       "id": "maison",
@@ -829,6 +829,47 @@
       ],
       "firstSeenAt": "2026-12-06T13:55:49.363372+00:00",
       "newUntil": "2026-12-08T13:55:49.363372+00:00"
+    },
+    {
+      "performerId": "pyuto",
+      "date": "2026-12-27",
+      "openTime": "20:20",
+      "startTime": "20:30",
+      "title": "イヤーエンド・スペシャル『全員参加の公開ロト会』",
+      "venue": "シアターミネルヴァ(東京都)",
+      "source": "tiget",
+      "sourceUrl": "https://tiget.net/events/545604",
+      "ticketStatus": "予定数終了",
+      "ticketOptions": [],
+      "saleStartAt": "2026-12-27T20:20:00+09:00",
+      "saleEndAt": "",
+      "saleCategory": "first_come",
+      "salePeriods": [
+        {
+          "category": "first_come",
+          "label": "販売開始",
+          "startAt": "2026-12-27T20:20:00+09:00",
+          "endAt": ""
+        }
+      ],
+      "performersText": [
+        "鬼塚ムソウ",
+        "サンタモニカ",
+        "ストレッチーズ",
+        "伝書鳩",
+        "ネコニスズ",
+        "ピュート",
+        "ファイヤーサンダー",
+        "ボーヨー",
+        "まんじゅう大帝国",
+        "ミネ",
+        "百恵"
+      ],
+      "trackedPerformers": [
+        "pyuto"
+      ],
+      "firstSeenAt": "2026-12-07T15:01:16.218547+00:00",
+      "newUntil": "2026-12-09T15:01:16.218547+00:00"
     }
   ]
 }
