@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026-12-07T02:00:52.018619+00:00",
-  "total": 272,
+  "syncedAt": "2026-12-07T11:23:14.193631+00:00",
+  "total": 275,
   "ticketListedCount": 0,
-  "ticketUnlistedCount": 272,
+  "ticketUnlistedCount": 275,
   "ticketOptionCount": 0,
   "salePeriodCount": 0,
   "events": [
@@ -4371,7 +4371,8 @@
         "／マリーマリー",
         "／軟水",
         "／ザンゾウ",
-        "／ドンココ"
+        "／ドンココ",
+        "【コーナー出演者】 MC：スーパーサイズ・ミー"
       ],
       "newUntil": "",
       "trackedPerformers": [
@@ -4899,6 +4900,9 @@
         "／ピュート",
         "／インテイク",
         "／金魚番長",
+        "／定点計画",
+        "／青いデルタ",
+        "／セカンドロット",
         "／ド天国",
         "／他"
       ],
@@ -4947,6 +4951,9 @@
         "／ピュート",
         "／インテイク",
         "／金魚番長",
+        "／定点計画",
+        "／青いデルタ",
+        "／セカンドロット",
         "／ド天国",
         "／他"
       ],
@@ -4995,6 +5002,9 @@
         "／ピュート",
         "／インテイク",
         "／金魚番長",
+        "／青いデルタ",
+        "／セカンドロット",
+        "／フジーズ",
         "／ド天国",
         "／他"
       ],
@@ -8553,6 +8563,43 @@
       "saleLabel": ""
     },
     {
+      "performerId": "maison",
+      "date": "2027-01-04",
+      "openTime": "20:45",
+      "startTime": "21:00",
+      "title": "ミカボnoコント寄席",
+      "venue": "よしもと六本木シアター",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://roppongi.yoshimoto.co.jp/schedule/?id=25014",
+      "theaterId": "roppongi",
+      "theaterName": "六本木",
+      "performersText": [
+        "ミカボ／ド桜／シンクロニシティ／めぞん／他"
+      ],
+      "newUntil": "2026-12-09T07:50:59.988432+00:00",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://roppongi.yoshimoto.co.jp/schedule/?id=25014"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
       "performerId": "pyuto",
       "date": "2027-01-04",
       "openTime": "20:45",
@@ -8733,6 +8780,49 @@
       "saleLabel": ""
     },
     {
+      "performerId": "maison",
+      "date": "2027-01-05",
+      "openTime": "17:30",
+      "startTime": "17:45",
+      "title": "あわせましょうポーカー！",
+      "venue": "よしもと幕張イオンモール劇場",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://makuhari.yoshimoto.co.jp/schedule/?id=24881",
+      "theaterId": "makuhari",
+      "theaterName": "幕張",
+      "performersText": [
+        "囲碁将棋",
+        "／ななまがり",
+        "／ツートライブ",
+        "／オズワルド",
+        "／9番街レトロ",
+        "／めぞん",
+        "／【MC】ヒロユキMcーⅡ"
+      ],
+      "newUntil": "2026-12-09T03:05:52.385018+00:00",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://makuhari.yoshimoto.co.jp/schedule/?id=24881"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
       "performerId": "nansui",
       "date": "2027-01-05",
       "openTime": "18:00",
@@ -8766,6 +8856,49 @@
       ],
       "discoveryUrls": [
         "https://roppongi.yoshimoto.co.jp/schedule/?id=24300"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
+      "performerId": "maison",
+      "date": "2027-01-05",
+      "openTime": "19:15",
+      "startTime": "19:30",
+      "title": "しりとり30！",
+      "venue": "よしもと幕張イオンモール劇場",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://makuhari.yoshimoto.co.jp/schedule/?id=24882",
+      "theaterId": "makuhari",
+      "theaterName": "幕張",
+      "performersText": [
+        "囲碁将棋",
+        "／ななまがり",
+        "／ツートライブ",
+        "／オズワルド",
+        "／9番街レトロ",
+        "／めぞん",
+        "／【MC】ヒロユキMcーⅡ"
+      ],
+      "newUntil": "2026-12-09T03:05:52.385018+00:00",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://makuhari.yoshimoto.co.jp/schedule/?id=24882"
       ],
       "ticketMatches": [],
       "ticketListed": false,
