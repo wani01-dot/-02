@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-07T13:02:21.163881+00:00",
+  "syncedAt": "2026-12-08T01:56:53.775191+00:00",
   "events": [
     {
       "performerId": "pyuto",
@@ -12884,6 +12884,49 @@
       "theaterSourceKey": "theater|roppongi|maison|2027-01-04|21:00|ミカボnoコント寄席",
       "firstSeenAt": "2026-12-07T07:50:59.988432+00:00",
       "newUntil": "2026-12-09T07:50:59.988432+00:00"
+    },
+    {
+      "performerId": "maison",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "officialEventId": "23401",
+      "date": "2026-12-29",
+      "openTime": "10:45",
+      "startTime": "11:00",
+      "endTime": "12:30",
+      "title": "森ノ宮マンゲキお笑いライブ年末SP",
+      "venue": "森ノ宮よしもと漫才劇場",
+      "source": "theater",
+      "sourceUrl": "https://morinomiya-manzaigekijyo.yoshimoto.co.jp/schedule/?id=23401",
+      "theaterId": "morinomiya",
+      "theaterName": "森ノ宮",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/23678/60537",
+      "streamingUrl": "",
+      "ticketStatus": "",
+      "ticketNotice": "※全席指定席となります。\r\n※オンライン配信はございません。\r\n※前売券が完売した際には、当日券がない場合がございます。\r\n\r\n★チケット発売日\r\n＜プレミアム会員・ID会員先行＞\r\n先行受付：12/1（火）11:00～12/3（木）11:00\r\n\r\n一般発売：12/8（火）10:00\r\n\r\n※出演者追加：ダイタク、めぞん（12/8）",
+      "ticketOptions": [],
+      "salePeriods": [],
+      "performersText": [
+        "ダイタク／ちょんまげラーメン",
+        "／ビスケットブラザーズ",
+        "／めぞん／ヨネダ2000",
+        "／アイラブ地球",
+        "／華山",
+        "／やまぐちたけし",
+        "／翠星チークダンス",
+        "／タチマチ",
+        "／ぐろう",
+        "／前説：アポロ軍曹"
+      ],
+      "publishedVia": "theater",
+      "hasStreaming": false,
+      "streamingPrice": "",
+      "advancePrice": "\\3,000",
+      "doorPrice": "\\3,300",
+      "theaterSourceKey": "theater|morinomiya|maison|2026-12-29|11:00|森ノ宮マンゲキお笑いライブ年末sp",
+      "firstSeenAt": "2026-12-08T01:55:57.302913+00:00",
+      "newUntil": "2026-12-10T01:55:57.302913+00:00"
     }
   ]
 }
