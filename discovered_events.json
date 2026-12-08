@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026-12-07T11:23:14.193631+00:00",
-  "total": 275,
+  "syncedAt": "2026-12-08T00:43:44.198590+00:00",
+  "total": 277,
   "ticketListedCount": 0,
-  "ticketUnlistedCount": 275,
+  "ticketUnlistedCount": 277,
   "ticketOptionCount": 0,
   "salePeriodCount": 0,
   "events": [
@@ -4319,6 +4319,7 @@
         "／めぞん",
         "／いぬ",
         "／九条ジョー",
+        "／ケビンス",
         "／ラニーノーズ",
         "／世間知らズ",
         "／おミュータンツ",
@@ -5534,6 +5535,46 @@
       ],
       "discoveryUrls": [
         "https://makuhari.yoshimoto.co.jp/schedule/?id=23590"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
+      "performerId": "maison",
+      "date": "2026-12-16",
+      "openTime": "17:45",
+      "startTime": "18:00",
+      "title": "販売情報",
+      "venue": "ハイジアV-1",
+      "discoverySource": "ticketdive-official",
+      "discoveryUrl": "https://ticketdive.com/event/261216VALUE",
+      "theaterId": "",
+      "theaterName": "",
+      "performersText": [
+        "めぞん",
+        "まぐろ兄弟",
+        "アルバカーキ",
+        "あおいちゃん"
+      ],
+      "newUntil": "",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "discoverySources": [
+        "ticketdive-official"
+      ],
+      "discoveryUrls": [
+        "https://ticketdive.com/event/261216VALUE"
       ],
       "ticketMatches": [],
       "ticketListed": false,
@@ -10400,6 +10441,45 @@
       ],
       "discoveryUrls": [
         "https://roppongi.yoshimoto.co.jp/schedule/?id=24305"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
+      "performerId": "maison",
+      "date": "2027-01-20",
+      "openTime": "19:30",
+      "startTime": "20:00",
+      "title": "販売情報",
+      "venue": "セシオン杉並ホール",
+      "discoverySource": "ticketdive-official",
+      "discoveryUrl": "https://ticketdive.com/event/270120HAHAHA",
+      "theaterId": "",
+      "theaterName": "",
+      "performersText": [
+        "めぞん",
+        "ジャンク",
+        "ドラマ☆麺"
+      ],
+      "newUntil": "",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "discoverySources": [
+        "ticketdive-official"
+      ],
+      "discoveryUrls": [
+        "https://ticketdive.com/event/270120HAHAHA"
       ],
       "ticketMatches": [],
       "ticketListed": false,
