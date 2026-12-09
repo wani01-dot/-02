@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-09T13:52:11.598105+00:00",
+  "syncedAt": "2026-12-09T14:27:23.833580+00:00",
   "events": [
     {
       "performerId": "pyuto",
@@ -12988,6 +12988,94 @@
       "theaterSourceKey": "theater|roppongi|nansui|2026-12-26|13:00|六本木お笑いコントライブ※子ども料金、高校生料金あり",
       "firstSeenAt": "2026-12-08T07:31:07.814877+00:00",
       "newUntil": "2026-12-10T07:31:07.814877+00:00"
+    },
+    {
+      "performerId": "pyuto",
+      "trackedPerformers": [
+        "pyuto",
+        "nansui"
+      ],
+      "officialEventId": "24994",
+      "date": "2026-12-20",
+      "openTime": "19:45",
+      "startTime": "20:00",
+      "endTime": "21:30",
+      "title": "渋谷マンゲキショートネタSP",
+      "venue": "渋谷よしもと漫才劇場",
+      "source": "theater",
+      "sourceUrl": "https://shibuya-manzaigekijyo.yoshimoto.co.jp/schedule/?id=24994",
+      "theaterId": "shibuya",
+      "theaterName": "渋谷",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/23938/61325",
+      "streamingUrl": "",
+      "ticketStatus": "",
+      "ticketNotice": "東京マンゲキ所属芸人のショートネタをたっぷりとお届け！\r\n\r\n■チケット情報■\r\n\r\n一般発売：12/5(土) 10:00\r\n\r\n※劇場内での飲食不可（ペットボトル等ふたができるお飲み物は可）\r\n\r\n【追加】\r\nシカゴ実業／11月のリサ／シンクロニシティ／軟水／ピュート／マリーマリー／イワサキ(12/9)",
+      "ticketOptions": [],
+      "salePeriods": [],
+      "performersText": [
+        "[ネタライブ]シカゴ実業／鶴亀",
+        "／ラニーノーズ",
+        "／11月のリサ／生ファラオ",
+        "／ぶったま",
+        "／ブラゴーリ",
+        "／オフローズ",
+        "／シンクロニシティ／太鵬",
+        "／軟水／ピュート／鉄人小町",
+        "／金魚番長",
+        "／狛犬",
+        "／イワサキ／他"
+      ],
+      "publishedVia": "theater",
+      "hasStreaming": false,
+      "streamingPrice": "",
+      "advancePrice": "\\2,300",
+      "doorPrice": "\\2,800",
+      "theaterSourceKey": "theater|shibuya|pyuto|2026-12-20|20:00|渋谷マンゲキショトネタsp",
+      "firstSeenAt": "2026-12-09T14:26:16.097334+00:00",
+      "newUntil": "2026-12-11T14:26:16.097334+00:00"
+    },
+    {
+      "performerId": "nansui",
+      "trackedPerformers": [
+        "pyuto",
+        "nansui"
+      ],
+      "officialEventId": "24994",
+      "date": "2026-12-20",
+      "openTime": "19:45",
+      "startTime": "20:00",
+      "endTime": "21:30",
+      "title": "渋谷マンゲキショートネタSP",
+      "venue": "渋谷よしもと漫才劇場",
+      "source": "theater",
+      "sourceUrl": "https://shibuya-manzaigekijyo.yoshimoto.co.jp/schedule/?id=24994",
+      "theaterId": "shibuya",
+      "theaterName": "渋谷",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/23938/61325",
+      "streamingUrl": "",
+      "ticketStatus": "",
+      "ticketNotice": "東京マンゲキ所属芸人のショートネタをたっぷりとお届け！\r\n\r\n■チケット情報■\r\n\r\n一般発売：12/5(土) 10:00\r\n\r\n※劇場内での飲食不可（ペットボトル等ふたができるお飲み物は可）\r\n\r\n【追加】\r\nシカゴ実業／11月のリサ／シンクロニシティ／軟水／ピュート／マリーマリー／イワサキ(12/9)",
+      "ticketOptions": [],
+      "salePeriods": [],
+      "performersText": [
+        "[ネタライブ]シカゴ実業／鶴亀",
+        "／ラニーノーズ",
+        "／11月のリサ／生ファラオ",
+        "／ぶったま",
+        "／ブラゴーリ",
+        "／オフローズ",
+        "／シンクロニシティ／太鵬",
+        "／軟水／ピュート／鉄人小町",
+        "／金魚番長",
+        "／狛犬",
+        "／イワサキ／他"
+      ],
+      "publishedVia": "theater",
+      "hasStreaming": false,
+      "streamingPrice": "",
+      "advancePrice": "\\2,300",
+      "doorPrice": "\\2,800",
+      "theaterSourceKey": "theater|shibuya|nansui|2026-12-20|20:00|渋谷マンゲキショトネタsp"
     }
   ]
 }
