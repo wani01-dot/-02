@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026-12-09T07:12:35.707549+00:00",
-  "total": 279,
+  "syncedAt": "2026-12-09T22:30:35.864257+00:00",
+  "total": 280,
   "ticketListedCount": 0,
-  "ticketUnlistedCount": 279,
+  "ticketUnlistedCount": 280,
   "ticketOptionCount": 0,
   "salePeriodCount": 0,
   "events": [
@@ -4538,7 +4538,8 @@
         "デジタルバッハ",
         "ガチ銀河",
         "ネネネ",
-        "寿司東京"
+        "寿司東京",
+        "マボロシ"
       ],
       "newUntil": "",
       "trackedPerformers": [
@@ -5156,7 +5157,8 @@
         "／ケビンス",
         "／ソマオ・ミートボール",
         "／インテイク",
-        "／大王"
+        "／大王",
+        "[ コーナー出演者]MC：ケビンス"
       ],
       "newUntil": "",
       "trackedPerformers": [
@@ -5203,7 +5205,8 @@
         "／ケビンス",
         "／ソマオ・ミートボール",
         "／インテイク",
-        "／大王"
+        "／大王",
+        "[ コーナー出演者]MC：めぞん"
       ],
       "newUntil": "",
       "trackedPerformers": [
@@ -5250,7 +5253,8 @@
         "／ケビンス",
         "／ソマオ・ミートボール",
         "／インテイク",
-        "／大王"
+        "／大王",
+        "[ コーナー出演者]MC：カベポスター"
       ],
       "newUntil": "",
       "trackedPerformers": [
@@ -5848,6 +5852,7 @@
         "／寿司東京",
         "／King Boy",
         "／江頭一馬",
+        "／木本悠斗",
         "／ゾンビのアトリエ",
         "／タケゾウ",
         "／ネネネ",
@@ -6010,6 +6015,60 @@
       ],
       "discoveryUrls": [
         "https://shibuya-manzaigekijyo.yoshimoto.co.jp/schedule/?id=23078"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
+      "performerId": "pyuto",
+      "date": "2026-12-20",
+      "openTime": "19:45",
+      "startTime": "20:00",
+      "title": "渋谷マンゲキショートネタSP",
+      "venue": "渋谷よしもと漫才劇場",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://shibuya-manzaigekijyo.yoshimoto.co.jp/schedule/?id=24994",
+      "theaterId": "shibuya",
+      "theaterName": "渋谷",
+      "performersText": [
+        "[ネタライブ]シカゴ実業",
+        "／鶴亀",
+        "／ラニーノーズ",
+        "／11月のリサ",
+        "／生ファラオ",
+        "／ぶったま",
+        "／ブラゴーリ",
+        "／オフローズ",
+        "／シンクロニシティ",
+        "／太鵬",
+        "／軟水",
+        "／ピュート",
+        "／鉄人小町",
+        "／金魚番長",
+        "／狛犬",
+        "／イワサキ",
+        "／他"
+      ],
+      "newUntil": "2026-12-11T14:26:16.097334+00:00",
+      "trackedPerformers": [
+        "pyuto",
+        "nansui"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://shibuya-manzaigekijyo.yoshimoto.co.jp/schedule/?id=24994"
       ],
       "ticketMatches": [],
       "ticketListed": false,
@@ -7396,15 +7455,15 @@
       "performersText": [
         "レインボー",
         "／ヒューマン中村",
-        "／そいつどいつ",
+        "／守谷日和",
         "／いぬ",
         "／カゲヤマ",
         "／アイロンヘッド",
         "／やさしいズ",
         "／9番街レトロ",
+        "／そいつどいつ",
         "／軟水",
         "／ソマオ・ミートボール",
-        "／他",
         "【コーナー出演者】 MC：木本悠斗"
       ],
       "newUntil": "",
@@ -7879,8 +7938,8 @@
       "theaterName": "大宮",
       "performersText": [
         "ぼる塾",
-        "／ニッポンの社長",
         "／ゆにばーす",
+        "／ニッポンの社長",
         "／めぞん",
         "／ケビンス",
         "／他"
@@ -7921,8 +7980,8 @@
       "theaterName": "大宮",
       "performersText": [
         "ぼる塾",
-        "／ニッポンの社長",
         "／ゆにばーす",
+        "／ニッポンの社長",
         "／めぞん",
         "／ケビンス",
         "／他"
@@ -8015,8 +8074,8 @@
       "theaterName": "大宮",
       "performersText": [
         "ぼる塾",
-        "／ニッポンの社長",
         "／ゆにばーす",
+        "／ニッポンの社長",
         "／めぞん",
         "／ケビンス",
         "／他"
@@ -9409,6 +9468,7 @@
       "theaterName": "六本木",
       "performersText": [
         "世間知らズ",
+        "／カラタチ",
         "／ミカボ",
         "／軟水",
         "／ピュート"
@@ -10952,7 +11012,9 @@
       "theaterId": "dotonbori",
       "theaterName": "道頓堀",
       "performersText": [
-        "軟水／ぺ／伝書鳩"
+        "軟水",
+        "／ぺ",
+        "／伝書鳩"
       ],
       "newUntil": "2026-12-04T08:21:13.923670+00:00",
       "trackedPerformers": [
