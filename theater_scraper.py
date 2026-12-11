@@ -60,7 +60,7 @@ THEATERS = [
     {
         "id": "dotonbori",
         "name": "道頓堀",
-        "venue": "Yogibo META VALLEY",
+        "venue": "よしもと道頓堀シアター",
         "url": "https://dotonbori.yoshimoto.co.jp/schedule/",
     },
     {
