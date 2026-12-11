@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-10T13:02:24.597279+00:00",
+  "syncedAt": "2026-12-11T01:02:30.727418+00:00",
   "events": [
     {
       "performerId": "pyuto",
@@ -13148,6 +13148,40 @@
       "advancePrice": "\\2,300",
       "doorPrice": "\\2,800",
       "theaterSourceKey": "theater|shibuya|nansui|2026-12-20|20:00|渋谷マンゲキショトネタsp"
+    },
+    {
+      "performerId": "nansui",
+      "trackedPerformers": [
+        "nansui"
+      ],
+      "officialEventId": "24900",
+      "date": "2027-01-30",
+      "openTime": "16:15",
+      "startTime": "16:30",
+      "endTime": "17:30",
+      "title": "シシガシラpresents 若手と遊びたいんですけどよろしいでしょうか？",
+      "venue": "大宮ラクーンよしもと劇場",
+      "source": "theater",
+      "sourceUrl": "https://omiya.yoshimoto.co.jp/schedule/?id=24900",
+      "theaterId": "omiya",
+      "theaterName": "大宮",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/24276/61846",
+      "streamingUrl": "",
+      "ticketStatus": "",
+      "ticketNotice": "前売券が完売した際には、当日券がない場合がございます。\r\n\r\n【チケット情報】\r\n先行期間：12/12（土）11:00～12/14（月）11:00\r\n当落発表：12/15（火）18:00頃\r\nオンライン・一般発売：12/16（水）10:00\r\n※都合により出演者が変更になる場合がございます\r\n\r\n★学生割引有（当日窓口のみ）\r\n　高校生以下は学生証提示で1000円！\r\n　当日券を窓口で購入されるお客様が対象となります。",
+      "ticketOptions": [],
+      "salePeriods": [],
+      "performersText": [
+        "シシガシラ／もう中学生／軟水／インテイク"
+      ],
+      "publishedVia": "theater",
+      "hasStreaming": true,
+      "streamingPrice": "\\1,300",
+      "advancePrice": "\\1,800",
+      "doorPrice": "\\2,100",
+      "theaterSourceKey": "theater|omiya|nansui|2027-01-30|16:30|シシガシラpresents若手と遊びたいんですけどよろしいでしょうか",
+      "firstSeenAt": "2026-12-11T01:01:35.193274+00:00",
+      "newUntil": "2026-12-13T01:01:35.193274+00:00"
     }
   ]
 }
