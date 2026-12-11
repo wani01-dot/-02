@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026-12-11T03:55:25.369158+00:00",
-  "total": 280,
+  "syncedAt": "2026-12-11T20:40:40.276428+00:00",
+  "total": 282,
   "ticketListedCount": 0,
-  "ticketUnlistedCount": 280,
+  "ticketUnlistedCount": 282,
   "ticketOptionCount": 0,
   "salePeriodCount": 0,
   "events": [
@@ -4954,10 +4954,10 @@
         "／インテイク",
         "／金魚番長",
         "／青いデルタ",
+        "／アリハガ",
         "／セカンドロット",
         "／フジーズ",
         "／ド天国",
-        "／他",
         "[コーナー出演者]MC：素敵じゃないか",
         "／めぞん"
       ],
@@ -5644,6 +5644,50 @@
       ],
       "discoveryUrls": [
         "https://shibuya-manzaigekijyo.yoshimoto.co.jp/schedule/"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
+      "performerId": "nansui",
+      "date": "2026-12-17",
+      "openTime": "17:30",
+      "startTime": "17:45",
+      "title": "クリスマス・イブ・大作戦２",
+      "venue": "新宿バッシュ!!",
+      "discoverySource": "ticketdive-official",
+      "discoveryUrl": "https://ticketdive.com/event/DAISAKUSEN2",
+      "theaterId": "",
+      "theaterName": "",
+      "performersText": [
+        "ミカボ",
+        "ネコニスズ",
+        "軟水",
+        "ピュート",
+        "キュウ",
+        "ドラマ☆麺",
+        "大王"
+      ],
+      "newUntil": "",
+      "trackedPerformers": [
+        "nansui",
+        "pyuto"
+      ],
+      "discoverySources": [
+        "ticketdive-official"
+      ],
+      "discoveryUrls": [
+        "https://ticketdive.com/event/DAISAKUSEN2"
       ],
       "ticketMatches": [],
       "ticketListed": false,
@@ -11812,7 +11856,10 @@
       "theaterId": "omiya",
       "theaterName": "大宮",
       "performersText": [
-        "シシガシラ／もう中学生／軟水／インテイク"
+        "シシガシラ",
+        "／もう中学生",
+        "／軟水",
+        "／インテイク"
       ],
       "newUntil": "2026-12-13T01:01:35.193274+00:00",
       "trackedPerformers": [
@@ -11823,6 +11870,43 @@
       ],
       "discoveryUrls": [
         "https://omiya.yoshimoto.co.jp/schedule/?id=24900"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
+      "performerId": "nansui",
+      "date": "2027-01-30",
+      "openTime": "18:15",
+      "startTime": "18:30",
+      "title": "大喜利ぞうさん",
+      "venue": "大宮ラクーンよしもと劇場",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://omiya.yoshimoto.co.jp/schedule/?id=24918",
+      "theaterId": "omiya",
+      "theaterName": "大宮",
+      "performersText": [
+        "カゲヤマ／オズワルド／シシガシラ／軟水／インテイク／パンプキンポテトフライ／他"
+      ],
+      "newUntil": "2026-12-13T05:56:03.266115+00:00",
+      "trackedPerformers": [
+        "nansui"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://omiya.yoshimoto.co.jp/schedule/?id=24918"
       ],
       "ticketMatches": [],
       "ticketListed": false,
