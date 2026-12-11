@@ -2570,9 +2570,9 @@
         ${
           isFavorite
             ?
-            "★ 行きたいライブに登録済み"
+            "★ お気に入りに登録済み"
             :
-            "☆ 行きたいライブに追加"
+            "☆ お気に入りに追加"
         }
 
       </button>
@@ -2772,28 +2772,27 @@
 
 
   function openDrawer() {
-
-    drawerOverlay
-      .classList
-      .add(
-        "open"
-      );
+    document.getElementById("menuButton").setAttribute("aria-expanded", "true");
+    document.querySelector(".app").inert = true;
+    document.querySelector(".bottom-nav").inert = true;
+    drawerOverlay.classList.add("open");
+    document.getElementById("drawerClose").focus();
   }
-
 
   function closeDrawer() {
-
-    drawerOverlay
-      .classList
-      .remove(
-        "open"
-      );
+    if (!drawerOverlay.classList.contains("open")) return;
+    drawerOverlay.classList.remove("open");
+    document.querySelector(".app").inert = false;
+    document.querySelector(".bottom-nav").inert = false;
+    const button = document.getElementById("menuButton");
+    button.setAttribute("aria-expanded", "false");
+    button.focus({preventScroll: true});
   }
-
 
   function showPage(
     page
   ) {
+    document.dispatchEvent(new CustomEvent("warai:page", {detail: page}));
 
     currentPage =
       page;
@@ -2876,7 +2875,7 @@
     ) {
 
       renderListPage(
-        "行きたいライブ",
+        "お気に入り",
         "⭐を付けたライブ",
 
         groups.filter(
@@ -4031,7 +4030,7 @@
         id="clearFavorites"
         class="favorite-button"
       >
-        ⭐ 行きたいライブをすべて解除
+        ⭐ お気に入りをすべて解除
       </button>
     `;
 
@@ -4123,7 +4122,7 @@
 
 
           alert(
-            "行きたいライブを解除しました。"
+            "お気に入りを解除しました。"
           );
         }
       );

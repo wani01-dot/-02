@@ -1824,3 +1824,21 @@ html.warai-gallery-open, html.warai-gallery-open body { overflow: hidden; oversc
 .flyer-card img { display: block; width: 100%; height: auto; max-height: 280px; object-fit: contain; }
 .flyer-placeholder { background: #f1f4f8; color: #58667a; padding: 10px; }
 .flyer-filters input { width: 100%; font-size: 16px; }
+
+    .radio-search-link { text-decoration: none; }
+    .radio-search-link:hover { background: #edf5ff; color: #1669c9; }
+
+/* Bottom navigation. Keep the calendar and event cards unchanged. */
+body { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
+.bottom-nav { position: fixed; inset: auto 0 0; z-index: 60; background: var(--card); border-top: 1px solid var(--border); padding: 6px max(10px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px)); box-shadow: 0 -6px 28px rgba(20,32,54,.06); }
+.bottom-nav-inner { width: min(100%, 560px); margin: auto; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+.bottom-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 50px; padding: 3px; border: 0; border-radius: 12px; background: transparent; color: #526178; font-size: 12px; font-weight: 750; line-height: 1.2; cursor: pointer; touch-action: manipulation; }
+.bottom-tab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bottom-tab.active, .bottom-tab[aria-expanded="true"] { color: #155db3; background: #edf5ff; }
+.bottom-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+#drawer { top: auto; left: 50%; bottom: 0; width: min(100%, 560px); height: auto; max-height: 82dvh; transform: translate(-50%, 102%); border-radius: 20px 20px 0 0; box-shadow: 0 -9px 32px rgba(15,23,42,.18); padding: 20px 17px calc(20px + env(safe-area-inset-bottom, 0px)); overscroll-behavior: contain; }
+#drawerOverlay.open #drawer { transform: translate(-50%, 0); }
+#drawer .drawer-close { float: right; }
+#drawer .drawer-title { margin: 8px 0 18px; }
+#drawer .drawer-item { min-height: 44px; }
+@media (prefers-reduced-motion: reduce) { #drawer, #drawerOverlay { transition: none; } }

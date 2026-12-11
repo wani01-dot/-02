@@ -34,7 +34,7 @@ def main():
         path = Path(name)
         if path.parts[0].startswith("."):
             continue
-        if path.suffix in PUBLIC_EXTENSIONS or len(path.parts) == 1 and path.name in PUBLIC_DATA:
+        if path.suffix in PUBLIC_EXTENSIONS or path == Path("radio/radio.json") or len(path.parts) == 1 and path.name in PUBLIC_DATA:
             paths.add(path)
     if Path("index.html") not in paths:
         raise RuntimeError("Pages index.html is missing")

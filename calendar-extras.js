@@ -105,14 +105,6 @@
   }
 
   window.WaraiExtras = {load, japanTime, renderFlyers, catalog, flyers: () => flyers};
-  const directory = document.getElementById("programDirectory");
-  directory.querySelector("[data-close]").onclick = () => directory.close();
-  document.getElementById("programsOpen").onclick = () => {
-    window.WaraiMonthly.closeDrawer();
-    window.WaraiPrograms.renderProgramDirectory(directory.querySelector("section"), programs,
-      window.WaraiMonthly.getPerformers());
-    directory.showModal();
-  };
   const dialog = document.getElementById("weeklyDialog");
   const form = document.getElementById("weeklyControls");
   const preview = document.getElementById("weeklyPreview");

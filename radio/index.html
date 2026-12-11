@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#202038">
+<title>三組三聴｜ワラいどっとこむ</title>
+<link rel="stylesheet" href="radio.css?v=2">
+<script defer src="radio.js?v=2"></script>
+</head>
+<body>
+<header class="hero"><div class="frame">
+<a class="back" href="../">‹ ワラいどっとこむ</a>
+<p class="series"><span aria-hidden="true">◉</span> ラジオまとめ</p>
+<h1>三組三聴</h1>
+<p class="desc">めぞん・ピュート・軟水のラジオを、あの一言から。</p>
+</div></header>
+<main class="frame">
+<form id="search" role="search">
+<label for="query">台詞・話題・放送タイトルを探す</label>
+<div class="searchline"><input id="query" type="search" autocomplete="off" maxlength="90" placeholder="例：マトリョーシカ傀儡界隈"><button type="submit" class="primary">検索</button></div>
+<div class="examples" aria-label="検索例"><button type="button" data-query="マトリョーシカ傀儡界隈">マトリョーシカ傀儡界隈</button><button type="button" data-query="メガネの反射">メガネの反射</button><button type="button" data-query="いたばしPay">いたばしPay</button></div>
+</form>
+<nav class="filters" aria-label="番組を絞り込む">
+<button data-group="all" aria-pressed="true">すべて</button><button data-group="maison" aria-pressed="false">めぞん</button><button data-group="pyuto" aria-pressed="false">ピュート</button><button data-group="nansui" aria-pressed="false">軟水</button>
+</nav>
+<div class="options"><label><input type="checkbox" id="spoken-only"> 台詞だけ</label><label><input type="checkbox" id="video-only"> YouTube版あり</label><label><input type="checkbox" id="favorites"> お気に入り</label></div>
+<div class="section-head"><h2 id="list-label">新しい放送</h2><span id="count" role="status"></span></div>
+<p id="coverage" class="coverage">放送タイトル・話題・確認済みの台詞を検索できます。台詞は一部の場面のみで、全文検索ではありません。</p>
+<div id="results" aria-labelledby="list-label"></div>
+<button id="more" type="button" hidden>さらに表示</button>
+<footer>元の配信は、各回の stand.fm・YouTube から開けます。</footer>
+</main>
+<aside id="player" aria-label="ラジオプレーヤー" hidden><div class="frame player-inner"><div class="now"><strong id="now"></strong><button id="close-audio" aria-label="プレーヤーを閉じる">×</button></div><audio id="audio" controls preload="none"></audio><div id="player-note" role="status"></div></div></aside>
+</body>
+</html>

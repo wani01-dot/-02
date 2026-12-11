@@ -15,7 +15,7 @@
 
   <title>ワラいどっとこむ</title>
 
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=bottom-nav-1">
 </head>
 
 <body>
@@ -85,13 +85,6 @@
     </div>
 
     <button id="quickSearch" type="button" class="menu-button quick-search" aria-label="全期間検索">⌕</button>
-    <button
-      id="menuButton"
-      class="menu-button"
-      aria-label="メニュー"
-    >
-      ☰
-    </button>
 
   </header>
 
@@ -166,6 +159,23 @@
 
 </main>
 
+<nav class="bottom-nav" aria-label="メインナビゲーション">
+  <div class="bottom-nav-inner">
+    <button type="button" id="normalCalendarMode" class="bottom-tab active" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h3m3 0h3"/></svg>
+      <span>カレンダー</span>
+    </button>
+    <button type="button" id="streamCalendarMode" class="bottom-tab">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>
+      <span>配信</span>
+    </button>
+    <button type="button" id="menuButton" class="bottom-tab" aria-controls="drawer" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+      <span>その他</span>
+    </button>
+  </div>
+</nav>
+
 <div
   id="drawerOverlay"
   class="drawer-overlay"
@@ -173,36 +183,25 @@
 
   <aside
     id="drawer"
-    class="drawer"
+    class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle"
   >
 
     <button
-      id="drawerClose"
+      id="drawerClose" type="button" aria-label="その他を閉じる"
       class="drawer-close"
     >
       ×
     </button>
 
-    <div class="drawer-title">
-      ワラいどっとこむ
-    </div>
-
-    <div class="drawer-subtitle">
-      今日のライブ追いかけよう
-    </div>
+    <h2 class="drawer-title" id="drawerTitle">その他</h2>
 
     <div class="drawer-menu">
-      <button type="button" id="programsOpen" class="drawer-item"><span class="drawer-icon">🎙</span>ラジオ番組一覧</button>
-      <button type="button" id="flyerArchiveOpen" class="drawer-item"><span class="drawer-icon">▧</span>フライヤーアーカイブ</button>
+      <a class="drawer-item radio-search-link" href="radio/"><span class="drawer-icon" aria-hidden="true">🎧</span>三組三聴</a>
       <button type="button" id="weeklyOpen" class="drawer-item"><span class="drawer-icon">▤</span>今週の3組</button>
 
-      <button
-        class="drawer-item active"
-        data-page="calendar"
-      >
-        <span class="drawer-icon">▣</span>
-        カレンダー
-      </button>
+      <button type="button" class="drawer-item" id="presaleCalendarMode"><span class="drawer-icon" aria-hidden="true">🎫</span>発売前</button>
+      <button type="button" class="drawer-item" id="monthlyCalendarMode"><span class="drawer-icon" aria-hidden="true">▦</span>月間一覧</button>
+      <button type="button" class="drawer-item" id="mediaCalendarMode"><span class="drawer-icon" aria-hidden="true">▤</span>メディア</button>
 
       <button
         class="drawer-item"
@@ -226,7 +225,7 @@
       >
         <span class="drawer-icon">⭐</span>
 
-        行きたいライブ
+        お気に入り
 
         <span
           id="favoriteBadge"
@@ -341,15 +340,12 @@
   <div id="weeklyListen"></div>
 </dialog>
 <dialog id="flyerZoom" aria-label="フライヤー拡大"><button type="button" data-close aria-label="閉じる">×</button><div></div></dialog>
-<dialog id="programDirectory" aria-label="ラジオ番組一覧"><header><h2>ラジオ番組一覧</h2><button type="button" data-close aria-label="閉じる">×</button></header><section></section></dialog>
-<dialog id="flyerArchive" aria-label="フライヤーアーカイブ"><header><h2>フライヤーアーカイブ</h2><button type="button" data-close aria-label="閉じる">×</button></header><section></section></dialog>
 <script src="radio-programs.js"></script>
-<script src="calendar-extras.js"></script>
-<script src="flyer-archive.js"></script>
-<script src="site.js"></script>
+<script src="calendar-extras.js?v=bottom-nav-1"></script>
+<script src="site.js?v=bottom-nav-1"></script>
 
-<script src="stream-calendar.js"></script>
-<script src="presale-calendar.js"></script>
+<script src="stream-calendar.js?v=bottom-nav-1"></script>
+<script src="presale-calendar.js?v=bottom-nav-1"></script>
 <script src="monthly-list.js"></script>
 <script src="media.js"></script>
 

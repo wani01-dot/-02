@@ -111,8 +111,8 @@
       <div class="presale-month"><button type="button" data-move="-1" aria-label="前月">‹</button><strong id="presaleMonthTitle"></strong><button type="button" data-move="1" aria-label="翌月">›</button></div>
       <div id="presaleRows" class="presale-rows"></div>
       <div id="presaleDetail" class="presale-detail-backdrop" hidden><section class="presale-detail-panel" role="dialog" aria-modal="true" aria-label="公演詳細"><button type="button" class="presale-detail-close" aria-label="閉じる">×</button><div id="presaleDetailContent"></div></section></div>`;
-    const switcher=document.getElementById("calendarModeSwitch");
-    switcher?.insertAdjacentElement("afterend",view);
+    const calendar=document.getElementById("calendarView");
+    calendar?.insertAdjacentElement("afterend",view);
     view.addEventListener("click",event=>{
       const card=event.target.closest(".presale-entry[data-index]");
       if(card && !event.target.closest("a")) { openDetail(Number(card.dataset.index)); return; }

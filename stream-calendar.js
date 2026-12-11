@@ -1314,109 +1314,35 @@
   ====================================================== */
 
   function createModeSwitcher() {
-
-    if (
-      document.getElementById(
-        "calendarModeSwitch"
-      )
-    ) {
-
-      return;
+    const controls = {
+      normalCalendarMode: "live",
+      streamCalendarMode: "stream",
+      presaleCalendarMode: "presale",
+      monthlyCalendarMode: "monthly",
+      mediaCalendarMode: "media",
+    };
+    for (const [id, mode] of Object.entries(controls)) {
+      document.getElementById(id)?.addEventListener("click", () => {
+        window.WaraiMonthly?.enter();
+        setCalendarMode(mode);
+        window.scrollTo(0, 0);
+      });
     }
-
-
-    const header =
-      document.querySelector(
-        ".app-header"
-      );
-
-
-    if (!header) {
-      return;
-    }
-
-
-    const switcher =
-      document.createElement(
-        "div"
-      );
-
-
-    switcher.className =
-      "calendar-mode-switch";
-
-
-    switcher.id =
-      "calendarModeSwitch";
-
-
-    switcher.innerHTML = `
-      <button
-        id="normalCalendarMode"
-        class="
-          calendar-mode-button
-          active
-        "
-      >
-        📅 通常ライブ
-      </button>
-
-      <button
-        id="streamCalendarMode"
-        class="calendar-mode-button"
-      >
-        ▶ 配信
-      </button>
-      <button id="presaleCalendarMode" class="calendar-mode-button" type="button">
-        🎫 発売前
-      </button>
-      <button id="monthlyCalendarMode" class="calendar-mode-button" type="button">
-        月間一覧
-      </button>
-      <button id="mediaCalendarMode" class="calendar-mode-button" type="button">メディア</button>
-    `;
-
-
-    header.insertAdjacentElement(
-      "afterend",
-      switcher
-    );
-
-
-    document
-      .getElementById(
-        "normalCalendarMode"
-      )
-      .addEventListener(
-        "click",
-        () => {
-
-          setCalendarMode(
-            "live"
-          );
-        }
-      );
-
-
-    document.getElementById("presaleCalendarMode")?.addEventListener("click", () => setCalendarMode("presale"));
-    document.getElementById("monthlyCalendarMode")?.addEventListener("click", () => setCalendarMode("monthly"));
-    document.getElementById("mediaCalendarMode")?.addEventListener("click", () => setCalendarMode("media"));
-
-    document
-      .getElementById(
-        "streamCalendarMode"
-      )
-      .addEventListener(
-        "click",
-        () => {
-
-          setCalendarMode(
-            "stream"
-          );
-        }
-      );
+    document.addEventListener("warai:page", e => {
+      if (e.detail !== "calendar") syncBottomNav("other");
+    });
   }
 
+  function syncBottomNav(mode) {
+    const entries = {normalCalendarMode: "live", streamCalendarMode: "stream", menuButton: "other"};
+    const current = mode === "live" || mode === "stream" ? mode : "other";
+    for (const [id, key] of Object.entries(entries)) {
+      const item = document.getElementById(id);
+      item?.classList.toggle("active", current === key);
+      if (current === key) item?.setAttribute("aria-current", "page");
+      else item?.removeAttribute("aria-current");
+    }
+  }
 
   function createStreamView() {
 
@@ -1738,6 +1664,7 @@
 
     currentCalendarMode =
       mode;
+    syncBottomNav(mode);
 
 
     const liveButton =
@@ -3078,7 +3005,7 @@
   ====================================================== */
 
   function bindDrawerReturnToLive() {
-    for (const item of document.querySelectorAll(".drawer-item")) {
+    for (const item of document.querySelectorAll(".drawer-item[data-page]")) {
       item.addEventListener("click", () => {
         if (currentCalendarMode !== "live") setCalendarMode("live");
       }, true);
