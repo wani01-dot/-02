@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026-12-11T20:40:40.276428+00:00",
-  "total": 282,
+  "syncedAt": "2026-12-12T10:46:23.117599+00:00",
+  "total": 285,
   "ticketListedCount": 0,
-  "ticketUnlistedCount": 282,
+  "ticketUnlistedCount": 285,
   "ticketOptionCount": 0,
   "salePeriodCount": 0,
   "events": [
@@ -6023,6 +6023,137 @@
       "saleLabel": ""
     },
     {
+      "performerId": "nansui",
+      "date": "2026-12-20",
+      "openTime": "10:45",
+      "startTime": "11:00",
+      "title": "神保町マンゲキお笑いライブ",
+      "venue": "神保町よしもと漫才劇場",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/?id=23263",
+      "theaterId": "jimbocho",
+      "theaterName": "神保町",
+      "performersText": [
+        "[ネタ出演者]蛙亭",
+        "／カラタチ",
+        "／オダウエダ",
+        "／アメリカンBBチキン",
+        "／軟水",
+        "／伝書鳩",
+        "／他"
+      ],
+      "newUntil": "2026-12-14T05:01:19.950919+00:00",
+      "trackedPerformers": [
+        "nansui"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/?id=23263"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
+      "performerId": "nansui",
+      "date": "2026-12-20",
+      "openTime": "12:45",
+      "startTime": "13:00",
+      "title": "神保町マンゲキお笑いライブ",
+      "venue": "神保町よしもと漫才劇場",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/?id=23268",
+      "theaterId": "jimbocho",
+      "theaterName": "神保町",
+      "performersText": [
+        "[ネタ出演者]蛙亭",
+        "／カラタチ",
+        "／オダウエダ",
+        "／アメリカンBBチキン",
+        "／軟水",
+        "／金魚番長",
+        "／伝書鳩",
+        "／他"
+      ],
+      "newUntil": "2026-12-14T05:01:19.950919+00:00",
+      "trackedPerformers": [
+        "nansui"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/?id=23268"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
+      "performerId": "nansui",
+      "date": "2026-12-20",
+      "openTime": "14:45",
+      "startTime": "15:00",
+      "title": "神保町マンゲキお笑いライブ",
+      "venue": "神保町よしもと漫才劇場",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/?id=23273",
+      "theaterId": "jimbocho",
+      "theaterName": "神保町",
+      "performersText": [
+        "[ネタ出演者]蛙亭",
+        "／カラタチ",
+        "／オダウエダ",
+        "／アメリカンBBチキン",
+        "／軟水",
+        "／金魚番長",
+        "／伝書鳩",
+        "／他"
+      ],
+      "newUntil": "2026-12-14T05:01:19.950919+00:00",
+      "trackedPerformers": [
+        "nansui"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/?id=23273"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
       "performerId": "pyuto",
       "date": "2026-12-20",
       "openTime": "19:45",
@@ -6890,6 +7021,7 @@
         "／軟水",
         "／ピュート",
         "／インテイク",
+        "／金魚番長",
         "／他"
       ],
       "newUntil": "",
@@ -6937,6 +7069,7 @@
         "／軟水",
         "／ピュート",
         "／インテイク",
+        "／金魚番長",
         "／他"
       ],
       "newUntil": "",
@@ -8768,7 +8901,11 @@
       "theaterId": "roppongi",
       "theaterName": "六本木",
       "performersText": [
-        "ミカボ／世間知らズ／ド桜／シンクロニシティ／めぞん"
+        "ミカボ",
+        "／世間知らズ",
+        "／ド桜",
+        "／シンクロニシティ",
+        "／めぞん"
       ],
       "newUntil": "2026-12-09T07:50:59.988432+00:00",
       "trackedPerformers": [
@@ -9466,6 +9603,7 @@
       "performersText": [
         "世間知らズ",
         "／カラタチ",
+        "／キンボシ",
         "／ミカボ",
         "／軟水",
         "／ピュート"
