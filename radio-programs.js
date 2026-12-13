@@ -5,8 +5,39 @@
   const jstDay = time => new Date(time + 9 * 3600000).toISOString().slice(0, 10);
   const jstDate = day => Date.parse(day + "T00:00:00+09:00");
 
+  // One-off broadcasts that are not part of the stand.fm feeds.
+  const oneOffBroadcasts = [
+    {
+      "id": "abc-gacchanko|2026-12-16T02:00:00+09:00",
+      "title": "マリーマリー×軟水の火曜がっちゃんこ（ゲスト：柏木成彦）",
+      "program": "火曜がっちゃんこ",
+      "station": "ABCラジオ",
+      "airAt": "2026-12-16T02:00:00+09:00",
+      "endAt": "2026-12-16T03:00:00+09:00",
+      "status": "放送予定",
+      "kind": "放送",
+      "performers": [
+        "nansui"
+      ],
+      "cast": [
+        "マリーマリー",
+        "軟水",
+        "柏木成彦（素敵じゃないか）"
+      ],
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000822.000040629.html",
+      "listenUrl": "https://radiko.jp/r_seasons/51425"
+    },
+  ];
+
   function combine(programs, episodes, now = Date.now()) {
     const result = [...episodes];
+    for (const row of oneOffBroadcasts) {
+      if (!result.some(existing => existing.id === row.id ||
+        (existing.station === row.station && existing.program === row.program &&
+         Date.parse(existing.airAt) === Date.parse(row.airAt)))) {
+        result.push(Date.parse(row.endAt) <= now ? {...row, status: "放送終了"} : row);
+      }
+    }
     const monday = jstDate(jstDay(now));
     const start = monday - ((new Date(monday + 9 * 3600000).getUTCDay() + 6) % 7) * dayMs;
     for (const program of programs) {
