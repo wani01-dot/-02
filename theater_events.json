@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-12T07:02:22.969427+00:00",
+  "syncedAt": "2026-12-13T01:32:08.345248+00:00",
   "events": [
     {
       "performerId": "pyuto",
@@ -5309,10 +5309,8 @@
         "／兄弟",
         "／寿司東京",
         "／King Boy",
-        "／江頭一馬",
-        "／木本悠斗",
+        "／少女仮面（木本悠斗・江頭一馬）／タケゾウ",
         "／ゾンビのアトリエ",
-        "／タケゾウ",
         "／ネネネ",
         "／美バンブー",
         "／MC：ビューティフルトーキョーマンズ 鈴木バイダン"
@@ -10079,8 +10077,7 @@
         "／狛犬",
         "／兄弟",
         "／King Boy",
-        "／少女仮面（木本悠斗・江頭一馬）／江頭一馬",
-        "／ゾンビのアトリエ",
+        "／少女仮面（木本悠斗・江頭一馬）／ゾンビのアトリエ",
         "／タケゾウ",
         "／ネネネ",
         "／美バンブー",
@@ -10608,7 +10605,7 @@
       "title": "第2回 中卒王",
       "venue": "渋谷よしもと漫才劇場",
       "source": "theater",
-      "sourceUrl": "https://shibuya-manzaigekijyo.yoshimoto.co.jp/schedule/",
+      "sourceUrl": "https://shibuya-manzaigekijyo.yoshimoto.co.jp/schedule/?id=24174",
       "theaterId": "shibuya",
       "theaterName": "渋谷",
       "ticketStatus": "",
@@ -10618,12 +10615,27 @@
       "saleCategory": "",
       "salePeriods": [],
       "performersText": [
-        "[企画ライブ]中卒：ぶったま ガッパー／エバース 町田／9番街レトロ 京極／ピュート 竹内智也／大卒：オフローズ 宮崎／バリカタ友情飯 松下／MC：大王 渡辺"
+        "[企画ライブ]中卒：ぶったま ガッパー",
+        "／エバース 町田",
+        "／9番街レトロ 京極",
+        "／ピュート 竹内／大卒：オフローズ 宮崎",
+        "／バリカタ友情飯 松下",
+        "／MC：大王 渡辺"
       ],
       "publishedVia": "theater",
-      "hasStreaming": false,
-      "streamingPrice": "",
-      "theaterSourceKey": "theater|shibuya|pyuto|2027-01-17|19:00|第2回中卒王"
+      "hasStreaming": true,
+      "streamingPrice": "\\1,300",
+      "theaterSourceKey": "theater|shibuya|pyuto|2027-01-17|19:00|第2回中卒王",
+      "trackedPerformers": [
+        "pyuto"
+      ],
+      "officialEventId": "24174",
+      "endTime": "20:00",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/23342/59809",
+      "streamingUrl": "https://online-ticket.yoshimoto.co.jp/products/%E7%AC%AC2%E5%9B%9E-%E4%B8%AD%E5%8D%92%E7%8E%8B-1-17-19-00",
+      "ticketNotice": "マンゲキが誇る中卒芸人たちのNo. 1が今決まる！\r\n\r\n■チケット情報■\r\n\r\n＜プレミアム会員先行＞\r\n抽選受付：11/25(水) 11:00 〜 11/28(土) 11:00\r\n\r\n＜FANY ID会員先行＞\r\n抽選受付：11/25(水) 11:00 〜 11/28(土) 11:00\r\n\r\n一般発売：12/5(土) 10:00\r\n\r\nオンラインチケット発売：12/5(土) 10:00\r\n\r\n※劇場内での飲食不可（ペットボトル等ふたができるお飲み物は可）",
+      "advancePrice": "\\2,000",
+      "doorPrice": "\\2,500"
     },
     {
       "performerId": "nansui",
