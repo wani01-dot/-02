@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026-12-13T16:32:51.848714+00:00",
-  "total": 285,
+  "syncedAt": "2026-12-14T06:47:40.556519+00:00",
+  "total": 284,
   "ticketListedCount": 0,
-  "ticketUnlistedCount": 285,
+  "ticketUnlistedCount": 284,
   "ticketOptionCount": 0,
   "salePeriodCount": 0,
   "events": [
@@ -4466,52 +4466,6 @@
       "saleLabel": ""
     },
     {
-      "performerId": "nansui",
-      "date": "2026-12-10",
-      "openTime": "16:45",
-      "startTime": "17:00",
-      "title": "12/10 ルミナスライブ1部",
-      "venue": "新宿バッシュ!!",
-      "discoverySource": "ticketdive-official",
-      "discoveryUrl": "https://ticketdive.com/event/261210luminous_1",
-      "theaterId": "",
-      "theaterName": "",
-      "performersText": [
-        "軟水",
-        "ジャンク",
-        "あくびぼうや",
-        "アルバカーキ",
-        "群青団地",
-        "デジタルバッハ",
-        "ガチ銀河",
-        "ネネネ",
-        "寿司東京",
-        "マボロシ"
-      ],
-      "newUntil": "",
-      "trackedPerformers": [
-        "nansui"
-      ],
-      "discoverySources": [
-        "ticketdive-official"
-      ],
-      "discoveryUrls": [
-        "https://ticketdive.com/event/261210luminous_1"
-      ],
-      "ticketMatches": [],
-      "ticketListed": false,
-      "ticketOptions": [],
-      "salePeriods": [],
-      "status": "ticket_unlisted",
-      "ticketStatus": "チケットサイト公開待ち",
-      "source": "discovery",
-      "sourceUrl": "",
-      "saleStartAt": "",
-      "saleEndAt": "",
-      "saleCategory": "",
-      "saleLabel": ""
-    },
-    {
       "performerId": "maison",
       "date": "2026-12-10",
       "openTime": "18:45",
@@ -4593,51 +4547,6 @@
       ],
       "discoveryUrls": [
         "https://ngk.yoshimoto.co.jp/schedule/?id=22324"
-      ],
-      "ticketMatches": [],
-      "ticketListed": false,
-      "ticketOptions": [],
-      "salePeriods": [],
-      "status": "ticket_unlisted",
-      "ticketStatus": "チケットサイト公開待ち",
-      "source": "discovery",
-      "sourceUrl": "",
-      "saleStartAt": "",
-      "saleEndAt": "",
-      "saleCategory": "",
-      "saleLabel": ""
-    },
-    {
-      "performerId": "nansui",
-      "date": "2026-12-10",
-      "openTime": "19:00",
-      "startTime": "19:15",
-      "title": "いやー今年もいろいろありましたねえ！",
-      "venue": "としま区民センター小ホール",
-      "discoverySource": "ticketdive-official",
-      "discoveryUrl": "https://ticketdive.com/event/5rZEaoLOFVc6aOVkhzgL",
-      "theaterId": "",
-      "theaterName": "",
-      "performersText": [
-        "タワー",
-        "エル・カブキ",
-        "ミカボ",
-        "ゆかいな議事録",
-        "ポテトカレッジ",
-        "永田敬介",
-        "サンタモニカ",
-        "軟水",
-        "SAKURAI"
-      ],
-      "newUntil": "",
-      "trackedPerformers": [
-        "nansui"
-      ],
-      "discoverySources": [
-        "ticketdive-official"
-      ],
-      "discoveryUrls": [
-        "https://ticketdive.com/event/5rZEaoLOFVc6aOVkhzgL"
       ],
       "ticketMatches": [],
       "ticketListed": false,
@@ -7740,6 +7649,52 @@
     {
       "performerId": "maison",
       "date": "2027-01-01",
+      "openTime": "09:00",
+      "startTime": "09:30",
+      "title": "2027年 吉本一早い寄席",
+      "venue": "よしもと幕張イオンモール劇場",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://makuhari.yoshimoto.co.jp/schedule/?id=24886",
+      "theaterId": "makuhari",
+      "theaterName": "幕張",
+      "performersText": [
+        "ハイキングウォーキング",
+        "／レギュラー",
+        "／囲碁将棋",
+        "／ネルソンズ",
+        "／マルセイユ",
+        "／いぬ",
+        "／オダウエダ",
+        "／ドンデコルテ",
+        "／ぼる塾",
+        "／めぞん／他"
+      ],
+      "newUntil": "2026-12-16T05:16:17.713327+00:00",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://makuhari.yoshimoto.co.jp/schedule/?id=24886"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
+      "performerId": "maison",
+      "date": "2027-01-01",
       "openTime": "10:45",
       "startTime": "11:00",
       "title": "神保町マンゲキお笑いライブ お正月SP",
@@ -8637,10 +8592,10 @@
       "theaterId": "omiya",
       "theaterName": "大宮",
       "performersText": [
-        "パンクブーブー",
+        "デルマパンゲ",
+        "／パンクブーブー",
         "／ライス",
-        "／ツートライブ",
-        "／デルマパンゲ",
+        "／トット／ツートライブ",
         "／相席スタート",
         "／ダンビラムーチョ",
         "／オズワルド",
@@ -8727,10 +8682,10 @@
       "theaterId": "omiya",
       "theaterName": "大宮",
       "performersText": [
-        "パンクブーブー",
+        "デルマパンゲ",
+        "／パンクブーブー",
         "／ライス",
-        "／ツートライブ",
-        "／デルマパンゲ",
+        "／トット／ツートライブ",
         "／相席スタート",
         "／ダンビラムーチョ",
         "／オズワルド",
@@ -10262,11 +10217,10 @@
         "／アイロンヘッド",
         "／ドンデコルテ",
         "／カゲヤマ",
-        "／エレガント人生",
+        "／そいつどいつ／エレガント人生",
         "／世間知らズ",
-        "／軟水",
-        "／ヨネダ2000",
-        "／他"
+        "／オフローズ／軟水",
+        "／ヨネダ2000"
       ],
       "newUntil": "2026-12-05T14:25:47.452201+00:00",
       "trackedPerformers": [
@@ -10391,11 +10345,10 @@
         "／アイロンヘッド",
         "／ドンデコルテ",
         "／カゲヤマ",
-        "／エレガント人生",
+        "／そいつどいつ／エレガント人生",
         "／世間知らズ",
-        "／軟水",
-        "／ヨネダ2000",
-        "／他"
+        "／オフローズ／軟水",
+        "／ヨネダ2000"
       ],
       "newUntil": "2026-12-05T14:25:47.452201+00:00",
       "trackedPerformers": [
@@ -12038,7 +11991,7 @@
       "theaterId": "omiya",
       "theaterName": "大宮",
       "performersText": [
-        "カゲヤマ／オズワルド／シシガシラ／軟水／インテイク／パンプキンポテトフライ／他"
+        "カゲヤマ／オズワルド／シシガシラ／軟水／インテイク／なかおきアンシコースケー／パンプキンポテトフライ"
       ],
       "newUntil": "2026-12-13T05:56:03.266115+00:00",
       "trackedPerformers": [
