@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-14T05:02:22.170080+00:00",
+  "syncedAt": "2026-12-14T05:16:52.768823+00:00",
   "events": [
     {
       "performerId": "pyuto",
@@ -13365,6 +13365,49 @@
       "theaterSourceKey": "theater|jimbocho|nansui|2026-12-20|15:00|神保町マンゲキお笑いライブ",
       "firstSeenAt": "2026-12-12T05:01:19.950919+00:00",
       "newUntil": "2026-12-14T05:01:19.950919+00:00"
+    },
+    {
+      "performerId": "maison",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "officialEventId": "24886",
+      "date": "2027-01-01",
+      "openTime": "09:00",
+      "startTime": "09:30",
+      "endTime": "11:30",
+      "title": "2027年 吉本一早い寄席",
+      "venue": "よしもと幕張イオンモール劇場",
+      "source": "theater",
+      "sourceUrl": "https://makuhari.yoshimoto.co.jp/schedule/?id=24886",
+      "theaterId": "makuhari",
+      "theaterName": "幕張",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/23963/61365",
+      "streamingUrl": "",
+      "ticketStatus": "",
+      "ticketNotice": "■チケット情報■\r\n\r\n＜FANY ID会員先行＞\r\n抽選受付：12/5(土) 11:00 〜 12/7(月) 11:00\r\n当落発表：12/8(火) 18:00頃\r\n\r\n一般発売：12/12(土) 10:00\r\n\r\n※5歳以上または身長110cm以上の方はお席が必要となります。（膝上でのお子様の観劇は1名様のみ可能です。）\r\n\r\n【出演者追加】\r\nドンデコルテ（12/11）、めぞん（12/14）",
+      "ticketOptions": [],
+      "salePeriods": [],
+      "performersText": [
+        "ハイキングウォーキング",
+        "／レギュラー",
+        "／囲碁将棋",
+        "／ネルソンズ",
+        "／マルセイユ",
+        "／いぬ",
+        "／オダウエダ",
+        "／ドンデコルテ",
+        "／ぼる塾",
+        "／めぞん／他"
+      ],
+      "publishedVia": "theater",
+      "hasStreaming": false,
+      "streamingPrice": "",
+      "advancePrice": "\\4,000/子供前売\\2,000",
+      "doorPrice": "\\4,500/子供当日\\2,500",
+      "theaterSourceKey": "theater|makuhari|maison|2027-01-01|09:30|2027年吉本一早い寄席",
+      "firstSeenAt": "2026-12-14T05:16:17.713327+00:00",
+      "newUntil": "2026-12-16T05:16:17.713327+00:00"
     }
   ]
 }
