@@ -1628,7 +1628,7 @@
 
     overlay.innerHTML = `
       <div
-        id="streamSheet"
+        id="streamSheet" role="dialog" aria-modal="true" aria-label="配信詳細"
         class="stream-sheet"
       ></div>
     `;
@@ -2827,8 +2827,7 @@
     );
 
 
-    document.body.style.overflow =
-      "hidden";
+    window.WaraiMonthly.lockBodyForSheet();
 
 
     sheet.scrollTop =
@@ -2867,8 +2866,7 @@
     }
 
 
-    document.body.style.overflow =
-      "";
+    window.WaraiMonthly.unlockBodyForSheet();
   }
 
 

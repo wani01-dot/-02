@@ -105,6 +105,9 @@ class CalendarBrowserTest(unittest.TestCase):
                 before = heights()
                 page.set_viewport_size({"width": 550, "height": 470})
                 page.wait_for_function("document.documentElement.clientWidth === 550")
+                # clientWidth updates before the asynchronous resize handler.
+                page.wait_for_function("""height => document.querySelector(
+                    '#calendarGrid .day-cell').getBoundingClientRect().height !== height""", arg=before[0])
                 self.assertNotEqual(heights(), before)
 
     def test_program_forecast_and_direct_links_and_independent_flyers(self):
@@ -154,7 +157,11 @@ class CalendarBrowserTest(unittest.TestCase):
         expect(gallery.locator("img")).to_have_count(0)
 
     def test_radio_flyer_search_and_large_png(self):
-        page = self.page(390, 844)
+        for width, height in [(320, 568), (375, 667), (390, 844), (430, 932)]:
+            with self.subTest(width=width):
+                self.check_search_and_png(self.page(width, height))
+
+    def check_search_and_png(self, page):
         expect(page.locator('#daySection .event-row').first).to_contain_text("深夜ラジオ特番")
         page.get_by_label("カレンダーの表示対象").select_option("radio")
         page.get_by_role("button", name="深夜ラジオ特番", exact=False).click()
@@ -164,6 +171,10 @@ class CalendarBrowserTest(unittest.TestCase):
         page.get_by_label("カレンダーの表示対象").select_option("live")
         expect(page.locator("#daySection")).not_to_contain_text("深夜ラジオ特番")
         page.get_by_role("button", name="全期間検索").click()
+        page.locator("#filterToggle").click()
+        expect(page.locator("#searchFilters")).to_be_hidden()
+        page.locator("#filterToggle").click()
+        expect(page.locator("#searchFilters")).to_be_visible()
         page.get_by_role("searchbox").fill("画像テスト公演")
         page.get_by_role("button", name="検索", exact=True).click()
         page.locator("#searchResults").get_by_role("button", name="画像テスト公演", exact=False).click()
@@ -181,6 +192,7 @@ class CalendarBrowserTest(unittest.TestCase):
         expect(page.locator("#weeklyPreview img")).to_be_visible(timeout=10000)
         with page.expect_download() as download:
             page.get_by_role("link", name="PNG保存").click()
+        expect(page.locator("#weeklyDialog .warai-toast")).to_contain_text("PNG")
         blob = Path(download.value.path()).read_bytes()
         self.assertEqual(blob[:8], b"\x89PNG\r\n\x1a\n")
         width, height = (int.from_bytes(blob[i:i+4], "big") for i in (16, 20))
@@ -192,5 +204,80 @@ class CalendarBrowserTest(unittest.TestCase):
         expect(page.locator("#weeklyPreview img")).to_be_visible()
         expect(page.locator("#weeklyStatus")).to_contain_text("2520")
         page.locator("#weeklyDialog [data-close]").click()
+        page.locator("#menuButton").click()
         page.locator("#monthlyCalendarMode").click()
         expect(page.locator("#monthlyListView")).to_contain_text("深夜ラジオ特番")
+
+    def test_touch_navigation_and_sheet_drag(self):
+        for width, height in [(320, 568), (375, 667), (390, 844), (430, 932)]:
+            with self.subTest(width=width):
+                page = self.page(width, height)
+                page.set_default_timeout(5000)
+                errors = []
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                session = page.context.new_cdp_session(page)
+
+                def touch(kind, x=0, y=0):
+                    session.send("Input.dispatchTouchEvent", {
+                        "type": kind,
+                        "touchPoints": [] if kind == "touchEnd" else [{"x": x, "y": y}]
+                    })
+
+                def swipe(x, y, dx, dy):
+                    touch("touchStart", x, y)
+                    for i in range(1, 6):
+                        touch("touchMove", x + dx*i/5, y + dy*i/5)
+                    touch("touchEnd")
+
+                title = page.locator("#monthTitle")
+                swipe(width*.8, 270, -130, 5)
+                expect(title).to_contain_text("12月")
+                swipe(width*.2, 270, 130, 0)
+                expect(title).to_contain_text("11月")
+                for control in ["nextMonth", "nextMonth", "prevMonth", "streamCalendarMode", "normalCalendarMode"]:
+                    page.locator("#" + control).tap()
+                expect(title).to_contain_text("12月")
+                expect(page.locator("#normalCalendarMode")).to_have_attribute("aria-current", "page")
+                page.locator("#calendarToday").click()
+                swipe(width*.5, 380, 5, -105)
+                page.wait_for_function("scrollY > 0")
+                expect(title).to_contain_text("11月")
+                radio = page.get_by_role("button", name="深夜ラジオ特番", exact=False)
+                radio.evaluate("el => el.scrollIntoView({block: 'center'})")
+                radio.evaluate("""el => el.addEventListener('click',
+                    () => window.beforeOpen = scrollY, {capture:true, once:true})""")
+                radio.click()
+                handle = page.locator(".sheet-handle")
+                expect(handle).to_be_visible()
+                page.wait_for_function("document.querySelector('#sheet').getAnimations().length === 0")
+                y = handle.bounding_box()["y"] + 15
+                self.assertTrue(0 < y < height - 100)
+                self.assertEqual(page.evaluate("document.body.style.position"), "fixed")
+                touch("touchStart", width/2, y)
+                touch("touchMove", width/2, y+45)
+                page.wait_for_function("document.querySelector('#sheet').style.transform.includes('translateY')")
+                touch("touchMove", width/2, y+105)
+                touch("touchEnd")
+                expect(page.locator("#sheetOverlay")).not_to_have_class("sheet-overlay open")
+                self.assertAlmostEqual(page.evaluate("scrollY"), page.evaluate("beforeOpen"), delta=1)
+                self.assertEqual(errors, [])
+                page.close()
+
+    def test_reduce_motion_and_favorites(self):
+        page = self.page(375, 667)
+        page.emulate_media(reduced_motion="reduce")
+        page.locator("#nextMonth").click()
+        self.assertEqual(page.locator("#calendarGrid").evaluate("e=>e.getAnimations().length"), 0)
+        page.locator("#quickSearch").click()
+        page.locator("#filterToggle").click()
+        expect(page.locator("#searchFilters")).to_be_hidden()
+        page.locator("#filterToggle").click()
+        expect(page.locator("#searchFilters")).to_be_visible()
+        page.get_by_role("searchbox").fill("画像テスト公演")
+        page.get_by_role("button", name="検索", exact=True).click()
+        page.locator("#searchResults").get_by_role("button", name="画像テスト公演").click()
+        for label in ("追加", "解除"):
+            page.locator("#favoriteButton").click()
+            expect(page.locator(".warai-toast")).to_contain_text(label)
+        page.keyboard.press("Escape")
+        expect(page.locator("#sheet")).to_be_hidden()

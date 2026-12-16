@@ -139,7 +139,7 @@
     const list=Array.isArray(raw)?raw:[raw];
     return [...new Set(list.flatMap(x=>String(x||"").replace(/^\[|\]$/g,"").split(/[／/、,，]+/)).map(x=>x.replace(/^[\s'"\[\]]+|[\s'"\[\]]+$/g,"").trim()).filter(x=>x && x.length<=38 && !/[。！？!?：:『』「」]/.test(x) && !/(?:申込|枚数|座席|整理番号|公演数|チケット|受付|販売|先着|抽選|購入|注意事項|まで|可能|開演|開場|ご案内|料金|入場|詳細)/.test(x)))].join(" / ");
   }
-  function closeDetail(){const d=document.getElementById("presaleDetail");if(d)d.hidden=true;}
+  function closeDetail(){const d=document.getElementById("presaleDetail");if(d && !d.hidden){ d.hidden=true; window.WaraiMonthly.unlockBodyForSheet(); }}
   function openDetail(index){
     const e=shownEntries[index];if(!e)return;
     const panel=document.getElementById("presaleDetail");
@@ -153,7 +153,9 @@
       ${e.end?row("受付終了",`${dateKey(e.end)} ${timeText(e.end)}`):""}
       ${url?`<a class="presale-detail-link" href="${escape(url)}" target="_blank" rel="noopener noreferrer">チケット情報を見る ↗</a>`:""}<div id="presaleFlyers"></div>`;
     window.WaraiExtras.renderFlyers(panel.querySelector("#presaleFlyers"), {...e, trackedPerformers: e.performerIds, records: [{sourceUrl: e.url}]});
+    window.WaraiMonthly.lockBodyForSheet(false);
     panel.hidden=false;
+    panel.querySelector(".presale-detail-close").focus({preventScroll:true});
   }
   function render() {
     ensureView();

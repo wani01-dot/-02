@@ -1691,7 +1691,7 @@
                   15,
 
                 behavior:
-                  "smooth",
+                  matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
               });
             }
           );
@@ -2111,7 +2111,8 @@
   }
 
 
-  function lockBodyForSheet() {
+  let returnFocus;
+  function lockBodyForSheet(isDetail = true) {
 
     if (
       sheetBodyLocked
@@ -2121,6 +2122,14 @@
     }
 
 
+    if (isDetail) {
+      returnFocus = document.activeElement;
+      document.querySelector(".app").inert = true;
+      document.querySelector(".bottom-nav").inert = true;
+      queueMicrotask(() => document.querySelector(
+        "#sheetOverlay.open #sheetClose, #streamSheetOverlay.open #streamSheetClose"
+      )?.focus({preventScroll: true}));
+    }
     sheetScrollY =
       window.scrollY
       ||
@@ -2200,6 +2209,12 @@
     );
 
 
+    if (returnFocus) {
+      document.querySelector(".app").inert = false;
+      document.querySelector(".bottom-nav").inert = false;
+      returnFocus.focus({preventScroll: true});
+      returnFocus = null;
+    }
     sheetBodyLocked =
       false;
   }
@@ -2424,7 +2439,7 @@
       <div class="sheet-handle"></div>
 
       <button
-        id="sheetClose"
+        id="sheetClose" aria-label="閉じる"
         class="sheet-close"
       >
         ×
@@ -2554,7 +2569,7 @@
 
       <div id="eventFlyers"></div>
       <button
-        id="favoriteButton"
+        id="favoriteButton" aria-pressed="${isFavorite}"
         class="
           favorite-button
           ${
@@ -2636,7 +2651,7 @@
 
 
           saveFavorites();
-
+          window.waraiToast(favorites.has(group.key) ? "お気に入りに追加しました" : "お気に入りを解除しました");
           updateDrawerBadges();
 
           openEventSheet(
@@ -2775,6 +2790,7 @@
     document.getElementById("menuButton").setAttribute("aria-expanded", "true");
     document.querySelector(".app").inert = true;
     document.querySelector(".bottom-nav").inert = true;
+    lockBodyForSheet(false);
     drawerOverlay.classList.add("open");
     document.getElementById("drawerClose").focus();
   }
@@ -2782,6 +2798,7 @@
   function closeDrawer() {
     if (!drawerOverlay.classList.contains("open")) return;
     drawerOverlay.classList.remove("open");
+    unlockBodyForSheet();
     document.querySelector(".app").inert = false;
     document.querySelector(".bottom-nav").inert = false;
     const button = document.getElementById("menuButton");
@@ -2954,7 +2971,7 @@
 
     window.scrollTo({
       top: 0,
-      behavior: "smooth",
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
   }
 
@@ -3674,7 +3691,11 @@
       <form id="archiveSearchForm">
         <input id="searchInput" class="search-input" type="search"
           placeholder="公演名・会場・出演者・年月" aria-label="検索キーワード" autocomplete="off">
-        <div class="archive-controls">
+        <div class="search-actions">
+          <button type="button" id="filterToggle" aria-controls="searchFilters" aria-expanded="true">絞り込み</button>
+          <button type="submit">検索</button>
+        </div>
+        <div class="archive-controls" id="searchFilters">
           <label>出演者 <select id="searchPerformer"><option value="">すべて</option>
             ${performers.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("")}
           </select></label>
@@ -3684,12 +3705,17 @@
           <label>並び順 <select id="searchOrder"><option value="desc">新しい順</option>
             <option value="asc">古い順</option>
           </select></label>
-          <button type="submit">検索</button>
         </div>
       </form>
       <div id="searchHistory"></div>
       <div id="searchResults"></div>`;
     const form = document.getElementById("archiveSearchForm");
+    const toggle = document.getElementById("filterToggle");
+    const filters = document.getElementById("searchFilters");
+    toggle.onclick = () => {
+      filters.hidden = !filters.hidden;
+      toggle.setAttribute("aria-expanded", String(!filters.hidden));
+    };
     const input = document.getElementById("searchInput");
     const results = document.getElementById("searchResults");
     const entries = document.getElementById("searchHistory");
@@ -3783,7 +3809,7 @@
     getMonth: () => new Date(currentMonth),
     getGroups: () => archiveGroups,
     search: () => { document.getElementById("normalCalendarMode")?.click(); showPage("search"); document.getElementById("searchInput")?.focus(); },
-    closeDrawer,
+    closeDrawer, lockBodyForSheet, unlockBodyForSheet,
     getPerformers: () => performers,
     open: key => {
       const group = archiveGroups.find(item => item.key === key);
@@ -4121,9 +4147,7 @@
           updateDrawerBadges();
 
 
-          alert(
-            "お気に入りを解除しました。"
-          );
+          window.waraiToast("お気に入りを解除しました");
         }
       );
   }
@@ -4504,9 +4528,10 @@
         "Escape"
       ) {
 
-        closeDrawer();
-
-        closeSheet();
+        if (document.querySelector("dialog[open]")) return;
+        if (drawerOverlay.classList.contains("open")) closeDrawer();
+        else if (sheetOverlay.classList.contains("open")) closeSheet();
+        else document.querySelector("#streamSheetOverlay.open #streamSheetClose")?.click();
       }
     }
   );
