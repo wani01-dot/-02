@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026-12-17T07:42:11.849952+00:00",
-  "total": 285,
+  "syncedAt": "2026-12-17T14:39:41.085797+00:00",
+  "total": 286,
   "ticketListedCount": 0,
-  "ticketUnlistedCount": 285,
+  "ticketUnlistedCount": 286,
   "ticketOptionCount": 0,
   "salePeriodCount": 0,
   "events": [
@@ -5802,6 +5802,7 @@
       "performersText": [
         "[ネタ＆コーナーライブ]コロコロチキチキペッパーズ",
         "／ヘンダーソン",
+        "／ダンビラムーチョ",
         "／めぞん",
         "／軟水",
         "／ピュート",
@@ -5852,6 +5853,7 @@
       "performersText": [
         "[ネタ＆コーナーライブ]コロコロチキチキペッパーズ",
         "／ヘンダーソン",
+        "／ダンビラムーチョ",
         "／めぞん",
         "／軟水",
         "／ピュート",
@@ -5902,6 +5904,7 @@
       "performersText": [
         "[ネタ＆コーナーライブ]コロコロチキチキペッパーズ",
         "／ヘンダーソン",
+        "／ダンビラムーチョ",
         "／めぞん",
         "／軟水",
         "／ピュート",
@@ -6178,6 +6181,43 @@
       ],
       "discoveryUrls": [
         "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/?id=23274"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
+      "performerId": "maison",
+      "date": "2026-12-21",
+      "openTime": "21:15",
+      "startTime": "21:30",
+      "title": "漫才頂上決戦2026アフタートーク！in渋谷よしもと漫才劇場",
+      "venue": "渋谷よしもと漫才劇場",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://shibuya-manzaigekijyo.yoshimoto.co.jp/schedule/?id=25179",
+      "theaterId": "shibuya",
+      "theaterName": "渋谷",
+      "performersText": [
+        "[企画ライブ]ダンビラムーチョ／ケビンス／めぞん／イチゴ／大王"
+      ],
+      "newUntil": "2026-12-19T13:06:04.759192+00:00",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://shibuya-manzaigekijyo.yoshimoto.co.jp/schedule/?id=25179"
       ],
       "ticketMatches": [],
       "ticketListed": false,
@@ -6559,10 +6599,10 @@
       "theaterName": "幕張",
       "performersText": [
         "ショウショウ",
-        "／イチキップリン",
         "／もりやすバンバンビガロ",
         "／サルゴリラ",
         "／カーネーション",
+        "／イチキップリン",
         "／オズワルド",
         "／蛙亭",
         "／めぞん"
@@ -6652,10 +6692,10 @@
       "theaterName": "幕張",
       "performersText": [
         "ショウショウ",
-        "／イチキップリン",
         "／もりやすバンバンビガロ",
         "／サルゴリラ",
         "／カーネーション",
+        "／イチキップリン",
         "／オズワルド",
         "／蛙亭",
         "／めぞん"
@@ -7335,6 +7375,7 @@
         "ダイタク",
         "／ちょんまげラーメン",
         "／ビスケットブラザーズ",
+        "／ダブルヒガシ",
         "／めぞん",
         "／ヨネダ2000",
         "／アイラブ地球",
@@ -7617,7 +7658,8 @@
         "群青団地",
         "人間横丁",
         "シャワーカーテニスト",
-        "海老車"
+        "海老車",
+        "ボブのコーラ"
       ],
       "newUntil": "",
       "trackedPerformers": [
@@ -8056,7 +8098,8 @@
       "theaterId": "omiya",
       "theaterName": "大宮",
       "performersText": [
-        "５ＧＡＰ",
+        "レギュラー",
+        "／５ＧＡＰ",
         "／ぼる塾",
         "／ニッポンの社長",
         "／ゆにばーす",
@@ -8099,7 +8142,8 @@
       "theaterId": "omiya",
       "theaterName": "大宮",
       "performersText": [
-        "５ＧＡＰ",
+        "レギュラー",
+        "／５ＧＡＰ",
         "／ぼる塾",
         "／ニッポンの社長",
         "／ゆにばーす",
@@ -8194,7 +8238,8 @@
       "theaterId": "omiya",
       "theaterName": "大宮",
       "performersText": [
-        "５ＧＡＰ",
+        "レギュラー",
+        "／５ＧＡＰ",
         "／ぼる塾",
         "／ニッポンの社長",
         "／ゆにばーす",
