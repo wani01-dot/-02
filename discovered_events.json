@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026-12-19T08:40:11.770209+00:00",
-  "total": 286,
+  "syncedAt": "2026-12-19T14:43:07.329946+00:00",
+  "total": 289,
   "ticketListedCount": 0,
-  "ticketUnlistedCount": 286,
+  "ticketUnlistedCount": 289,
   "ticketOptionCount": 0,
   "salePeriodCount": 0,
   "events": [
@@ -7756,12 +7756,19 @@
         "／レギュラー",
         "／ぼる塾",
         "／囲碁将棋",
-        "／しずる／守谷日和／ネルソンズ",
+        "／しずる",
+        "／守谷日和",
+        "／ネルソンズ",
         "／いぬ",
         "／マルセイユ",
-        "／滝音／ドンデコルテ",
+        "／滝音",
+        "／ドンデコルテ",
         "／めぞん",
-        "／九条ジョー／ケビンス／ミカボ／イチゴ／オダウエダ"
+        "／九条ジョー",
+        "／ケビンス",
+        "／ミカボ",
+        "／イチゴ",
+        "／オダウエダ"
       ],
       "newUntil": "2026-12-16T05:16:17.713327+00:00",
       "trackedPerformers": [
@@ -8350,7 +8357,8 @@
       "performersText": [
         "ケビンス",
         "／めぞん",
-        "／CITY／マルセイユ"
+        "／CITY",
+        "／マルセイユ"
       ],
       "newUntil": "",
       "trackedPerformers": [
@@ -12334,6 +12342,138 @@
       ],
       "discoveryUrls": [
         "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/?id=24442"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
+      "performerId": "maison",
+      "date": "2027-02-11",
+      "openTime": "11:15",
+      "startTime": "11:30",
+      "title": "11:30開演 『福岡よしもとお笑いライブ』 ※子ども料金、高校生料金あり",
+      "venue": "よしもと福岡 大和証券劇場",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://fukuokagekijyo.yoshimoto.co.jp/schedule/?id=24582",
+      "theaterId": "fukuoka",
+      "theaterName": "福岡",
+      "performersText": [
+        "テンダラー",
+        "／ミキ",
+        "／ロングコートダディ",
+        "／ダイタク",
+        "／ゆにばーす",
+        "／めぞん",
+        "／大王",
+        "／＜ゲームコーナー＞／他"
+      ],
+      "newUntil": "2026-12-21T12:01:48.637254+00:00",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://fukuokagekijyo.yoshimoto.co.jp/schedule/?id=24582"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
+      "performerId": "maison",
+      "date": "2027-02-11",
+      "openTime": "13:25",
+      "startTime": "13:40",
+      "title": "13:40開演 『福岡よしもとお笑いライブ』 ※子ども料金、高校生料金あり",
+      "venue": "よしもと福岡 大和証券劇場",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://fukuokagekijyo.yoshimoto.co.jp/schedule/?id=24592",
+      "theaterId": "fukuoka",
+      "theaterName": "福岡",
+      "performersText": [
+        "テンダラー",
+        "／ミキ",
+        "／ロングコートダディ",
+        "／ダイタク",
+        "／ゆにばーす",
+        "／めぞん",
+        "／大王",
+        "／＜ゲームコーナー＞／他"
+      ],
+      "newUntil": "2026-12-21T12:01:48.637254+00:00",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://fukuokagekijyo.yoshimoto.co.jp/schedule/?id=24592"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
+      "performerId": "maison",
+      "date": "2027-02-11",
+      "openTime": "15:35",
+      "startTime": "15:50",
+      "title": "15:50開演 『福岡よしもとお笑いライブ』 ※子ども料金、高校生料金あり",
+      "venue": "よしもと福岡 大和証券劇場",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://fukuokagekijyo.yoshimoto.co.jp/schedule/?id=24602",
+      "theaterId": "fukuoka",
+      "theaterName": "福岡",
+      "performersText": [
+        "テンダラー",
+        "／ミキ",
+        "／ロングコートダディ",
+        "／ダイタク",
+        "／ゆにばーす",
+        "／めぞん",
+        "／大王",
+        "／＜ゲームコーナー＞／他"
+      ],
+      "newUntil": "2026-12-21T12:01:48.637254+00:00",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://fukuokagekijyo.yoshimoto.co.jp/schedule/?id=24602"
       ],
       "ticketMatches": [],
       "ticketListed": false,
