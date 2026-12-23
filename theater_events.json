@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-22T11:19:20.992388+00:00",
+  "syncedAt": "2026-12-23T03:09:03.989135+00:00",
   "events": [
     {
       "performerId": "pyuto",
@@ -13862,6 +13862,40 @@
       "theaterSourceKey": "theater|fukuoka|maison|2027-02-11|15:50|1550開演福岡よしもとお笑いライブ※子ども料金、高校生料金あり",
       "firstSeenAt": "2026-12-19T12:01:48.637254+00:00",
       "newUntil": "2026-12-21T12:01:48.637254+00:00"
+    },
+    {
+      "performerId": "maison",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "officialEventId": "25794",
+      "date": "2027-01-25",
+      "openTime": "20:45",
+      "startTime": "21:00",
+      "endTime": "22:00",
+      "title": "マッドサイエンティスト4～大喜利編～",
+      "venue": "よしもと幕張イオンモール劇場",
+      "source": "theater",
+      "sourceUrl": "https://makuhari.yoshimoto.co.jp/schedule/?id=25794",
+      "theaterId": "makuhari",
+      "theaterName": "幕張",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/24966/63683",
+      "streamingUrl": "",
+      "ticketStatus": "",
+      "ticketNotice": "■チケット情報■\r\n\r\n＜FANY ID会員先行＞\r\n抽選受付：12/29(火) 11:00 〜 1/4(月) 11:00\r\n当落発表：1/5(火) 18:00頃\r\n\r\n一般発売：1/6(水) 10:00\r\n\r\nオンラインチケット発売：1/6(水) 10:00\r\n\r\n※未就学児入場不可",
+      "ticketOptions": [],
+      "salePeriods": [],
+      "performersText": [
+        "めぞん 吉野／ゼロカラン ワキ／金魚番長 箕輪／兄弟 紅葉"
+      ],
+      "publishedVia": "theater",
+      "hasStreaming": true,
+      "streamingPrice": "\\1,500",
+      "advancePrice": "\\2,000",
+      "doorPrice": "\\2,500",
+      "theaterSourceKey": "theater|makuhari|maison|2027-01-25|21:00|マッドサイエンティスト4大喜利編",
+      "firstSeenAt": "2026-12-23T03:06:09.699123+00:00",
+      "newUntil": "2026-12-25T03:06:09.699123+00:00"
     }
   ]
 }
