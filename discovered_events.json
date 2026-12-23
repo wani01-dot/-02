@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026-12-23T01:42:00.978200+00:00",
-  "total": 287,
+  "syncedAt": "2026-12-23T07:53:48.128777+00:00",
+  "total": 288,
   "ticketListedCount": 0,
-  "ticketUnlistedCount": 287,
+  "ticketUnlistedCount": 288,
   "ticketOptionCount": 0,
   "salePeriodCount": 0,
   "events": [
@@ -8591,7 +8591,11 @@
         "[企画ライブ]めぞん",
         "／ビューティフルトーキョーマンズ 鈴木",
         "／ソマオ・ミートボール",
-        "／そいそ～す"
+        "／そいそ～す",
+        "／プリズンクイズチャンネル",
+        "／タケゾウ",
+        "／ネネネ",
+        "／美バンブー"
       ],
       "newUntil": "",
       "trackedPerformers": [
@@ -8986,6 +8990,7 @@
         "／ビューティフルトーキョーマンズ",
         "／ピュート ポイント",
         "／ナユタ ホリコシ",
+        "／ミックストマトジュース 加地キャノン",
         "／MC：kento fukaya"
       ],
       "newUntil": "",
@@ -11341,6 +11346,43 @@
       ],
       "discoveryUrls": [
         "https://shibuya-manzaigekijyo.yoshimoto.co.jp/schedule/?id=24577"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
+      "performerId": "maison",
+      "date": "2027-01-25",
+      "openTime": "20:45",
+      "startTime": "21:00",
+      "title": "マッドサイエンティスト4～大喜利編～",
+      "venue": "よしもと幕張イオンモール劇場",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://makuhari.yoshimoto.co.jp/schedule/?id=25794",
+      "theaterId": "makuhari",
+      "theaterName": "幕張",
+      "performersText": [
+        "めぞん 吉野／ゼロカラン ワキ／金魚番長 箕輪／兄弟 紅葉"
+      ],
+      "newUntil": "2026-12-25T03:06:09.699123+00:00",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://makuhari.yoshimoto.co.jp/schedule/?id=25794"
       ],
       "ticketMatches": [],
       "ticketListed": false,
