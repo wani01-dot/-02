@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-24T16:04:22.465210+00:00",
+  "syncedAt": "2026-12-24T17:04:15.729447+00:00",
   "events": [
     {
       "performerId": "pyuto",
@@ -15704,6 +15704,40 @@
       "theaterSourceKey": "theater|roppongi|nansui|2027-02-22|21:15|軟水新ネタライブ俺のつけ麺味しないんだけど",
       "firstSeenAt": "2026-12-24T10:06:02.186720+00:00",
       "newUntil": "2026-12-26T10:06:02.186720+00:00"
+    },
+    {
+      "performerId": "nansui",
+      "trackedPerformers": [
+        "nansui"
+      ],
+      "officialEventId": "25371",
+      "date": "2027-02-21",
+      "openTime": "19:15",
+      "startTime": "19:30",
+      "endTime": "20:30",
+      "title": "19：30開演/「三遊間×軟水×兄弟」",
+      "venue": "よしもと漫才劇場",
+      "source": "theater",
+      "sourceUrl": "https://manzaigekijyo.yoshimoto.co.jp/schedule/?id=25371",
+      "theaterId": "manzaigekijyo",
+      "theaterName": "よしもと漫才劇場",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/24721/63054",
+      "streamingUrl": "",
+      "ticketStatus": "",
+      "ticketNotice": "-----------------------------------------\r\n※公演時間は約60分です。\r\n※全席指定となります。\r\n\r\n※オンライン配信もございます。\r\n※前売券が完売した際には、当日券がない場合がございます。\r\n\r\n★チケット発売日\r\n＜プレミアム会員・IDメンバー会員先行＞\r\n先行抽選：12/25（金）11:00～12/28（月）11:00\r\n※先行申込での決済方法は、「クレジットカード」のみとなります。\r\n※先行販売で完売した場合は、一般販売はございません。\r\n\r\n一般発売：1/5（火）10:00\r\nオンラインチケット発売：1/10（日）10:00",
+      "ticketOptions": [],
+      "salePeriods": [],
+      "performersText": [
+        "三遊間／軟水／兄弟"
+      ],
+      "publishedVia": "theater",
+      "hasStreaming": true,
+      "streamingPrice": "\\1,500",
+      "advancePrice": "\\1,500",
+      "doorPrice": "\\1,800",
+      "theaterSourceKey": "theater|manzaigekijyo|nansui|2027-02-21|19:30|1930開演/三遊間×軟水×兄弟",
+      "firstSeenAt": "2026-12-24T17:01:29.688642+00:00",
+      "newUntil": "2026-12-26T17:01:29.688642+00:00"
     }
   ]
 }
