@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-25T11:08:51.234692+00:00",
+  "syncedAt": "2026-12-25T12:58:20.422376+00:00",
   "events": [
     {
       "performerId": "pyuto",
@@ -15980,6 +15980,40 @@
       "advancePrice": "\\5,000",
       "doorPrice": "\\5,500",
       "theaterSourceKey": "theater|shibuya|maison|2027-02-20|19:30|やさしいズタイpresents素敵渋谷九景連夜《チッケスと強いカタチ団体戦と超超超、超超超、超超超超超難問王決定戦超チム決戦》"
+    },
+    {
+      "performerId": "nansui",
+      "trackedPerformers": [
+        "nansui"
+      ],
+      "officialEventId": "24171",
+      "date": "2027-01-10",
+      "openTime": "18:30",
+      "startTime": "18:45",
+      "endTime": "19:45",
+      "title": "ブラゴーリ統括ライブ「本気」",
+      "venue": "渋谷よしもと漫才劇場",
+      "source": "theater",
+      "sourceUrl": "https://shibuya-manzaigekijyo.yoshimoto.co.jp/schedule/?id=24171",
+      "theaterId": "shibuya",
+      "theaterName": "渋谷",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/24157/61727",
+      "streamingUrl": "",
+      "ticketStatus": "",
+      "ticketNotice": "今アツい！ブラゴーリの本気はここにあります！\r\n\r\n■チケット情報■\r\n\r\n一般発売：12/27(日) 10:00\r\n\r\nオンラインチケット発売：12/27(日) 10:00\r\n\r\n※劇場内での飲食不可（ペットボトル等ふたができるお飲み物は可）",
+      "ticketOptions": [],
+      "salePeriods": [],
+      "performersText": [
+        "[企画ライブ]ブラゴーリ／軟水／他"
+      ],
+      "publishedVia": "theater",
+      "hasStreaming": true,
+      "streamingPrice": "\\1,300",
+      "advancePrice": "\\2,000",
+      "doorPrice": "\\2,500",
+      "theaterSourceKey": "theater|shibuya|nansui|2027-01-10|18:45|ブラゴリ統括ライブ本気",
+      "firstSeenAt": "2026-12-25T12:55:52.079609+00:00",
+      "newUntil": "2026-12-27T12:55:52.079609+00:00"
     }
   ]
 }
