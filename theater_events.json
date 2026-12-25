@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-25T01:43:26.281373+00:00",
+  "syncedAt": "2026-12-25T01:54:24.421111+00:00",
   "events": [
     {
       "performerId": "pyuto",
@@ -6882,7 +6882,11 @@
         "／エグい速さ",
         "／ニコミハジメテ",
         "／伝書鳩",
-        "／ド天国"
+        "／ド天国",
+        "[コーナー出演者]MC：伝書鳩",
+        "／kento fukaya",
+        "／軟水",
+        "／エグい速さ"
       ],
       "publishedVia": "theater",
       "hasStreaming": false,
@@ -6928,7 +6932,11 @@
         "／エグい速さ",
         "／ニコミハジメテ",
         "／伝書鳩",
-        "／ド天国"
+        "／ド天国",
+        "[コーナー出演者]MC：伝書鳩",
+        "／kento fukaya",
+        "／軟水",
+        "／エグい速さ"
       ],
       "publishedVia": "theater",
       "hasStreaming": false,
@@ -6999,7 +7007,11 @@
         "／ぺ",
         "／ニコミハジメテ",
         "／伝書鳩",
-        "／ド天国"
+        "／ド天国",
+        "[コーナー出演者]MC：インテイク",
+        "／ピュート",
+        "／ぺ",
+        "／ニコミハジメテ"
       ],
       "publishedVia": "theater",
       "hasStreaming": false,
@@ -7045,7 +7057,11 @@
         "／ぺ",
         "／ニコミハジメテ",
         "／伝書鳩",
-        "／ド天国"
+        "／ド天国",
+        "[コーナー出演者]MC：インテイク",
+        "／ピュート",
+        "／ぺ",
+        "／ニコミハジメテ"
       ],
       "publishedVia": "theater",
       "hasStreaming": false,
@@ -7071,7 +7087,7 @@
       "title": "神保町マンゲキお笑いライブ 年末SP",
       "venue": "神保町よしもと漫才劇場",
       "source": "theater",
-      "sourceUrl": "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/",
+      "sourceUrl": "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/?id=24108",
       "theaterId": "jimbocho",
       "theaterName": "神保町",
       "ticketStatus": "",
@@ -7081,12 +7097,38 @@
       "saleCategory": "",
       "salePeriods": [],
       "performersText": [
-        "[ネタ出演者]めぞん／kento fukaya／太鵬／軟水／ピュート／インテイク／他"
+        "[ネタ出演者]めぞん",
+        "／kento fukaya",
+        "／太鵬",
+        "／軟水",
+        "／ピュート",
+        "／インテイク",
+        "／金魚番長",
+        "／ぺ",
+        "／デジタルバッハ",
+        "／ニコミハジメテ",
+        "／ド天国",
+        "[コーナー出演者]MC：金魚番長",
+        "／めぞん",
+        "／デジタルバッハ",
+        "／ド天国"
       ],
       "publishedVia": "theater",
       "hasStreaming": false,
       "streamingPrice": "",
-      "theaterSourceKey": "theater|jimbocho|maison|2026-12-27|15:00|神保町マンゲキお笑いライブ年末sp"
+      "theaterSourceKey": "theater|jimbocho|maison|2026-12-27|15:00|神保町マンゲキお笑いライブ年末sp",
+      "trackedPerformers": [
+        "maison",
+        "pyuto",
+        "nansui"
+      ],
+      "officialEventId": "24108",
+      "endTime": "16:15",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/23432/59912",
+      "streamingUrl": "",
+      "ticketNotice": "■変更履歴■\r\n[追加]\r\n金魚番長(12/12)\r\nニコミハジメテ、ド天国(12/18)\r\nぺ、デジタルバッハ(12/24)",
+      "advancePrice": "\\3,300",
+      "doorPrice": "\\3,800"
     },
     {
       "performerId": "nansui",
@@ -7116,6 +7158,10 @@
         "／ぺ",
         "／デジタルバッハ",
         "／ニコミハジメテ",
+        "／ド天国",
+        "[コーナー出演者]MC：金魚番長",
+        "／めぞん",
+        "／デジタルバッハ",
         "／ド天国"
       ],
       "publishedVia": "theater",
@@ -7123,6 +7169,7 @@
       "streamingPrice": "",
       "theaterSourceKey": "theater|jimbocho|nansui|2026-12-27|15:00|神保町マンゲキお笑いライブ年末sp",
       "trackedPerformers": [
+        "maison",
         "pyuto",
         "nansui"
       ],
@@ -7162,6 +7209,10 @@
         "／ぺ",
         "／デジタルバッハ",
         "／ニコミハジメテ",
+        "／ド天国",
+        "[コーナー出演者]MC：金魚番長",
+        "／めぞん",
+        "／デジタルバッハ",
         "／ド天国"
       ],
       "publishedVia": "theater",
@@ -7169,6 +7220,7 @@
       "streamingPrice": "",
       "theaterSourceKey": "theater|jimbocho|pyuto|2026-12-27|15:00|神保町マンゲキお笑いライブ年末sp",
       "trackedPerformers": [
+        "maison",
         "pyuto",
         "nansui"
       ],
@@ -7849,7 +7901,7 @@
       "title": "神保町マンゲキお笑いライブ お正月SP",
       "venue": "神保町よしもと漫才劇場",
       "source": "theater",
-      "sourceUrl": "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/",
+      "sourceUrl": "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/?id=24318",
       "theaterId": "jimbocho",
       "theaterName": "神保町",
       "ticketStatus": "",
@@ -7859,12 +7911,29 @@
       "saleCategory": "",
       "salePeriods": [],
       "performersText": [
-        "[ネタ出演者]めぞん／kento fukaya／素敵じゃないか／世間知らズ／ブラゴーリ／イチゴ／金魚番長／他"
+        "[ネタ出演者]蛙亭／めぞん",
+        "／kento fukaya",
+        "／素敵じゃないか",
+        "／世間知らズ",
+        "／ブラゴーリ",
+        "／イチゴ",
+        "／金魚番長",
+        "／湘南ブースト／他"
       ],
       "publishedVia": "theater",
       "hasStreaming": false,
       "streamingPrice": "",
-      "theaterSourceKey": "theater|jimbocho|maison|2027-01-01|11:00|神保町マンゲキお笑いライブお正月sp"
+      "theaterSourceKey": "theater|jimbocho|maison|2027-01-01|11:00|神保町マンゲキお笑いライブお正月sp",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "officialEventId": "24318",
+      "endTime": "12:15",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/23451/59950",
+      "streamingUrl": "",
+      "ticketNotice": "東京マンゲキイチオシの若手芸人から人気芸人まで多数出演！\r\n漫才、コント、ピン芸、ゲームコーナーなどバラエティに富んだお笑いをお楽しみ頂ける、大満足間違いなしの75分お笑いライブ！\r\n新年も神保町よしもと漫才劇場をよろしくお願いいたします！\r\n\r\n■チケット■\r\n全席指定\r\n〇先行販売：\r\n　・FANY IDプレミアムメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n　・FANY IDメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n\r\n〇一般販売： 12/5 (土) 10:00\r\n\r\n■変更履歴■\r\n[追加]\r\n蛙亭、湘南ブースト(12/25)",
+      "advancePrice": "\\3,300",
+      "doorPrice": "\\3,800"
     },
     {
       "performerId": "nansui",
@@ -7986,7 +8055,7 @@
       "title": "神保町マンゲキお笑いライブ お正月SP",
       "venue": "神保町よしもと漫才劇場",
       "source": "theater",
-      "sourceUrl": "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/",
+      "sourceUrl": "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/?id=24319",
       "theaterId": "jimbocho",
       "theaterName": "神保町",
       "ticketStatus": "",
@@ -7996,12 +8065,29 @@
       "saleCategory": "",
       "salePeriods": [],
       "performersText": [
-        "[ネタ出演者]めぞん／kento fukaya／素敵じゃないか／世間知らズ／ブラゴーリ／イチゴ／金魚番長／他"
+        "[ネタ出演者]蛙亭／めぞん",
+        "／kento fukaya",
+        "／素敵じゃないか",
+        "／世間知らズ",
+        "／ブラゴーリ",
+        "／イチゴ",
+        "／金魚番長",
+        "／湘南ブースト／他"
       ],
       "publishedVia": "theater",
       "hasStreaming": false,
       "streamingPrice": "",
-      "theaterSourceKey": "theater|jimbocho|maison|2027-01-01|13:00|神保町マンゲキお笑いライブお正月sp"
+      "theaterSourceKey": "theater|jimbocho|maison|2027-01-01|13:00|神保町マンゲキお笑いライブお正月sp",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "officialEventId": "24319",
+      "endTime": "14:15",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/23451/59951",
+      "streamingUrl": "",
+      "ticketNotice": "東京マンゲキイチオシの若手芸人から人気芸人まで多数出演！\r\n漫才、コント、ピン芸、ゲームコーナーなどバラエティに富んだお笑いをお楽しみ頂ける、大満足間違いなしの75分お笑いライブ！\r\n新年も神保町よしもと漫才劇場をよろしくお願いいたします！\r\n\r\n■チケット■\r\n全席指定\r\n〇先行販売：\r\n　・FANY IDプレミアムメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n　・FANY IDメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n\r\n〇一般販売： 12/5 (土) 10:00\r\n\r\n■変更履歴■\r\n[追加]\r\n蛙亭、湘南ブースト(12/25)",
+      "advancePrice": "\\3,300",
+      "doorPrice": "\\3,800"
     },
     {
       "performerId": "maison",
@@ -8011,7 +8097,7 @@
       "title": "神保町マンゲキお笑いライブ お正月SP",
       "venue": "神保町よしもと漫才劇場",
       "source": "theater",
-      "sourceUrl": "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/",
+      "sourceUrl": "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/?id=24320",
       "theaterId": "jimbocho",
       "theaterName": "神保町",
       "ticketStatus": "",
@@ -8021,12 +8107,29 @@
       "saleCategory": "",
       "salePeriods": [],
       "performersText": [
-        "[ネタ出演者]めぞん／kento fukaya／素敵じゃないか／世間知らズ／ブラゴーリ／イチゴ／金魚番長／他"
+        "[ネタ出演者]蛙亭／めぞん",
+        "／kento fukaya",
+        "／素敵じゃないか",
+        "／世間知らズ",
+        "／ブラゴーリ",
+        "／イチゴ",
+        "／金魚番長",
+        "／湘南ブースト／他"
       ],
       "publishedVia": "theater",
       "hasStreaming": false,
       "streamingPrice": "",
-      "theaterSourceKey": "theater|jimbocho|maison|2027-01-01|15:00|神保町マンゲキお笑いライブお正月sp"
+      "theaterSourceKey": "theater|jimbocho|maison|2027-01-01|15:00|神保町マンゲキお笑いライブお正月sp",
+      "trackedPerformers": [
+        "maison"
+      ],
+      "officialEventId": "24320",
+      "endTime": "16:15",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/23451/59952",
+      "streamingUrl": "",
+      "ticketNotice": "東京マンゲキイチオシの若手芸人から人気芸人まで多数出演！\r\n漫才、コント、ピン芸、ゲームコーナーなどバラエティに富んだお笑いをお楽しみ頂ける、大満足間違いなしの75分お笑いライブ！\r\n新年も神保町よしもと漫才劇場をよろしくお願いいたします！\r\n\r\n■チケット■\r\n全席指定\r\n〇先行販売：\r\n　・FANY IDプレミアムメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n　・FANY IDメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n\r\n〇一般販売： 12/5 (土) 10:00\r\n\r\n■変更履歴■\r\n[追加]\r\n蛙亭、湘南ブースト(12/25)",
+      "advancePrice": "\\3,300",
+      "doorPrice": "\\3,800"
     },
     {
       "performerId": "nansui",
@@ -8899,7 +9002,7 @@
       "salePeriods": [],
       "performersText": [
         "[ネタ出演者]マルセイユ",
-        "／ケビンス",
+        "／やさしいズ／ケビンス",
         "／生ファラオ",
         "／軟水",
         "／ピュート",
@@ -8920,7 +9023,7 @@
       "endTime": "12:15",
       "ticketUrl": "https://ticket.fany.lol/event/detail/23451/59959",
       "streamingUrl": "",
-      "ticketNotice": "東京マンゲキイチオシの若手芸人から人気芸人まで多数出演！\r\n漫才、コント、ピン芸、ゲームコーナーなどバラエティに富んだお笑いをお楽しみ頂ける、大満足間違いなしの75分お笑いライブ！\r\n新年も神保町よしもと漫才劇場をよろしくお願いいたします！\r\n\r\n■チケット■\r\n全席指定\r\n〇先行販売：\r\n　・FANY IDプレミアムメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n　・FANY IDメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n\r\n〇一般販売： 12/5 (土) 10:00",
+      "ticketNotice": "東京マンゲキイチオシの若手芸人から人気芸人まで多数出演！\r\n漫才、コント、ピン芸、ゲームコーナーなどバラエティに富んだお笑いをお楽しみ頂ける、大満足間違いなしの75分お笑いライブ！\r\n新年も神保町よしもと漫才劇場をよろしくお願いいたします！\r\n\r\n■チケット■\r\n全席指定\r\n〇先行販売：\r\n　・FANY IDプレミアムメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n　・FANY IDメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n\r\n〇一般販売： 12/5 (土) 10:00\r\n\r\n■変更履歴■\r\n[追加]\r\nやさしいズ(12/25)",
       "advancePrice": "\\3,300",
       "doorPrice": "\\3,800"
     },
@@ -8943,7 +9046,7 @@
       "salePeriods": [],
       "performersText": [
         "[ネタ出演者]マルセイユ",
-        "／ケビンス",
+        "／やさしいズ／ケビンス",
         "／生ファラオ",
         "／軟水",
         "／ピュート",
@@ -8964,7 +9067,7 @@
       "endTime": "12:15",
       "ticketUrl": "https://ticket.fany.lol/event/detail/23451/59959",
       "streamingUrl": "",
-      "ticketNotice": "東京マンゲキイチオシの若手芸人から人気芸人まで多数出演！\r\n漫才、コント、ピン芸、ゲームコーナーなどバラエティに富んだお笑いをお楽しみ頂ける、大満足間違いなしの75分お笑いライブ！\r\n新年も神保町よしもと漫才劇場をよろしくお願いいたします！\r\n\r\n■チケット■\r\n全席指定\r\n〇先行販売：\r\n　・FANY IDプレミアムメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n　・FANY IDメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n\r\n〇一般販売： 12/5 (土) 10:00",
+      "ticketNotice": "東京マンゲキイチオシの若手芸人から人気芸人まで多数出演！\r\n漫才、コント、ピン芸、ゲームコーナーなどバラエティに富んだお笑いをお楽しみ頂ける、大満足間違いなしの75分お笑いライブ！\r\n新年も神保町よしもと漫才劇場をよろしくお願いいたします！\r\n\r\n■チケット■\r\n全席指定\r\n〇先行販売：\r\n　・FANY IDプレミアムメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n　・FANY IDメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n\r\n〇一般販売： 12/5 (土) 10:00\r\n\r\n■変更履歴■\r\n[追加]\r\nやさしいズ(12/25)",
       "advancePrice": "\\3,300",
       "doorPrice": "\\3,800"
     },
@@ -9030,7 +9133,7 @@
       "salePeriods": [],
       "performersText": [
         "[ネタ出演者]マルセイユ",
-        "／ケビンス",
+        "／やさしいズ／ケビンス",
         "／生ファラオ",
         "／軟水",
         "／ピュート",
@@ -9051,7 +9154,7 @@
       "endTime": "14:15",
       "ticketUrl": "https://ticket.fany.lol/event/detail/23451/59960",
       "streamingUrl": "",
-      "ticketNotice": "東京マンゲキイチオシの若手芸人から人気芸人まで多数出演！\r\n漫才、コント、ピン芸、ゲームコーナーなどバラエティに富んだお笑いをお楽しみ頂ける、大満足間違いなしの75分お笑いライブ！\r\n新年も神保町よしもと漫才劇場をよろしくお願いいたします！\r\n\r\n■チケット■\r\n全席指定\r\n〇先行販売：\r\n　・FANY IDプレミアムメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n　・FANY IDメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n\r\n〇一般販売： 12/5 (土) 10:00",
+      "ticketNotice": "東京マンゲキイチオシの若手芸人から人気芸人まで多数出演！\r\n漫才、コント、ピン芸、ゲームコーナーなどバラエティに富んだお笑いをお楽しみ頂ける、大満足間違いなしの75分お笑いライブ！\r\n新年も神保町よしもと漫才劇場をよろしくお願いいたします！\r\n\r\n■チケット■\r\n全席指定\r\n〇先行販売：\r\n　・FANY IDプレミアムメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n　・FANY IDメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n\r\n〇一般販売： 12/5 (土) 10:00\r\n\r\n■変更履歴■\r\n[追加]\r\nやさしいズ(12/25)",
       "advancePrice": "\\3,300",
       "doorPrice": "\\3,800"
     },
@@ -9074,7 +9177,7 @@
       "salePeriods": [],
       "performersText": [
         "[ネタ出演者]マルセイユ",
-        "／ケビンス",
+        "／やさしいズ／ケビンス",
         "／生ファラオ",
         "／軟水",
         "／ピュート",
@@ -9095,7 +9198,7 @@
       "endTime": "14:15",
       "ticketUrl": "https://ticket.fany.lol/event/detail/23451/59960",
       "streamingUrl": "",
-      "ticketNotice": "東京マンゲキイチオシの若手芸人から人気芸人まで多数出演！\r\n漫才、コント、ピン芸、ゲームコーナーなどバラエティに富んだお笑いをお楽しみ頂ける、大満足間違いなしの75分お笑いライブ！\r\n新年も神保町よしもと漫才劇場をよろしくお願いいたします！\r\n\r\n■チケット■\r\n全席指定\r\n〇先行販売：\r\n　・FANY IDプレミアムメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n　・FANY IDメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n\r\n〇一般販売： 12/5 (土) 10:00",
+      "ticketNotice": "東京マンゲキイチオシの若手芸人から人気芸人まで多数出演！\r\n漫才、コント、ピン芸、ゲームコーナーなどバラエティに富んだお笑いをお楽しみ頂ける、大満足間違いなしの75分お笑いライブ！\r\n新年も神保町よしもと漫才劇場をよろしくお願いいたします！\r\n\r\n■チケット■\r\n全席指定\r\n〇先行販売：\r\n　・FANY IDプレミアムメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n　・FANY IDメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n\r\n〇一般販売： 12/5 (土) 10:00\r\n\r\n■変更履歴■\r\n[追加]\r\nやさしいズ(12/25)",
       "advancePrice": "\\3,300",
       "doorPrice": "\\3,800"
     },
@@ -9161,7 +9264,7 @@
       "salePeriods": [],
       "performersText": [
         "[ネタ出演者]マルセイユ",
-        "／ケビンス",
+        "／やさしいズ／ケビンス",
         "／生ファラオ",
         "／軟水",
         "／ピュート",
@@ -9182,7 +9285,7 @@
       "endTime": "16:15",
       "ticketUrl": "https://ticket.fany.lol/event/detail/23451/59961",
       "streamingUrl": "",
-      "ticketNotice": "東京マンゲキイチオシの若手芸人から人気芸人まで多数出演！\r\n漫才、コント、ピン芸、ゲームコーナーなどバラエティに富んだお笑いをお楽しみ頂ける、大満足間違いなしの75分お笑いライブ！\r\n新年も神保町よしもと漫才劇場をよろしくお願いいたします！\r\n\r\n■チケット■\r\n全席指定\r\n〇先行販売：\r\n　・FANY IDプレミアムメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n　・FANY IDメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n\r\n〇一般販売： 12/5 (土) 10:00",
+      "ticketNotice": "東京マンゲキイチオシの若手芸人から人気芸人まで多数出演！\r\n漫才、コント、ピン芸、ゲームコーナーなどバラエティに富んだお笑いをお楽しみ頂ける、大満足間違いなしの75分お笑いライブ！\r\n新年も神保町よしもと漫才劇場をよろしくお願いいたします！\r\n\r\n■チケット■\r\n全席指定\r\n〇先行販売：\r\n　・FANY IDプレミアムメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n　・FANY IDメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n\r\n〇一般販売： 12/5 (土) 10:00\r\n\r\n■変更履歴■\r\n[追加]\r\nやさしいズ(12/25)",
       "advancePrice": "\\3,300",
       "doorPrice": "\\3,800"
     },
@@ -9205,7 +9308,7 @@
       "salePeriods": [],
       "performersText": [
         "[ネタ出演者]マルセイユ",
-        "／ケビンス",
+        "／やさしいズ／ケビンス",
         "／生ファラオ",
         "／軟水",
         "／ピュート",
@@ -9226,7 +9329,7 @@
       "endTime": "16:15",
       "ticketUrl": "https://ticket.fany.lol/event/detail/23451/59961",
       "streamingUrl": "",
-      "ticketNotice": "東京マンゲキイチオシの若手芸人から人気芸人まで多数出演！\r\n漫才、コント、ピン芸、ゲームコーナーなどバラエティに富んだお笑いをお楽しみ頂ける、大満足間違いなしの75分お笑いライブ！\r\n新年も神保町よしもと漫才劇場をよろしくお願いいたします！\r\n\r\n■チケット■\r\n全席指定\r\n〇先行販売：\r\n　・FANY IDプレミアムメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n　・FANY IDメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n\r\n〇一般販売： 12/5 (土) 10:00",
+      "ticketNotice": "東京マンゲキイチオシの若手芸人から人気芸人まで多数出演！\r\n漫才、コント、ピン芸、ゲームコーナーなどバラエティに富んだお笑いをお楽しみ頂ける、大満足間違いなしの75分お笑いライブ！\r\n新年も神保町よしもと漫才劇場をよろしくお願いいたします！\r\n\r\n■チケット■\r\n全席指定\r\n〇先行販売：\r\n　・FANY IDプレミアムメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n　・FANY IDメンバー\r\n　　11/25 (水) 11:00 ～ 11/28 (土) 11:00\r\n\r\n〇一般販売： 12/5 (土) 10:00\r\n\r\n■変更履歴■\r\n[追加]\r\nやさしいズ(12/25)",
       "advancePrice": "\\3,300",
       "doorPrice": "\\3,800"
     },
