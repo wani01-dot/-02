@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-24T19:04:36.411625+00:00",
+  "syncedAt": "2026-12-25T01:43:26.281373+00:00",
   "events": [
     {
       "performerId": "pyuto",
@@ -15740,6 +15740,56 @@
       "theaterSourceKey": "theater|manzaigekijyo|nansui|2027-02-21|19:30|1930開演/三遊間×軟水×兄弟",
       "firstSeenAt": "2026-12-24T17:01:29.688642+00:00",
       "newUntil": "2026-12-26T17:01:29.688642+00:00"
+    },
+    {
+      "performerId": "pyuto",
+      "trackedPerformers": [
+        "pyuto"
+      ],
+      "officialEventId": "25722",
+      "date": "2027-02-14",
+      "openTime": "20:00",
+      "startTime": "20:15",
+      "endTime": "22:15",
+      "title": "グランドバトルEAST 第四部",
+      "venue": "渋谷よしもと漫才劇場",
+      "source": "theater",
+      "sourceUrl": "https://shibuya-manzaigekijyo.yoshimoto.co.jp/schedule/?id=25722",
+      "theaterId": "shibuya",
+      "theaterName": "渋谷",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/24593/62795",
+      "streamingUrl": "",
+      "ticketStatus": "",
+      "ticketNotice": "極メンバー総出演！2か月に1回（偶数月）開催される芸歴9年目以上のネタバトル！\r\n\r\n■チケット情報■\r\n\r\n＜プレミアム会員先行＞\r\n抽選受付：12/25(金) 11:00 〜 12/28(月) 11:00\r\n\r\n＜FANY ID会員先行＞\r\n抽選受付：12/25(金) 11:00 〜 12/28(月) 11:00\r\n\r\n一般発売：1/5(火) 10:00\r\n\r\n※未就学児入場不可\r\n※劇場内での飲食不可（ペットボトル等ふたができるお飲み物は可）",
+      "ticketOptions": [],
+      "salePeriods": [],
+      "performersText": [
+        "[ランキングバトルライブ]デニス 松下",
+        "／今井らいぱち",
+        "／まちるだ",
+        "／ワラバランス",
+        "／からし蓮根",
+        "／そいつどいつ",
+        "／ドッチモドッチ",
+        "／ぱろぱろ",
+        "／スーパーサイズ・ミー",
+        "／ぶったま",
+        "／ペッパーGuys",
+        "／エバース",
+        "／ミカボ",
+        "／太鵬",
+        "／ピュート／マリーマリー",
+        "／サンタモニカ",
+        "／ヨネダ2000"
+      ],
+      "publishedVia": "theater",
+      "hasStreaming": false,
+      "streamingPrice": "",
+      "advancePrice": "\\2,300",
+      "doorPrice": "\\2,800",
+      "theaterSourceKey": "theater|shibuya|pyuto|2027-02-14|20:15|グランドバトルeast第四部",
+      "firstSeenAt": "2026-12-25T01:41:07.166665+00:00",
+      "newUntil": "2026-12-27T01:41:07.166665+00:00"
     }
   ]
 }
