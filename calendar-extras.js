@@ -223,13 +223,13 @@
     ctx.scale(scale, scale);
     ctx.textBaseline = "top";
     const rect = (x, y, w, h, color) => { ctx.fillStyle = color; ctx.fillRect(x, y, w, h); };
-    const text = (value, x, y, size, color = "#182b3d", weight = 400) => {
+    const text = (value, x, y, size, color = "#302923", weight = 400) => {
       ctx.fillStyle = color;
       ctx.font = font(size, weight);
       ctx.fillText(value, x, y);
     };
-    rect(0, 0, width, height, "#f5f7fa");
-    text("今週の3組", margin, 16, 32, "#172b3a", 800);
+    rect(0, 0, width, height, "#f4efe6");
+    text("今週の3組", margin, 16, 32, "#302923", 800);
     text(dateKey(from) + " 〜 " + dateKey(to), margin, 59, 17);
     let y = 88;
     for (const {dates, areas} of blocks) {
@@ -237,22 +237,22 @@
         const weekday = date.getUTCDay();
         const label = `${date.getUTCMonth() + 1}/${date.getUTCDate()} (${weekdays[weekday]})`;
         text(label, margin + gutter + i * column + 8, y + 9, 17,
-          weekday === 6 ? "#1d55a0" : weekday === 0 ? "#af2521" : "#182b3d", 700);
+          weekday === 6 ? "#48748d" : weekday === 0 ? "#b74b3e" : "#302923", 700);
       });
       y += 39;
       for (const {actor, cells, rowHeight} of areas) {
-        rect(margin, y, gutter - 1, rowHeight - 1, "#eaf0f5");
+        rect(margin, y, gutter - 1, rowHeight - 1, "#eee5d7");
         rect(margin, y, 5, rowHeight - 1, actor.color);
-        text(actor.name, margin + 12, y + 12, 17, "#182b3d", 800);
+        text(actor.name, margin + 12, y + 12, 17, "#302923", 800);
         cells.forEach((cell, i) => {
           const x = margin + gutter + i * column;
-          rect(x, y, column - 1, rowHeight - 1, "#fff");
+          rect(x, y, column - 1, rowHeight - 1, "#fffcf6");
           let top = y + 7;
-          if (!cell.length) text("—", x + 8, top, 14, "#7c8896");
+          if (!cell.length) text("—", x + 8, top, 14, "#776d60");
           for (const entry of cell) {
-            text(entry.time, x + 8, top, 13, "#48657c", 700);
+            text(entry.time, x + 8, top, 13, "#b74b3e", 700);
             const middle = top + 19;
-            entry.title.forEach((line, index) => text(line, x + 8, middle + index * 21, 15, "#182b3d", 700));
+            entry.title.forEach((line, index) => text(line, x + 8, middle + index * 21, 15, "#302923", 700));
             entry.venue.forEach((line, index) => text(line, x + 8, middle + entry.title.length * 21 + index * 18, 13));
             top += entry.height;
           }

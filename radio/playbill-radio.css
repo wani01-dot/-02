@@ -9,7 +9,7 @@ html.playbill .frame .card,html.playbill #search { background:var(--ticket);bord
 html.playbill #search { padding:11px; }
 html.playbill #search .searchline input { background:var(--ticket);border-radius:3px;border:1px solid var(--edge); }
 html.playbill .primary,html.playbill .links .listen { background:var(--accent);color:white;border:1px solid var(--accent);border-radius:3px; }
-html.playbill :is(.examples button,.filters button,.links a,.links button,#more,.save) { border-radius:3px;background:var(--ticket);color:var(--ink);border-color:var(--edge);box-shadow:none; }
+html.playbill :is(.examples button,.filters button,.links a,.links button,.save) { border-radius:3px;background:var(--ticket);color:var(--ink);border-color:var(--edge);box-shadow:none; }
 html.playbill .filters button[aria-pressed=true],html.playbill .links .listen { background:var(--ink);color:var(--ticket);border-color:var(--ink); }
 html.playbill .filters button:not([data-group=all])::before { content:"";display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;vertical-align:middle;background:var(--group); }
 html.playbill [data-group=maison] { --group:#E74C3C }
@@ -28,3 +28,5 @@ html.playbill .empty { border-color:var(--edge);border-radius:3px; }
 html.playbill #player { background:var(--ink);color:var(--ticket); }
 @media (max-width:370px) { html.playbill .cardhead { grid-template-columns:60px minmax(0,1fr) 40px; } html.playbill .cover { width:60px; } }
 @media (prefers-reduced-motion:no-preference) { html.playbill #results .card { animation:playbill-enter 200ms ease-out both; } }
+
+html.playbill #more { background:var(--ticket);color:var(--ink);border:1px solid var(--edge);border-radius:3px; }

@@ -242,3 +242,17 @@ html.playbill .playbill-price-row strong { overflow-wrap:anywhere; }
  html.playbill .playbill-event-wrap .event-row {grid-template-columns:54px minmax(0,1fr) 45px;gap:8px;}
  html.playbill .playbill-event-wrap .event-row::before,html.playbill .playbill-event-wrap .event-row::after {left:57px;}
 }
+html.playbill #calendarView #calendarWeekToggle[aria-pressed=true] { color:var(--ticket); }
+@media (max-width:345px) {
+  html.playbill :is(#calendarGrid,.live-copy):not(.week-view) { grid-auto-rows:clamp(43px,calc((var(--calendar-room,345px) - 62px)/var(--weeks,6)),51px); }
+  html.playbill :is(#calendarGrid,.live-copy) .day-total { font-size:7px; margin-top:1px; }
+  html.playbill :is(#calendarGrid,.live-copy) .day-number { font-size:15px; min-height:16px; }
+  html.playbill :is(#calendarGrid,.live-copy) .performer-counts { margin-top:2px; gap:1px; }
+}
+html.playbill .presale-entry { display:grid;grid-template-columns:74px minmax(0,1fr);column-gap:12px;row-gap:4px;padding:0 10px 0 0;border-left:1px solid var(--edge); }
+html.playbill .presale-entry-top { grid-row:1 / span 6;grid-column:1;flex-direction:column;justify-content:center;text-align:center;gap:5px;padding:8px 4px;border-right:1px dashed var(--edge);border-radius:2px 0 0 2px; }
+html.playbill .presale-entry > :not(.presale-entry-top) { grid-column:2;min-width:0; }
+html.playbill .presale-time { font-size:18px;line-height:1.4; }
+html.playbill .presale-entry h3 {margin:10px 0 3px;}
+html.playbill .presale-entry a,html.playbill .presale-entry .presale-no-url { margin:3px 0 10px; }
+html.playbill .presale-entry.is-started .presale-entry-top { background:#dfd7ca; }
