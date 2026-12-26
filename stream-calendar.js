@@ -42,6 +42,7 @@
 
 
   let streamEvents = [];
+  let streamLayout = "list", streamListFilter = "recent", streamListLimit = 24;
   window.WaraiStreamEntries = () => streamEvents;
 
 
@@ -1378,6 +1379,7 @@
 
 
     view.innerHTML = `
+      <h2 class="page-title stream-page-title">配信</h2>
       <div class="stream-status-wrap">
 
         <div
@@ -1396,7 +1398,17 @@
       ></div>
 
 
-      <section class="stream-calendar-card">
+      <div class="stream-list-controls" aria-label="配信の表示形式">
+        <button id="streamListMode" type="button" aria-pressed="true">一覧</button>
+        <button id="streamLayoutCalendar" type="button" aria-pressed="false">カレンダー</button>
+      </div>
+      <div id="streamListFilters" class="stream-list-controls" aria-label="配信の絞り込み">
+        <button type="button" data-stream-status="recent" aria-pressed="true">最近の配信</button>
+        <button type="button" data-stream-status="upcoming" aria-pressed="false">配信予定</button>
+        <button type="button" data-stream-status="ended" aria-pressed="false">販売終了</button>
+      </div>
+      <section id="streamTicketList" aria-label="配信一覧"></section>
+      <section class="stream-calendar-card" hidden>
 
         <div class="stream-month-header">
 
@@ -1480,7 +1492,7 @@
 
       <section
         id="streamSelectedSection"
-        class="stream-selected-section"
+        class="stream-selected-section" hidden
       ></section>
 
 
@@ -1506,6 +1518,11 @@
 
 
     createStreamSheet();
+    document.getElementById("streamListMode").onclick = () => {streamLayout="list"; renderStreamAll();};
+    document.getElementById("streamLayoutCalendar").onclick = () => {streamLayout="calendar"; renderStreamAll();};
+    view.querySelectorAll("[data-stream-status]").forEach(button => button.onclick = () => {
+      streamListFilter=button.dataset.streamStatus; streamListLimit=24; renderStreamTicketList();
+    });
 
 
     document
@@ -3015,6 +3032,55 @@
      RENDER
   ====================================================== */
 
+  function streamExplicitTime(value) {
+    const text = String(value || "").trim();
+    if (!text) return NaN;
+    const match = text.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})(?::\d{2})?$/);
+    return Date.parse(match ? match[1] + "T" + match[2] + ":00+09:00" : text);
+  }
+
+  function renderStreamTicketList() {
+    const root = document.getElementById("streamTicketList");
+    const container = document.getElementById("streamCalendarView");
+    if (!root || !container) return;
+    const showingList = streamLayout === "list";
+    root.hidden = !showingList;
+    container.querySelector(".stream-calendar-card").hidden = showingList;
+    document.getElementById("streamSelectedSection").hidden = showingList;
+    document.getElementById("streamListFilters").hidden = !showingList;
+    document.getElementById("streamListMode").setAttribute("aria-pressed", String(showingList));
+    document.getElementById("streamLayoutCalendar").setAttribute("aria-pressed", String(!showingList));
+    container.querySelectorAll("[data-stream-status]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.streamStatus===streamListFilter)));
+    if (!showingList) return;
+    const now = Date.now();
+    const fmt = new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+    const entries = streamVisibleEvents().map(event => {
+      const start = streamExplicitTime(event.streamStart || (event.date && event.startTime ? event.date+" "+event.startTime : ""));
+      const sale = streamExplicitTime(event.saleEndAt || event.salesEndAt || event.purchaseEndAt);
+      const archive = streamExplicitTime(event.archiveEnd);
+      const ended = (Number.isFinite(sale) && sale < now) || /販売終了|販売期間終了|予定枚数終了|完売/.test(String(event.status||""));
+      return {event,start,sale,archive,ended};
+    }).filter(row => streamListFilter==="ended" ? row.ended : streamListFilter==="upcoming" ? !row.ended && row.start>now : !row.ended && !(row.start>now))
+      .sort((a,b) => streamListFilter==="upcoming" ? a.start-b.start : streamListFilter==="ended" ? b.start-a.start :
+        (Number.isFinite(a.sale)?a.sale:Infinity)-(Number.isFinite(b.sale)?b.sale:Infinity) || b.start-a.start);
+    const title = {recent:"最近の配信",upcoming:"配信予定",ended:"販売終了"}[streamListFilter];
+    root.innerHTML = `<h2 class="stream-selected-title">${title}</h2><p class="stream-list-note">購入可否・未取得の期限は公式販売ページでご確認ください。</p>` +
+      (entries.length ? entries.slice(0,streamListLimit).map(({event,sale,archive,ended})=>{
+        const performers = (event.performerIds||[]).map(id=>streamGetPerformer(id).name).filter(Boolean).join("・");
+        return `<article class="stream-ticket-card"><div class="stream-ticket-meta"><span>${streamEscapeHtml(event.date||"")} ${streamEscapeHtml(event.startTime||"")}</span><b>${streamEscapeHtml(event.price||"料金は公式で確認")}</b></div>
+          <h3>${streamEscapeHtml(event.title||"")}</h3><small>${streamEscapeHtml(performers)}</small>
+          <div class="stream-ticket-deadlines"><span>販売締切<strong>${Number.isFinite(sale)?fmt.format(new Date(sale)):ended?"販売終了":"公式で確認"}</strong></span><span>視聴期限<strong>${Number.isFinite(archive)?fmt.format(new Date(archive)):"公式で確認"}</strong></span></div>
+          <button type="button" class="stream-ticket-action" data-list-id="${streamEscapeHtml(event.id||"")}">配信詳細へ ›</button></article>`;
+      }).join("") : '<p class="stream-empty">該当する配信はありません。</p>') +
+      (entries.length>streamListLimit?'<button id="streamListMore" class="view-all-button" type="button">さらに表示</button>':"");
+    root.querySelectorAll("[data-list-id]").forEach(button=>button.onclick=()=>{
+      const event=streamEvents.find(e=>String(e.id||"")===button.dataset.listId);
+      if(event) openStreamSheet(event);
+    });
+    const more=document.getElementById("streamListMore");
+    if(more) more.onclick=()=>{streamListLimit+=24; renderStreamTicketList();};
+  }
+
   function renderStreamAll() {
 
     renderStreamFilter();
@@ -3022,6 +3088,7 @@
     renderStreamCalendar();
 
     renderStreamSelectedDay();
+    renderStreamTicketList();
   }
 
 
