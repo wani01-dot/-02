@@ -181,4 +181,26 @@
       if (event.pointerId === drag?.id) finish(type !== "pointerup", event.timeStamp);
     });
   }
+  // Playbill: brief motion when actual content changes, never on scroll.
+  function enter(node) {
+    if (!node || reduce.matches || node.hidden || !node.getClientRects().length) return;
+    node.classList.remove("playbill-enter");
+    requestAnimationFrame(() => {
+      if (!node.hidden && node.getClientRects().length) {
+        node.classList.add("playbill-enter");
+        setTimeout(() => node.classList.remove("playbill-enter"), 230);
+      }
+    });
+  }
+  document.addEventListener("warai:page", () => requestAnimationFrame(() => enter(document.querySelector(".page-section.show, #calendarView:not([style*='none'])"))));
+  for (const name of ["monthly","media","presale"]) {
+    document.addEventListener(`warai:${name}-open`, () => requestAnimationFrame(() => enter(document.querySelector({monthly:"#monthlyListView",media:"#mediaView",presale:"#presaleCalendarView"}[name]))));
+  }
+  document.addEventListener("click", event => {
+    const t = event.target.closest("button,[role=button],a");
+    if (!t) return;
+    if (t.matches("#normalCalendarMode,#streamCalendarMode,#streamListMode,#streamLayoutCalendar")) requestAnimationFrame(()=>enter(document.querySelector("#streamCalendarView.show, #calendarView")));
+    if (t.matches(".day-cell,#calendarWeekToggle,#allPerformersFilter,[data-performer-filter]")) requestAnimationFrame(()=>enter(document.querySelector("#daySection")));
+    if (t.matches("[data-stream-status],[data-stream-filter]")) requestAnimationFrame(()=>enter(document.querySelector("#streamTicketList")));
+  });
 })();

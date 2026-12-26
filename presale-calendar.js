@@ -106,7 +106,7 @@
     const view=document.createElement("section");
     view.id="presaleCalendarView";
     view.className="presale-view";
-    view.innerHTML=`<div class="presale-top"><h2>チケット発売カレンダー</h2><p>発売日・受付開始日ごとに表示</p></div>
+    view.innerHTML=`<div class="presale-top"><h2>発売前</h2><p>発売日・受付開始日ごとに表示</p></div>
       <div class="presale-filters"><button type="button" data-kind="first" class="selected">先着</button><button type="button" data-kind="lottery">抽選</button></div>
       <div class="presale-month"><button type="button" data-move="-1" aria-label="前月">‹</button><strong id="presaleMonthTitle"></strong><button type="button" data-move="1" aria-label="翌月">›</button></div>
       <div id="presaleRows" class="presale-rows"></div>
@@ -183,7 +183,7 @@
     root.innerHTML=[...byDate].map(([key,items])=>{
       const d=items[0].start;
       const weekday="日月火水木金土"[d.getDay()];
-      return `<section class="presale-day"><div class="presale-date"><b>${d.getDate()}</b><span>${weekday}曜日</span></div><div class="presale-day-items">${items.map(e=>{
+      return `<section class="presale-day"><div class="presale-date"><b>${d.getMonth()+1}.${String(d.getDate()).padStart(2,"0")}</b><span>${weekday}曜日</span></div><div class="presale-day-items">${items.map(e=>{
         const started=e.start<=now;
         const closed=started&&e.end&&e.end<now;
         const state=!started?"発売前":closed?"受付終了":e.kind==="lottery"?"受付開始済み":"発売開始済み";
@@ -192,7 +192,7 @@
         return `<article class="presale-entry ${started?"is-started":""}" data-index="${shownEntries.indexOf(e)}" role="button" tabindex="0" aria-label="${escape(e.title)}の公演詳細を見る">
           <div class="presale-entry-top"><span class="presale-time">${timeText(e.start)} 開始</span><span class="presale-state">${state}</span></div>
           <h3>${escape(e.title)}</h3><div class="presale-performers">${performers}</div>
-          <p class="presale-detail">${escape(e.label)}${e.venue?" · "+escape(e.venue):""}</p>
+          <p class="presale-detail">${escape([e.date, e.startTime, e.venue].filter(Boolean).join("　"))}</p><p class="presale-detail">${escape(e.label)}</p>
           ${e.end?`<p class="presale-detail">受付終了：${e.end.getMonth()+1}/${e.end.getDate()} ${timeText(e.end)}</p>`:""}
           ${url?`<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">チケット情報を見る ↗</a>`:'<span class="presale-no-url">チケットURL未取得</span>'}
         </article>`;

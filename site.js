@@ -1184,7 +1184,7 @@
       getActiveFilterNames();
 
 
-    legend.innerHTML =
+    legend.innerHTML = `<button type="button" id="allPerformersFilter" class="legend-item ${activePerformerFilters.size ? "" : "filter-selected"}" aria-pressed="${!activePerformerFilters.size}">すべて</button>` +
       visible.map(
         performer => {
 
@@ -1222,7 +1222,7 @@
                     ""
                 }
               "
-              data-performer-filter="${escapeHtml(
+              aria-pressed="${selected}" data-performer-filter="${escapeHtml(
                 performer.id
               )}"
             >
@@ -1281,6 +1281,11 @@
     filter.value = calendarContent;
     filter.onchange = () => { calendarContent = filter.value; dayExpanded = false; renderCalendar(); renderSelectedDay(); };
     legend.append(filter);
+    document.getElementById("allPerformersFilter").onclick = () => {
+      activePerformerFilters.clear();
+      dayExpanded = false;
+      renderLegend(); renderCalendar(); renderSelectedDay(); updateDrawerBadges();
+    };
 
     legend
       .querySelectorAll(
@@ -1337,6 +1342,22 @@
   }
 
 
+  let weekView = false;
+  const weekToggle = document.getElementById("calendarWeekToggle");
+  weekToggle.addEventListener("click", () => {
+    weekView = !weekView;
+    weekToggle.setAttribute("aria-pressed", String(weekView));
+    weekToggle.textContent = weekView ? "月表示" : "週表示";
+    dayExpanded = false;
+    renderCalendar(); renderSelectedDay();
+  });
+  function changeCalendarWeek(direction) {
+    const date = parseDateKey(selectedDate) || currentMonth;
+    date.setDate(date.getDate() + 7 * direction);
+    selectedDate = formatDateKey(date);
+    currentMonth = new Date(date.getFullYear(), date.getMonth(), 1);
+    dayExpanded = false; renderCalendar(); renderSelectedDay();
+  }
   let calendarWidth = 0;
   function sizeCalendar() {
     const width = document.documentElement.clientWidth;
@@ -1398,7 +1419,7 @@
       7;
 
 
-    const totalCells =
+    const totalCells = weekView ? 7 :
       Math.ceil(
         (
           mondayOffset
@@ -1414,7 +1435,7 @@
 
     calendarGrid.style.setProperty("--weeks", totalCells / 7);
 
-    const startDate =
+    let startDate =
       new Date(
         year,
         month,
@@ -1424,6 +1445,13 @@
       );
 
 
+    if (weekView) {
+      startDate = parseDateKey(selectedDate) || new Date(currentMonth);
+      startDate.setDate(startDate.getDate() - ((startDate.getDay() + 6) % 7));
+    }
+    calendarGrid.classList.toggle("week-view", weekView);
+    document.getElementById("prevMonth").setAttribute("aria-label", weekView ? "前の週" : "前の月");
+    document.getElementById("nextMonth").setAttribute("aria-label", weekView ? "次の週" : "次の月");
     const dayMap =
       buildDayMap();
 
@@ -1777,7 +1805,27 @@
   }
 
 
+  function renderPlaybillSaleAlert() {
+    const element = document.getElementById("playbillSaleAlert");
+    if (!element) return;
+    const now = Date.now(), day = todayInJapan();
+    const formatDay = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"});
+    const formatTime = new Intl.DateTimeFormat("ja-JP", {timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+    const next = getSaleItems().filter(item => {
+      const t = Date.parse(item.period.startAt);
+      return Number.isFinite(t) && t >= now && formatDay.format(new Date(t)) === day;
+    }).sort((a,b) => Date.parse(a.period.startAt) - Date.parse(b.period.startAt))[0];
+    element.hidden = !next;
+    if (!next) return;
+    const names = performers.filter(p=>next.group.trackedPerformers.includes(p.id)).map(p=>p.name).join("・");
+    const when = formatTime.format(new Date(next.period.startAt));
+    const kind = next.period.label || (next.period.category === "advance" ? "先行受付" : "発売");
+    element.innerHTML = `<span><strong>本日 ${escapeHtml(kind)}　${escapeHtml(names)}</strong><span class="sale-alert-title">${escapeHtml(next.group.title)}</span></span><time>${escapeHtml(when)}</time>`;
+    element.onclick = () => openEventSheet(next.group);
+  }
+
   function renderSelectedDay() {
+    renderPlaybillSaleAlert();
 
     const date =
       parseDateKey(
@@ -1985,6 +2033,16 @@
   }
 
 
+  function publishedShowPrice(group, field="advancePrice") {
+    const values = [...new Set((group.records || []).map(r => String(r[field] || "").trim().replace(/\\/g, "¥")).filter(v => /[¥￥円]/.test(v)))];
+    return values.length === 1 ? values[0] : "";
+  }
+
+  function compactShowPrice(group) {
+    const price = publishedShowPrice(group);
+    return /^([¥￥][\d,]+|[\d,]+円)$/.test(price) ? price : price ? "料金詳細" : "";
+  }
+
   function renderEventRow(
     group, allBadges = false
   ) {
@@ -2007,14 +2065,14 @@
             <span
               class="mini-badge"
               style="
-                background:
+                --performer:
                 ${escapeHtml(
                   performer.color
                 )}
               "
             >
               ${escapeHtml(
-                performer.short
+                performer.name
               )}
             </span>
           `
@@ -2023,7 +2081,7 @@
 
 
     return `
-      ${listenUrl ? '<div class="radio-list-entry">' : ""}<button
+      ${listenUrl ? '<div class="radio-list-entry">' : ""}<div class="playbill-event-wrap"><button
         class="event-row"
         data-event-key="${escapeHtml(
           group.key
@@ -2061,11 +2119,9 @@
 
         </div>
 
-        <div class="event-arrow">
-          ›
-        </div>
+        <div class="event-arrow" aria-hidden="true">${compactShowPrice(group) ? `<small class="event-price">${escapeHtml(compactShowPrice(group))}</small>` : "›"}</div>
 
-      </button>${listenUrl ? `<a class="radio-listen" target="_blank" rel="noopener noreferrer" href="${escapeHtml(listenUrl)}">stand.fmで聴く ↗</a></div>` : ""}
+      </button>${group.radio ? "" : `<button type="button" class="event-save" data-row-favorite="${escapeHtml(group.key)}" aria-label="お気に入り" aria-pressed="${favorites.has(group.key)}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8c0 3.5-4.4 7-8.5 10.8C7.9 15 3.5 11.5 3.5 8a4.3 4.3 0 0 1 8.5-1.2A4.3 4.3 0 0 1 20.5 8Z"/></svg></button>`}</div>${listenUrl ? `<a class="radio-listen" target="_blank" rel="noopener noreferrer" href="${escapeHtml(listenUrl)}">stand.fmで聴く ↗</a></div>` : ""}
     `;
   }
 
@@ -2108,6 +2164,17 @@
           );
         }
       );
+    container.querySelectorAll("[data-row-favorite]").forEach(button => {
+      button.addEventListener("click", () => {
+        const key = button.dataset.rowFavorite;
+        if (favorites.has(key)) favorites.delete(key); else favorites.add(key);
+        saveFavorites();
+        button.setAttribute("aria-pressed", String(favorites.has(key)));
+        updateDrawerBadges();
+        window.waraiToast?.(favorites.has(key) ? "お気に入りに追加しました" : "お気に入りを解除しました");
+      });
+    });
+
   }
 
 
@@ -2321,6 +2388,10 @@
       );
 
 
+    const advance = publishedShowPrice(group), door = publishedShowPrice(group, "doorPrice");
+    const officialPrices = (advance || door) ? `<div class="playbill-price-row">${advance ? `<span>会場前売<strong>${escapeHtml(advance)}</strong></span>` : ""}${door ? `<span>当日<strong>${escapeHtml(door)}</strong></span>` : ""}</div>` : "";
+    const officialTicket = (group.records || []).find(record => /^https:\/\//i.test(record.ticketUrl || ""));
+    const ticketLink = officialTicket ? `<a class="source-link playbill-ticket-link" href="${escapeHtml(officialTicket.ticketUrl)}" target="_blank" rel="noopener noreferrer">公式チケット情報を確認 ›</a>` : "";
     const ticketHtml =
       ticketOptions.length
         ?
@@ -2397,7 +2468,7 @@
         :
         `
           <div class="content-card-sub">
-            チケット詳細情報はありません。
+            ${officialPrices ? "販売状況・受付期間は公式ページでご確認ください。" : "チケット詳細情報はありません。"}
           </div>
         `;
 
@@ -2445,10 +2516,9 @@
         ×
       </button>
 
+      <div class="playbill-detail-heading"><span>公演詳細 / ADMISSION</span><div><b>${escapeHtml(group.date.replace(/^\d{4}-/, "").replace("-", "."))}</b><b>${escapeHtml(group.startTime || "--:--")}</b></div></div>
       <div class="sheet-title">
-        ${escapeHtml(
-          group.title
-        )}
+        ${escapeHtml(group.title)}
       </div>
 
       <div class="sheet-meta">
@@ -2545,7 +2615,9 @@
           チケット情報
         </div>
 
+        ${officialPrices}
         ${ticketHtml}
+        ${ticketLink}
 
       </div>
 
@@ -2651,6 +2723,9 @@
 
 
           saveFavorites();
+          document.querySelectorAll("[data-row-favorite]").forEach(button => {
+            if (button.dataset.rowFavorite === group.key) button.setAttribute("aria-pressed", String(favorites.has(group.key)));
+          });
           window.waraiToast(favorites.has(group.key) ? "お気に入りに追加しました" : "お気に入りを解除しました");
           updateDrawerBadges();
 
@@ -4430,6 +4505,7 @@
     .addEventListener(
       "click",
       () => {
+        if (weekView) return changeCalendarWeek(-1);
 
         currentMonth =
           new Date(
@@ -4469,6 +4545,7 @@
     .addEventListener(
       "click",
       () => {
+        if (weekView) return changeCalendarWeek(1);
 
         currentMonth =
           new Date(

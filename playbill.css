@@ -1,0 +1,258 @@
+/* PLAYBILL — shared theme for the approved theatre-ticket design.
+   Existing layout engines, data, local storage and navigation are retained. */
+html.playbill {
+  --bg: #f4efe6; --card: #fffcf6; --text: #302923; --sub: #776d60;
+  --border: #cbbfac; --soft: #eee5d7; --accent: #b74b3e;
+  --paper: #f4efe6; --ticket: #fffcf6; --ink: #302923; --muted: #776d60;
+  --edge: #cbbfac; --signal: #f2d9cc; --purple: #b74b3e;
+  --receipt: #f8e6de; --radius: 3px; --shadow: none;
+  --display: "Georgia", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+  color-scheme: light; background: var(--paper); color: var(--ink); font-family: var(--sans);
+}
+html.playbill body {
+  background: repeating-linear-gradient(0deg, #f4efe6 0px, #f4efe6 3px, #f2ebe0 4px, #f4efe6 5px);
+  color: var(--ink); font-family: var(--sans);
+}
+html.playbill [hidden] { display: none !important }
+html.playbill :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+html.playbill :is(input,select,textarea) { accent-color: var(--accent); color: var(--ink); font-family: var(--sans); }
+html.playbill :is(button,a,[role=button]) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+html.playbill .app { max-width: 760px; padding: calc(10px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(100px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left)); }
+html.playbill .app .app-header { gap: 9px; padding: 4px 0 9px; margin-bottom: 9px; border-bottom: 1px solid var(--ink); }
+html.playbill .app .brand-logo { width: 38px; height: 38px; flex-basis: 38px; }
+html.playbill .app .brand-title { font-size: clamp(19px,5.45vw,28px); font-weight: 850; letter-spacing: -.045em; }
+html.playbill .app .brand-subtitle { display:block; font-size: 10px; font-weight: 500; color: var(--muted); margin-top: 3px; }
+html.playbill .app .quick-search,
+html.playbill :is(#drawerClose,#sheetClose,#streamSheetClose,.presale-detail-close,dialog [data-close]) {
+  background: var(--ticket); border: 1px solid var(--edge); border-radius: 3px; color: var(--ink); min-height: 44px; min-width: 44px;
+}
+html.playbill .app .quick-search { display:grid;place-items:center;flex:0 0 44px; }
+html.playbill .app .legend { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0 0 7px; margin: 0 0 3px; gap: 5px; flex-wrap: wrap; overflow: visible; }
+html.playbill .app .legend-item, html.playbill .stream-filter-button {
+  color: var(--ink); background: var(--ticket); border: 1px solid var(--edge); border-radius: 3px;
+  padding: 4px 8px; min-height: 36px; font-size: 12px; font-weight: 750; gap: 5px;
+}
+html.playbill .app .legend-item.filter-selected, html.playbill .stream-filter-button.active { color: var(--ticket); background: var(--ink); border-color: var(--ink); opacity: 1; }
+html.playbill .app .legend-item.filter-dimmed { opacity: .65; }
+html.playbill .app .legend-dot { width: 8px; height: 8px; flex-basis: 8px; }
+html.playbill .legend .legend-help { display:none }
+html.playbill .calendar-content-filter { margin-left: auto; background:var(--ticket); border:1px solid var(--edge); border-radius:3px; color:var(--ink); min-height:34px; font-size: 12px; }
+html.playbill :is(.surface,.stream-calendar-card,.stream-selected-section,.stream-info-card) { background: var(--ticket); border: 1px solid var(--edge); border-radius: 3px; box-shadow: none; color:var(--ink); }
+html.playbill :is(.calendar-card,.stream-calendar-card) { padding: 7px 5px 6px; }
+html.playbill :is(.month-title,.stream-month-title,.page-title,.drawer-title,.day-section-title,.stream-selected-title,.section-label,.presale-top h2,.presale-date b,.monthly-date,.stream-info-title, dialog h2) { font-family:var(--display); font-weight: 750; color: var(--ink); letter-spacing:-.03em; }
+html.playbill #calendarView .month-header { grid-template-columns: 38px minmax(0,1fr) 38px 41px 49px; gap:4px; padding: 0 0 6px; }
+html.playbill #calendarView .month-title { font-size:clamp(17px,5.1vw,29px); }
+html.playbill #calendarView .month-button, html.playbill :is(.stream-month-arrow,.stream-today-button,.presale-month button) {
+  background:var(--ticket); border:1px solid var(--edge); color:var(--ink); border-radius:3px; min-height:37px;
+}
+html.playbill #calendarView .month-button { width:100%; height:37px; font-size:24px; }
+html.playbill #calendarView :is(.today-button,#calendarWeekToggle) { font-size:11px; color:var(--accent); font-weight:800; }
+html.playbill #calendarWeekToggle[aria-pressed=true] { background:var(--ink); color:var(--ticket); }
+html.playbill :is(.weekday,.stream-weekday) { color:var(--muted); font-weight:700; }
+html.playbill .weekday:nth-child(6), html.playbill .stream-weekday.saturday { color:#48748d }
+html.playbill .weekday:nth-child(7), html.playbill .stream-weekday.sunday { color:var(--accent) }
+html.playbill :is(#calendarGrid,.live-copy,#streamCalendarGrid) { border:1px solid var(--edge); border-right:0; border-bottom:0; border-radius:2px; }
+html.playbill :is(#calendarGrid,.live-copy) .day-cell, html.playbill #streamCalendarGrid .stream-day-cell {
+  background:var(--ticket); border-color:var(--edge); color:var(--ink); border-radius:0; box-shadow:none;
+}
+html.playbill :is(#calendarGrid,.live-copy) .day-cell { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:4px 1px 10px; }
+html.playbill :is(#calendarGrid,.live-copy) .day-cell.other-month, html.playbill #streamCalendarGrid .stream-day-cell.other-month { background:#eee7dc; color:#9b8f7f; }
+html.playbill :is(#calendarGrid,.live-copy) .day-number, html.playbill .stream-day-number { font-family:var(--display); font-size:clamp(16px,4.3vw,23px); font-weight:750; line-height:1.16; min-height:19px; color:inherit; }
+html.playbill :is(#calendarGrid,.live-copy) .day-cell:nth-child(7n+6):not(.selected) .day-number { color:#48748d }
+html.playbill :is(#calendarGrid,.live-copy) .day-cell:nth-child(7n):not(.selected) .day-number { color:var(--accent) }
+html.playbill :is(#calendarGrid,.live-copy) .selected, html.playbill #streamCalendarGrid .stream-day-cell.selected { background:var(--accent); color:white; box-shadow: inset 0 0 0 1px var(--accent); }
+html.playbill :is(#calendarGrid,.live-copy,#streamCalendarGrid) .selected :is(.day-number,.stream-day-number,.day-total,.stream-more-count) { color:white }
+html.playbill :is(#calendarGrid,.live-copy) .performer-counts { flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:center; gap:3px; margin-top:4px; padding:0; }
+html.playbill :is(#calendarGrid,.live-copy) .performer-count { gap:2px; font-size:8px; }
+html.playbill :is(#calendarGrid,.live-copy) .mini-badge { width:7px; height:7px; flex:0 0 7px; border-radius:50%; font-size:0; }
+html.playbill :is(#calendarGrid,.live-copy) .selected .mini-badge { outline:1px solid #fff }
+html.playbill :is(#calendarGrid,.live-copy) .day-total { position:static; color:var(--muted); margin-top:3px; font-size:9px; }
+html.playbill #calendarGrid.week-view { grid-auto-rows: 77px; }
+@media (max-width:600px) {
+  html.playbill :is(#calendarGrid,.live-copy):not(.week-view) { grid-auto-rows: clamp(49px,calc(var(--calendar-room,345px)/var(--weeks,6)),62px); }
+  html.playbill :is(#calendarGrid,.live-copy) .day-cell { min-height:0; padding-bottom:2px; }
+  html.playbill :is(#calendarGrid,.live-copy) .performer-counts { gap:2px; margin-top:3px; }
+  html.playbill :is(#calendarGrid,.live-copy) .day-total { margin-top:2px; font-size:8px; }
+}
+@media (max-width:370px) {
+  html.playbill .app { padding-inline: max(7px,env(safe-area-inset-left)) max(7px,env(safe-area-inset-right)); }
+  html.playbill .app .brand-title { font-size:18px; }
+  html.playbill .app .legend-item { padding:4px 6px;font-size:11px;min-height:34px; }
+  html.playbill :is(#calendarGrid,.live-copy) .performer-count > span:last-child { font-size:7px; }
+  html.playbill :is(#calendarGrid,.live-copy) .day-number { font-size:16px; }
+}
+/* Ticket cards in every event listing. */
+html.playbill :is(.day-section,.stream-selected-section,.page-section) { background:transparent;border:0;box-shadow:none;padding:11px 0 0; }
+html.playbill :is(.day-section-head,.stream-selected-head) { padding:0 0 9px; flex-wrap:wrap; border-bottom:1px solid var(--ink); margin-bottom:10px; }
+html.playbill :is(.day-section-count,.stream-selected-count,.page-subtitle,.selected-label,.empty-message,.event-venue,.content-card-sub,.result-sub,.archive-result-date,.media-meta,.stream-row-sub,.stream-empty,.stream-info-text) { color:var(--muted); }
+html.playbill .selected-label { background:var(--soft); border-radius:3px; padding:5px 8px; }
+html.playbill :is(.event-list,.stream-event-list) { background:transparent;border:0;border-radius:0;overflow:visible; display:grid;gap:8px; }
+html.playbill :is(.event-row,.stream-event-row) {
+  position:relative; background:var(--ticket); color:var(--ink); border:1px solid var(--edge); border-radius:3px;
+  min-height:76px; display:grid; grid-template-columns:62px minmax(0,1fr) 18px;
+  grid-template-rows:auto auto; grid-column-gap:11px;grid-row-gap:2px; padding:9px 9px 9px 8px; text-align:left;
+}
+html.playbill :is(.event-row,.stream-event-row):last-child { border-bottom:1px solid var(--edge); }
+html.playbill :is(.event-row,.stream-event-row)::before, html.playbill :is(.event-row,.stream-event-row)::after {
+  content:""; width:11px; height:6px; background:var(--paper); border:1px solid var(--edge);
+  position:absolute; left:65px; pointer-events:none; z-index:1;
+}
+html.playbill :is(.event-row,.stream-event-row)::before { top:-1px; border-top:0;border-radius:0 0 9px 9px; }
+html.playbill :is(.event-row,.stream-event-row)::after { bottom:-1px; border-bottom:0;border-radius:9px 9px 0 0; }
+html.playbill :is(.event-time,.stream-event-time) { grid-column:1;grid-row:1/3; align-self:stretch; display:flex;flex-direction:column;justify-content:center; border-right:1px dashed var(--edge); background:transparent; color:var(--ink); border-radius:0; font-family:var(--display); font-size:clamp(16px,4.5vw,22px);font-weight:750; padding:0 5px 0 0;min-width:0; }
+html.playbill .event-time::after { content:"開演"; color:var(--muted);font:10px var(--sans);margin-top:3px; }
+html.playbill .radio-list-entry .event-time::after { content:"放送"; }
+html.playbill :is(.event-main,.stream-event-main) { grid-column:2;grid-row:1; min-width:0; }
+html.playbill :is(.event-title,.stream-event-title) { font-weight:750; font-size:14px; white-space:normal; overflow:visible; text-overflow:clip; line-height:1.42; overflow-wrap:anywhere; }
+html.playbill .event-venue { font-size:11px; font-weight:500; white-space:normal; overflow-wrap:anywhere; }
+html.playbill .event-badges { grid-column:2;grid-row:2;max-width:none;gap:7px; }
+html.playbill .event-badges .mini-badge { display:inline-flex; width:auto;height:auto;min-height:16px;flex:0 0 auto;gap:4px;font-size:10px;font-weight:700;color:var(--ink);background:transparent!important; }
+html.playbill .event-badges .mini-badge::before { content:""; width:7px;height:7px;border-radius:50%;background:var(--performer,#777); }
+html.playbill :is(.event-arrow,.stream-event-arrow) { grid-column:3;grid-row:1/3; color:var(--muted); align-self:center; }
+html.playbill .stream-event-main { grid-row:1/3; }
+html.playbill .radio-listen { color:var(--accent); }
+html.playbill :is(.view-all-button,.source-link,.search-actions button,.archive-controls button,.monthly-head button,.stream-fany-button,#weeklyDownload,.media-card-actions a,.media-card-actions button,.media-admin) { background:var(--ink);color:var(--ticket);border:1px solid var(--ink);border-radius:3px;box-shadow:none;text-decoration:none; }
+html.playbill :is(.search-actions button[type=submit],.stream-fany-button,.presale-detail-link) { background:var(--accent);color:white;border-color:var(--accent); }
+html.playbill :is(.stream-fany-button.mock,button:disabled) { opacity:.6; }
+html.playbill .page-title { font-size:clamp(25px,7vw,36px); margin:6px 0 14px; border-bottom:1px solid var(--ink);padding-bottom:12px; }
+html.playbill :is(.result-row,.content-card,.monthly-day,.media-card,.sheet-block,.stream-sheet-block,.presale-entry,.radio-program,.flyer-card) {
+  color:var(--ink);background:var(--ticket);border:1px solid var(--edge);border-radius:3px;box-shadow:none;
+}
+html.playbill .result-row { padding:13px 13px 13px 16px; border-left:4px solid var(--accent); }
+html.playbill :is(.result-date,.stream-detail-info-value,.presale-time) { font-variant-numeric:tabular-nums;color:var(--accent);font-weight:750; }
+html.playbill :is(.result-title,.content-card-title) { font-size:15px;line-height:1.5;overflow-wrap:anywhere; }
+html.playbill :is(.status-pill,.presale-state,.stream-detail-badge,.media-new,.media-credit) { background:var(--receipt);border-color:var(--edge);color:var(--accent);border-radius:3px; }
+html.playbill :is(.search-input,#searchInput,.archive-controls select,.monthly-head select,.monthly-head input,#weeklyControls input,.flyer-filters input,.flyer-filters select,dialog input[type=search]) { background:var(--ticket);color:var(--ink);border:1px solid var(--edge);border-radius:3px;min-height:44px; }
+html.playbill .monthly-day { padding:8px; grid-template-columns:58px minmax(0,1fr); }
+html.playbill .monthly-date { font-size:19px; }
+html.playbill .monthly-event { background:transparent;color:var(--ink);border-color:var(--edge);white-space:normal;overflow-wrap:anywhere; }
+html.playbill .monthly-event small { color:var(--muted); }
+html.playbill .monthly-event + .monthly-event { border-top:1px dashed var(--edge); }
+html.playbill :is(.toggle,.toggle.on) { border-radius:20px;background:#c6bbab; }
+html.playbill .toggle.on { background:var(--accent); }
+html.playbill :is(.stream-status-wrap,.stream-filter,.stream-calendar-card) { margin-bottom:10px; }
+html.playbill .stream-data-status { border-radius:3px; }
+html.playbill :is(.stream-sheet-title,.sheet-title) { font-size:clamp(23px,6.4vw,31px); padding:12px 0 8px; font-weight:800; line-height:1.4; overflow-wrap:anywhere; }
+html.playbill :is(.sheet-meta,.stream-detail-info-list) { background:var(--ticket); color:var(--ink); border:1px dashed var(--edge);padding:12px;border-radius:3px; }
+html.playbill :is(.sheet-block-title,.stream-sheet-block-title) { font-family:var(--display);font-size:19px;color:var(--ink);font-weight:750; margin-bottom:8px; }
+html.playbill :is(.sheet-block,.stream-sheet-block) { padding:12px; }
+html.playbill :is(.ticket-option,.stream-detail-info-row,.settings-row) { border-color:var(--edge); }
+html.playbill :is(.favorite-button,.favorite-button.active) { border-radius:3px;background:var(--ticket);border:1px solid var(--accent);color:var(--accent); }
+html.playbill .favorite-button.active { background:var(--receipt); }
+html.playbill .presale-view { padding:8px 0 30px; }
+html.playbill .presale-top h2 { font-size:27px; }
+html.playbill :is(.presale-filters button,.presale-month) { background:var(--ticket);border:1px solid var(--edge);border-radius:3px;color:var(--ink); }
+html.playbill .presale-filters button.selected { background:var(--ink);color:var(--ticket);border-color:var(--ink); }
+html.playbill .presale-day { grid-template-columns:1fr;gap:6px; }
+html.playbill .presale-date { display:flex;gap:9px;align-items:baseline; text-align:left;color:var(--ink); border-bottom:1px solid var(--ink);padding-bottom:6px; }
+html.playbill .presale-date b { font-size:28px; }
+html.playbill .presale-entry { padding:12px; border-left:5px solid var(--accent); }
+html.playbill .presale-entry.is-started { background:#eae2d6; border-color:var(--edge);border-left-color:#9a8d7c; }
+html.playbill .presale-entry-top { background:var(--receipt);padding:6px 8px;border-radius:2px; }
+html.playbill .presale-time { font-size:20px;font-family:var(--display); }
+html.playbill :is(.presale-detail,.presale-info-row span,.presale-top p,.presale-no-url,.presale-empty) { color:var(--muted); }
+html.playbill :is(.presale-entry a,.presale-detail-link) { color:var(--accent); }
+html.playbill .presale-performer { background:var(--soft);border-radius:2px; }
+html.playbill #presaleDetail .presale-detail-panel { color:var(--ink); }
+html.playbill :is(#drawer,#sheet,#streamSheet,#presaleDetail .presale-detail-panel) {
+  background:var(--paper);border:1px solid var(--edge);border-radius:8px 8px 0 0;box-shadow:0 -6px 24px #30292326;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+html.playbill :is(#drawerOverlay,#sheetOverlay,#streamSheetOverlay,.presale-detail-backdrop) { background:#30292369; }
+html.playbill #drawer { width:min(100%,560px);max-height:calc(100dvh - env(safe-area-inset-top) - 4px); padding:16px max(16px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left)); overscroll-behavior:contain; }
+html.playbill #drawer .drawer-title { margin:7px 0 14px;font-size:30px; }
+html.playbill #drawer .drawer-menu { gap:12px; }
+html.playbill .drawer-group-title { margin:1px 0 7px;color:var(--muted);font-size:13px;font-weight:800; }
+html.playbill .drawer-group { background:var(--ticket);border:1px solid var(--edge);border-radius:3px;padding:0 10px;display:grid; }
+html.playbill #drawer .drawer-group .drawer-item { background:transparent;border:0;border-radius:0;color:var(--ink);min-height:44px;padding:9px 3px;gap:12px;font-size:14px;font-weight:750; }
+html.playbill #drawer .drawer-group .drawer-item + .drawer-item:not([hidden]) { border-top:1px solid var(--edge); }
+html.playbill #drawer .drawer-item.active { background:var(--receipt);color:var(--accent); }
+html.playbill #drawer .drawer-group .drawer-item::after { content:"›";color:var(--muted);font-size:22px;line-height:1;margin-left:auto; }
+html.playbill #drawer .drawer-badge { background:var(--receipt);border-radius:3px;color:var(--accent);margin-left:auto; }
+html.playbill #drawer .drawer-badge + span { margin-left:0; }
+html.playbill #drawer .drawer-icon { color:var(--accent);flex:0 0 25px; }
+html.playbill #drawer .drawer-icon svg { width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round; }
+html.playbill #drawer .radio-search-link { background:var(--ink);color:var(--ticket);border-radius:3px;padding:16px;display:flex;justify-content:space-between;align-items:center;min-height:100px; }
+html.playbill .drawer-radio-desc { display:flex;flex-direction:column;gap:6px; }
+html.playbill .drawer-radio-desc strong { font:750 27px/1.2 var(--display); }
+html.playbill .drawer-radio-desc small { font-size:11px;color:#e1d6c4; }
+html.playbill #drawer .radio-search-link .drawer-icon { border-radius:50%;width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;background:#eee1cc;color:var(--ink); }
+html.playbill .drawer-version { color:var(--muted);padding:12px 0 0; }
+html.playbill .bottom-nav { padding:5px max(12px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:var(--paper);border-top:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none; }
+html.playbill .bottom-nav-inner { padding:4px; gap:6px;border:1px solid var(--edge);background:var(--ticket);border-radius:4px; }
+html.playbill .bottom-nav-inner::before { inset:4px auto 4px 4px;width:calc((100% - 20px)/3);background:var(--ink);border-radius:2px; }
+html.playbill .bottom-tab { color:var(--muted);border-radius:2px; }
+html.playbill .bottom-tab.active, html.playbill .bottom-tab[aria-expanded=true] { color:var(--ticket);background:transparent; }
+html.playbill dialog:is(#weeklyDialog,#flyerZoom,#flyerArchive,#programDirectory) { background:var(--paper);color:var(--ink);border:1px solid var(--edge);border-radius:5px; }
+html.playbill dialog > header { background:var(--paper);border-bottom:1px solid var(--edge);padding-bottom:7px; }
+html.playbill #weeklyControls fieldset { background:var(--ticket);border-color:var(--edge);border-radius:3px; }
+html.playbill #weeklyDialog button,html.playbill #weeklyDownload { color:var(--ink);background:var(--ticket);border-color:var(--edge);border-radius:3px; }
+html.playbill #weeklyControls button[type=submit] { background:var(--accent);color:white;border-color:var(--accent); }
+html.playbill .warai-toast { color:var(--ticket);background:var(--ink);border-radius:3px; }
+html.playbill .playbill-sale-alert { display:flex;align-items:center;gap:10px; margin:10px 0; padding:12px 10px;background:var(--receipt);border:1px solid #ce7a6b;border-radius:3px;text-align:left;color:var(--ink);width:100%; }
+html.playbill .playbill-sale-alert strong { display:block;color:var(--accent);font-size:11px; }
+html.playbill .playbill-sale-alert .sale-alert-title { display:block;font-weight:750;font-size:13px;overflow-wrap:anywhere; }
+html.playbill .playbill-sale-alert time { font:750 22px var(--display);color:var(--accent);margin-left:auto;white-space:nowrap; }
+html.playbill .stream-list-controls { display:flex; gap:6px;flex-wrap:wrap;margin:8px 0 12px; }
+html.playbill .stream-list-controls button { min-height:38px;padding:6px 10px;border-radius:3px;background:var(--ticket);color:var(--ink);border:1px solid var(--edge);font-weight:700; }
+html.playbill .stream-list-controls button[aria-pressed=true] { background:var(--ink);color:var(--ticket);border-color:var(--ink); }
+html.playbill #streamTicketList { display:grid;gap:8px; }
+html.playbill .stream-ticket-card { border:1px solid var(--edge);background:var(--ticket);border-radius:3px;padding:12px;color:var(--ink); }
+html.playbill .stream-ticket-card h3 { font-size:15px;margin:6px 0;line-height:1.45;overflow-wrap:anywhere; }
+html.playbill .stream-ticket-meta { display:flex;justify-content:space-between;color:var(--muted);font-size:12px;gap:6px; }
+html.playbill .stream-ticket-deadlines { border-top:1px solid var(--edge);display:grid;gap:5px;padding-top:8px;margin-top:8px;font-size:12px; }
+html.playbill .stream-ticket-deadlines strong { color:var(--accent);margin-left:9px; }
+html.playbill .stream-ticket-action { color:white!important;background:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:8px 12px;min-height:39px;margin-top:8px;font-weight:750; }
+html.playbill .stream-ticket-card small { color:var(--muted);display:block;margin-top:5px; }
+@media (prefers-reduced-motion:no-preference) {
+  html.playbill :is(button,a,[role=button]) { transition:scale 160ms var(--ease-out),opacity 160ms var(--ease-out),background-color 180ms var(--ease-out),border-color 180ms var(--ease-out); }
+  html.playbill :is(button,a,[role=button]):active { scale:.975;opacity:.82;transition-duration:0ms; }
+  html.playbill .playbill-enter { animation:playbill-enter .21s var(--ease-out) both; }
+}
+@keyframes playbill-enter { from { opacity:.64;translate:0 7px; } to { opacity:1;translate:0 0; } }
+html.playbill .playbill-detail-heading { clear:both; border:1px solid var(--edge);border-radius:3px;background:var(--ticket);overflow:hidden; }
+html.playbill .playbill-detail-heading>span { display:block;background:var(--ink);color:var(--ticket);padding:9px 12px;font-size:11px;font-weight:750;letter-spacing:.04em; }
+html.playbill .playbill-detail-heading>div { display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 12px;color:var(--ink);font:750 clamp(25px,8vw,36px) var(--display);border-bottom:1px dashed var(--edge); }
+html.playbill .stream-filter-button.maison::before,html.playbill .stream-filter-button.nansui::before,html.playbill .stream-filter-button.pyuto::before { content:"";display:inline-block;border-radius:50%;width:7px;height:7px;margin-right:4px;vertical-align:middle; }
+html.playbill .stream-filter-button.maison::before { background:#E74C3C }
+html.playbill .stream-filter-button.nansui::before { background:#3498DB }
+html.playbill .stream-filter-button.pyuto::before { background:#F4C430 }
+html.playbill .playbill-event-wrap { position:relative;min-width:0; }
+html.playbill .playbill-event-wrap .event-row { padding-right:9px;grid-template-columns:62px minmax(0,1fr) 50px; }
+html.playbill .playbill-event-wrap:has(.event-save) .event-arrow { align-self:end;text-align:right;line-height:1.15;padding-bottom:1px; }
+html.playbill .event-price { display:block;font-size:10px;color:var(--muted);font-weight:750;white-space:nowrap; }
+html.playbill .event-save { position:absolute;right:2px;top:1px;border:0;background:transparent;color:var(--muted);width:44px;height:38px;display:grid;place-items:center; }
+html.playbill .event-save svg { fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round; }
+html.playbill .event-save[aria-pressed=true] { color:var(--accent); }
+html.playbill .event-save[aria-pressed=true] svg { fill:var(--accent); }
+html.playbill .playbill-price-row { display:flex;flex-wrap:wrap;gap:12px;padding:8px 0 12px;border-bottom:1px dashed var(--edge);margin-bottom:10px; }
+html.playbill .playbill-price-row span { flex:1;display:grid;gap:3px;color:var(--muted);font-size:12px; }
+html.playbill .playbill-price-row strong { font:750 24px var(--display);color:var(--ink); }
+html.playbill .playbill-ticket-link { background:var(--accent);color:#fff;border-color:var(--accent);margin-top:10px; }
+html.playbill .stream-list-note { font-size:12px;color:var(--muted);margin:0;line-height:1.5; }
+html.playbill .stream-ticket-card .stream-ticket-meta b { color:var(--ink);font-size:14px; }
+html.playbill #presaleRows .presale-empty { border:1px dashed var(--edge);background:var(--ticket);border-radius:3px; }
+html.playbill #drawer .drawer-item .drawer-badge { margin-right:4px; }
+html.playbill #drawer .drawer-group .drawer-item:has(.drawer-badge:not([style*="none"]))::after { margin-left:0; }
+html.playbill .event-price { white-space:normal;overflow-wrap:anywhere; }
+html.playbill .playbill-price-row span { min-width:0; }
+html.playbill .playbill-price-row strong { overflow-wrap:anywhere; }
+@media(max-width:370px) {
+ html.playbill .playbill-event-wrap .event-row {grid-template-columns:54px minmax(0,1fr) 45px;gap:8px;}
+ html.playbill .playbill-event-wrap .event-row::before,html.playbill .playbill-event-wrap .event-row::after {left:57px;}
+}
+html.playbill #calendarView #calendarWeekToggle[aria-pressed=true] { color:var(--ticket); }
+@media (max-width:345px) {
+  html.playbill :is(#calendarGrid,.live-copy):not(.week-view) { grid-auto-rows:clamp(43px,calc((var(--calendar-room,345px) - 62px)/var(--weeks,6)),51px); }
+  html.playbill :is(#calendarGrid,.live-copy) .day-total { font-size:7px; margin-top:1px; }
+  html.playbill :is(#calendarGrid,.live-copy) .day-number { font-size:15px; min-height:16px; }
+  html.playbill :is(#calendarGrid,.live-copy) .performer-counts { margin-top:2px; gap:1px; }
+}
+html.playbill .presale-entry { display:grid;grid-template-columns:74px minmax(0,1fr);column-gap:12px;row-gap:4px;padding:0 10px 0 0;border-left:1px solid var(--edge); }
+html.playbill .presale-entry-top { grid-row:1 / span 6;grid-column:1;flex-direction:column;justify-content:center;text-align:center;gap:5px;padding:8px 4px;border-right:1px dashed var(--edge);border-radius:2px 0 0 2px; }
+html.playbill .presale-entry > :not(.presale-entry-top) { grid-column:2;min-width:0; }
+html.playbill .presale-time { font-size:18px;line-height:1.4; }
+html.playbill .presale-entry h3 {margin:10px 0 3px;}
+html.playbill .presale-entry a,html.playbill .presale-entry .presale-no-url { margin:3px 0 10px; }
+html.playbill .presale-entry.is-started .presale-entry-top { background:#dfd7ca; }
