@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026-12-27T01:51:06.918597+00:00",
-  "total": 338,
+  "syncedAt": "2026-12-27T08:35:37.108838+00:00",
+  "total": 339,
   "ticketListedCount": 0,
-  "ticketUnlistedCount": 338,
+  "ticketUnlistedCount": 339,
   "ticketOptionCount": 0,
   "salePeriodCount": 0,
   "events": [
@@ -7273,16 +7273,20 @@
       "theaterId": "manzaigekijyo",
       "theaterName": "よしもと漫才劇場",
       "performersText": [
-        "[ネタ出演者]ダイタク",
+        "[ネタ出演者]吉田たち",
+        "／ダイタク",
         "／ちょんまげラーメン",
         "／ビスケットブラザーズ",
         "／ゆにばーす",
         "／空気階段",
+        "／たくろう",
         "／めぞん",
+        "／黒帯",
         "／ネイビーズアフロ",
         "／隣人",
         "／もも",
         "／イチオク",
+        "／ドーナツ・ピーナツ",
         "／愛凛冴",
         "／シカノシンプ",
         "[スペシャルアクト]〈けん玉芸人〉／武者武者 濱坂",
@@ -7375,7 +7379,8 @@
       "theaterId": "manzaigekijyo",
       "theaterName": "よしもと漫才劇場",
       "performersText": [
-        "[ネタ出演者]ダイタク",
+        "[ネタ出演者]吉田たち",
+        "／ダイタク",
         "／ちょんまげラーメン",
         "／ビスケットブラザーズ",
         "／空気階段",
@@ -7386,8 +7391,10 @@
         "／牛ぺぺ",
         "／隣人",
         "／もも",
+        "／ドーナツ・ピーナツ",
         "／愛凛冴",
         "／シカノシンプ",
+        "／九ノ段",
         "[スペシャルアクト]〈けん玉芸人〉／武者武者 濱坂",
         "／イチオク タケヤ",
         "／シンボリル 高田",
@@ -7470,7 +7477,8 @@
       "theaterId": "manzaigekijyo",
       "theaterName": "よしもと漫才劇場",
       "performersText": [
-        "[ネタ出演者]ダイタク",
+        "[ネタ出演者]吉田たち",
+        "／ダイタク",
         "／ロングコートダディ",
         "／ビスケットブラザーズ",
         "／ゆにばーす",
@@ -7481,7 +7489,9 @@
         "／牛ぺぺ",
         "／隣人",
         "／イチオク",
+        "／ドーナツ・ピーナツ",
         "／愛凛冴",
+        "／マーメイド",
         "／シカノシンプ",
         "[スペシャルアクト]〈けん玉芸人〉／武者武者 濱坂",
         "／イチオク タケヤ",
@@ -9794,6 +9804,43 @@
       ],
       "discoveryUrls": [
         "https://roppongi.yoshimoto.co.jp/schedule/?id=24785"
+      ],
+      "ticketMatches": [],
+      "ticketListed": false,
+      "ticketOptions": [],
+      "salePeriods": [],
+      "status": "ticket_unlisted",
+      "ticketStatus": "チケットサイト公開待ち",
+      "source": "discovery",
+      "sourceUrl": "",
+      "saleStartAt": "",
+      "saleEndAt": "",
+      "saleCategory": "",
+      "saleLabel": ""
+    },
+    {
+      "performerId": "pyuto",
+      "date": "2027-01-10",
+      "openTime": "17:00",
+      "startTime": "17:15",
+      "title": "ウォシュレッツvol．35",
+      "venue": "神保町よしもと漫才劇場",
+      "discoverySource": "theater",
+      "discoveryUrl": "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/?id=25932",
+      "theaterId": "jimbocho",
+      "theaterName": "神保町",
+      "performersText": [
+        "[企画ライブ]スーパーサイズ・ミー／おミュータンツ／ピュート／定点計画"
+      ],
+      "newUntil": "2026-12-29T07:46:27.673504+00:00",
+      "trackedPerformers": [
+        "pyuto"
+      ],
+      "discoverySources": [
+        "theater"
+      ],
+      "discoveryUrls": [
+        "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/?id=25932"
       ],
       "ticketMatches": [],
       "ticketListed": false,
@@ -12644,7 +12691,12 @@
       "theaterId": "jimbocho",
       "theaterName": "神保町",
       "performersText": [
-        "[企画ライブ]ザンゾウ／軟水／ぺ／エグい速さ／伝書鳩／今夜はブルース"
+        "[企画ライブ]ザンゾウ",
+        "／軟水",
+        "／ぺ",
+        "／エグい速さ",
+        "／伝書鳩",
+        "／今夜はブルース"
       ],
       "newUntil": "2026-12-25T09:05:55.731224+00:00",
       "trackedPerformers": [
