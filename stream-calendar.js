@@ -2574,21 +2574,18 @@
         .join("");
 
 
+    const pageRemoved = event.saleStatusReason === "公式販売ページ掲載終了";
     const hasRealUrl =
       event.sourceUrl
       &&
-      event.sourceUrl !== "#";
-
-
-    const statusText =
-      event.status
+      event.sourceUrl !== "#"
       &&
-      event.status !==
-        "販売状況不明"
-        ?
-        event.status
-        :
-        "FANYで確認";
+      !pageRemoved;
+
+
+    const statusText = streamSaleEnded(event)
+      ? (pageRemoved ? "販売終了（公式掲載終了）" : "販売終了")
+      : (event.status && event.status !== "販売状況不明" ? event.status : "FANYで確認");
 
 
     const streamStart =
@@ -2832,7 +2829,7 @@
               type="button"
               disabled
             >
-              FANYリンクなし
+              ${pageRemoved ? "販売終了（公式掲載終了）" : "FANYリンクなし"}
             </button>
           `
       }
@@ -3039,6 +3036,25 @@
     return Date.parse(match ? match[1] + "T" + match[2] + ":00+09:00" : text);
   }
 
+  function streamSaleEnded(event, now = Date.now()) {
+    const sale = streamExplicitTime(event.saleEndAt || event.salesEndAt || event.purchaseEndAt);
+    return (Number.isFinite(sale) && sale <= now)
+      || /販売終了|販売期間終了|予定枚数終了|受付終了|完売|売切れ|売り切れ/.test(String(event.status || ""));
+  }
+
+  // An open page also moves a ticket at its purchase cutoff. Do not wait
+  // for the next data download; only redraw when an actual boundary passes.
+  let lastStreamSaleCheck = Date.now();
+  function refreshStreamSaleBoundaries() {
+    const now = Date.now();
+    const changed = streamEvents.some(event => streamSaleEnded(event, lastStreamSaleCheck) !== streamSaleEnded(event, now));
+    if (changed) {
+      const list = document.getElementById("streamTicketList");
+      if (list && list.getClientRects().length) renderStreamTicketList();
+    }
+    lastStreamSaleCheck = now;
+  }
+
   function renderStreamTicketList() {
     const root = document.getElementById("streamTicketList");
     const container = document.getElementById("streamCalendarView");
@@ -3053,18 +3069,19 @@
     container.querySelectorAll("[data-stream-status]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.streamStatus===streamListFilter)));
     if (!showingList) return;
     const now = Date.now();
+    lastStreamSaleCheck = now;
     const fmt = new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
     const entries = streamVisibleEvents().map(event => {
       const start = streamExplicitTime(event.streamStart || (event.date && event.startTime ? event.date+" "+event.startTime : ""));
       const sale = streamExplicitTime(event.saleEndAt || event.salesEndAt || event.purchaseEndAt);
       const archive = streamExplicitTime(event.archiveEnd);
-      const ended = (Number.isFinite(sale) && sale < now) || /販売終了|販売期間終了|予定枚数終了|完売/.test(String(event.status||""));
+      const ended = streamSaleEnded(event, now);
       return {event,start,sale,archive,ended};
     }).filter(row => streamListFilter==="ended" ? row.ended : streamListFilter==="upcoming" ? !row.ended && row.start>now : !row.ended && !(row.start>now))
       .sort((a,b) => streamListFilter==="upcoming" ? a.start-b.start : streamListFilter==="ended" ? b.start-a.start :
         (Number.isFinite(a.sale)?a.sale:Infinity)-(Number.isFinite(b.sale)?b.sale:Infinity) || b.start-a.start);
     const title = {recent:"最近の配信",upcoming:"配信予定",ended:"販売終了"}[streamListFilter];
-    root.innerHTML = `<h2 class="stream-selected-title">${title}</h2><p class="stream-list-note">購入可否・未取得の期限は公式販売ページでご確認ください。</p>` +
+    root.innerHTML = `<h2 class="stream-selected-title">${title}</h2><p class="stream-list-note">${streamListFilter === "ended" ? "販売終了後も公演情報を履歴として残しています。" : "購入可否・未取得の期限は公式販売ページでご確認ください。"}</p>` +
       (entries.length ? entries.slice(0,streamListLimit).map(({event,sale,archive,ended})=>{
         const performers = (event.performerIds||[]).map(id=>streamGetPerformer(id).name).filter(Boolean).join("・");
         return `<article class="stream-ticket-card"><div class="stream-ticket-meta"><span>${streamEscapeHtml(event.date||"")} ${streamEscapeHtml(event.startTime||"")}</span><b>${streamEscapeHtml(event.price||"料金は公式で確認")}</b></div>
@@ -3113,5 +3130,9 @@
 
 
   startStreamCalendar();
+  setInterval(refreshStreamSaleBoundaries, 30000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refreshStreamSaleBoundaries();
+  });
 
 })();

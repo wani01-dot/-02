@@ -5,7 +5,7 @@ import time
 
 from datetime import datetime, date, timedelta
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
 import requests
@@ -1300,12 +1300,9 @@ def scrape_product(url):
     deadlines = parsed_deadlines or {}
 
     # Past shows may still be on sale or have a viewing window.
-    # Keep verified historical dates even after sale has ended.
-    if event_date < today_jst() and not deadlines:
-        return None
-
+    # Keep explicit closed listings even without a known cutoff.
     status = extract_status(soup)
-    if status == "販売終了" and not deadlines:
+    if event_date < today_jst() and not deadlines and status != "販売終了":
         return None
 
 
@@ -1459,6 +1456,61 @@ def retain_verified_deadlines(event, old):
     return result
 
 
+def sale_has_ended(event, at=None):
+    cutoff = parse_iso_datetime(event.get("saleEndAt") or event.get("salesEndAt") or event.get("purchaseEndAt"))
+    return bool(cutoff and cutoff <= (at or now_jst())) or event.get("status") == "販売終了"
+
+
+def canonical_fany_product_url(url):
+    parts = urlsplit(str(url or ""))
+    if parts.scheme != "https" or parts.netloc != "online-ticket.yoshimoto.co.jp":
+        return None
+    path = parts.path
+    if "/products/" not in path:
+        return None
+    slug = path.split("/products/", 1)[1].strip("/")
+    if not slug or "/" in slug:
+        return None
+    return BASE_URL + "/products/" + slug
+
+
+def confirmed_product_removed(url):
+    # A missing collection entry alone is not enough: confirm the actual
+    # product and canonical product URLs return HTTP 404 or 410.
+    canonical = canonical_fany_product_url(url)
+    if not canonical:
+        return False
+    for target in dict.fromkeys((url, canonical)):
+        try:
+            response = session.get(target, timeout=12)
+            if urlsplit(response.url).netloc != "online-ticket.yoshimoto.co.jp":
+                return False
+            if response.status_code not in (404, 410):
+                return False
+        except requests.RequestException:
+            return False
+    return True
+
+
+def retain_stream_history(current, previous, current_urls):
+    result = dict(previous)
+    result.update(current)
+    for url, row in list(result.items()):
+        event = dict(row)
+        if sale_has_ended(event):
+            event["status"] = "販売終了"
+        if (url not in current_urls
+            and event.get("date")
+            and event["date"] <= today_jst().isoformat()
+            and event.get("saleStatusReason") != "公式販売ページ掲載終了"):
+            # Do not guess a date, or treat connection failures as closure.
+            if confirmed_product_removed(url):
+                event["status"] = "販売終了"
+                event["saleStatusReason"] = "公式販売ページ掲載終了"
+        result[url] = event
+    return result
+
+
 def main():
 
     print(
@@ -1529,11 +1581,8 @@ def main():
 
 
         except Exception as exc:
-
-            print(
-                "旧イベント読込失敗:",
-                exc
-            )
+            # Protect published history from an invalid/partially read file.
+            raise RuntimeError("旧イベント読込失敗。履歴保護のため更新を中止") from exc
 
 
     events_by_url = dict(
@@ -1742,39 +1791,9 @@ def main():
         )
 
 
-    # FANY一覧から消えた商品を削除
-    for url in list(
-        events_by_url.keys()
-    ):
-
-        if url not in current_url_set:
-
-            events_by_url.pop(
-                url,
-                None
-            )
-
-
-    # 過去公演を削除
-    today_text = (
-        today_jst().isoformat()
-    )
-
-
-    events = []
-
-
-    for event in events_by_url.values():
-
-        # 過去の配信も履歴として残す
-        events.append(event)
-
-
-    # FANY側の掲載終了後も過去の配信を保持する。
-    known_urls = {e.get("sourceUrl") for e in events if e.get("sourceUrl")}
-    for old in previous_events.values():
-        if old.get("sourceUrl") not in known_urls:
-            events.append(old)
+    # Keep all historical records, even if seller no longer lists them.
+    # Record only confirmed sale closure, without inventing deadline times.
+    events = list(retain_stream_history(events_by_url, previous_events, current_url_set).values())
     print(f"配信履歴保持: {len(previous_events)}件 / 統合後{len(events)}件")
 
     events = deduplicate_events(
