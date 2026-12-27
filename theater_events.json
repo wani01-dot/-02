@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-27T07:04:25.414087+00:00",
+  "syncedAt": "2026-12-27T07:49:27.862411+00:00",
   "events": [
     {
       "performerId": "pyuto",
@@ -16093,6 +16093,40 @@
       "theaterSourceKey": "theater|shibuya|nansui|2027-01-10|18:45|ブラゴリ統括ライブ本気",
       "firstSeenAt": "2026-12-25T12:55:52.079609+00:00",
       "newUntil": "2026-12-27T12:55:52.079609+00:00"
+    },
+    {
+      "performerId": "pyuto",
+      "trackedPerformers": [
+        "pyuto"
+      ],
+      "officialEventId": "25932",
+      "date": "2027-01-10",
+      "openTime": "17:00",
+      "startTime": "17:15",
+      "endTime": "18:30",
+      "title": "ウォシュレッツvol．35",
+      "venue": "神保町よしもと漫才劇場",
+      "source": "theater",
+      "sourceUrl": "https://jimbocho-manzaigekijyo.yoshimoto.co.jp/schedule/?id=25932",
+      "theaterId": "jimbocho",
+      "theaterName": "神保町",
+      "ticketUrl": "https://ticket.fany.lol/event/detail/24975/63701",
+      "streamingUrl": "",
+      "ticketStatus": "",
+      "ticketNotice": "スーパーサイズ・ミー、おミュータンツ、ピュート、定点計画のユニットライブ。\r\n各組が新ネタを1本ずつ披露し、最後は全員でエチュードコーナーをお届け！\r\n\r\n■チケット■\r\n全席指定\r\n〇一般販売：12/28（月）10:00",
+      "ticketOptions": [],
+      "salePeriods": [],
+      "performersText": [
+        "[企画ライブ]スーパーサイズ・ミー／おミュータンツ／ピュート／定点計画"
+      ],
+      "publishedVia": "theater",
+      "hasStreaming": false,
+      "streamingPrice": "",
+      "advancePrice": "\\1,500",
+      "doorPrice": "\\2,000",
+      "theaterSourceKey": "theater|jimbocho|pyuto|2027-01-10|17:15|ウォシュレッツvol．35",
+      "firstSeenAt": "2026-12-27T07:46:27.673504+00:00",
+      "newUntil": "2026-12-29T07:46:27.673504+00:00"
     }
   ]
 }
