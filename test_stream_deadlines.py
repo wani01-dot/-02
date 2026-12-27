@@ -52,7 +52,7 @@ class StreamDeadlineTests(unittest.TestCase):
             historical={"id":"old","date":"2026-11-01","startTime":"20:00","sourceUrl":OLD_URL,"title":"履歴"}
             output.write_text(json.dumps({"events":[old,historical]}))
             cache.write_text(json.dumps({"items":{URL:{"checkedAt":NOW.isoformat(),"matched":False,"event":None}}}))
-            with patch.object(scraper,"OUTPUT_FILE",output),patch.object(scraper,"CACHE_FILE",cache),patch.object(scraper,"crawl_all_product_links",return_value=[URL]),patch.object(scraper,"get_with_retry",return_value=SimpleNamespace(text=HTML)) as http,patch.object(scraper,"now_jst",return_value=NOW),patch.object(scraper.time,"sleep"),redirect_stdout(StringIO()):
+            with patch.object(scraper,"OUTPUT_FILE",output),patch.object(scraper,"CACHE_FILE",cache),patch.object(scraper,"crawl_all_product_links",return_value=[URL]),patch.object(scraper,"get_with_retry",return_value=SimpleNamespace(text=HTML)) as http,patch.object(scraper,"now_jst",return_value=NOW),patch.object(scraper.time,"sleep"),patch.object(scraper,"confirmed_product_removed",return_value=False),redirect_stdout(StringIO()):
                 scraper.main()
                 self.assertEqual(http.call_count,1)
                 scraper.main()
