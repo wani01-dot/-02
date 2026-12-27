@@ -11,6 +11,10 @@ from zoneinfo import ZoneInfo
 import requests
 from bs4 import BeautifulSoup
 
+from stream_deadlines import extract_stream_deadlines
+
+DEADLINE_SCHEMA = 1
+
 
 # =========================================================
 # 基本設定
@@ -1288,16 +1292,20 @@ def scrape_product(url):
         return None
 
 
-    if event_date < today_jst():
+    # The seller supplies both dates in the public page's schedule renderer.
+    # Do not derive a sale cutoff from the viewing deadline or generic examples.
+    parsed_deadlines = extract_stream_deadlines(
+        response.text, event_date.isoformat(), start_time
+    )
+    deadlines = parsed_deadlines or {}
+
+    # Past shows may still be on sale or have a viewing window.
+    # Keep verified historical dates even after sale has ended.
+    if event_date < today_jst() and not deadlines:
         return None
 
-
-    status = extract_status(
-        soup
-    )
-
-
-    if status == "販売終了":
+    status = extract_status(soup)
+    if status == "販売終了" and not deadlines:
         return None
 
 
@@ -1306,11 +1314,15 @@ def scrape_product(url):
     )
 
 
-    period = extract_stream_period(
-        raw_text,
-        event_date,
-        start_time
-    )
+    period = {
+        "start": f"{event_date.isoformat()} {start_time}",
+        "end": deadlines.get("archiveEnd", ""),
+        "text": " / ".join(
+            f"{label}: {deadlines[key]}"
+            for key, label in (("saleEndAt", "販売締切"), ("archiveEnd", "視聴期限"))
+            if key in deadlines
+        ),
+    }
 
 
     return {
@@ -1360,6 +1372,8 @@ def scrape_product(url):
         "archiveEnd": period[
             "end"
         ],
+        "saleEndAt": deadlines.get("saleEndAt", ""),
+        "deadlineSource": "FANY公式配信スケジュール" if parsed_deadlines is not None else "",
 
         "status": (
             status
@@ -1430,6 +1444,20 @@ def deduplicate_events(events):
 # =========================================================
 # メイン
 # =========================================================
+
+def retain_verified_deadlines(event, old):
+    if not old or old.get("deadlineSource") != "FANY公式配信スケジュール":
+        return event
+    if event.get("deadlineSource"):
+        return event
+    if any(event.get(key) != old.get(key) for key in ("sourceUrl", "date", "startTime")):
+        return event
+    result = dict(event)
+    for key in ("saleEndAt", "archiveEnd", "streamEnd", "streamPeriodText", "archive", "deadlineSource"):
+        if old.get(key):
+            result[key] = old[key]
+    return result
+
 
 def main():
 
@@ -1537,14 +1565,16 @@ def main():
         )
 
 
-        # キャッシュ有効
-        if (
+        # Recheck old matched and previously published URLs once when the
+        # deadline parser changes, including past shows that remain on sale.
+        needs_deadline_refresh = bool(
             cached
-            and
-            cache_is_fresh(
-                cached
-            )
-        ):
+            and (cached.get("matched") or url in previous_events)
+            and cached.get("deadlineSchema") != DEADLINE_SCHEMA
+        )
+
+        # キャッシュ有効
+        if cached and not needs_deadline_refresh and cache_is_fresh(cached):
 
             cache_skip_count += 1
 
@@ -1572,14 +1602,13 @@ def main():
 
 
                     if (
-                        event_date
-                        >=
-                        today_jst().isoformat()
+                        event_date >= today_jst().isoformat()
+                        or cached_event.get("saleEndAt")
+                        or cached_event.get("archiveEnd")
                     ):
-
-                        events_by_url[
-                            url
-                        ] = cached_event
+                        events_by_url[url] = retain_verified_deadlines(
+                            cached_event, previous_events.get(url)
+                        )
 
 
             continue
@@ -1593,6 +1622,7 @@ def main():
                 "matched",
                 False
             )
+            and not needs_deadline_refresh
             and
             not cache_is_fresh(
                 cached
@@ -1625,14 +1655,12 @@ def main():
 
         try:
 
-            event = scrape_product(
-                url
-            )
+            event = scrape_product(url)
+            if event:
+                event = retain_verified_deadlines(event, previous_events.get(url))
 
-
-            cache_items[
-                url
-            ] = {
+            cache_items[url] = {
+                "deadlineSchema": DEADLINE_SCHEMA,
                 "checkedAt": (
                     now_jst().isoformat()
                 ),
