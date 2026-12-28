@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-28T06:03:52.585301+00:00",
+  "syncedAt": "2026-12-28T06:24:19.837962+00:00",
   "performers": [
     {
       "id": "maison",
@@ -900,6 +900,48 @@
       ],
       "firstSeenAt": "2026-12-25T09:46:11.473663+00:00",
       "newUntil": "2026-12-27T09:46:11.473663+00:00"
+    },
+    {
+      "performerId": "pyuto",
+      "date": "2027-01-20",
+      "openTime": "18:40",
+      "startTime": "19:00",
+      "title": "1/20(水) こんとっとっと",
+      "venue": "千本桜ホール(東京都)",
+      "source": "tiget",
+      "sourceUrl": "https://tiget.net/events/550654",
+      "ticketStatus": "予定数終了",
+      "ticketOptions": [],
+      "saleStartAt": "2027-01-20T18:40:00+09:00",
+      "saleEndAt": "",
+      "saleCategory": "first_come",
+      "salePeriods": [
+        {
+          "category": "first_come",
+          "label": "販売開始",
+          "startAt": "2027-01-20T18:40:00+09:00",
+          "endAt": ""
+        }
+      ],
+      "performersText": [
+        "おおぞらモード",
+        "ガクヅケ",
+        "金の国",
+        "クロコップ",
+        "サノライブ",
+        "チュランペット",
+        "ツンツクツン万博",
+        "徳原旅行",
+        "破壊ありがとう",
+        "ピュート",
+        "ブラゴーリ",
+        "フランスピアノ"
+      ],
+      "trackedPerformers": [
+        "pyuto"
+      ],
+      "firstSeenAt": "2026-12-28T06:21:20.858444+00:00",
+      "newUntil": "2026-12-30T06:21:20.858444+00:00"
     }
   ]
 }
