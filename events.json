@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-29T03:04:01.975210+00:00",
+  "syncedAt": "2026-12-29T11:44:35.201532+00:00",
   "performers": [
     {
       "id": "maison",
@@ -942,6 +942,53 @@
       ],
       "firstSeenAt": "2026-12-28T06:21:20.858444+00:00",
       "newUntil": "2026-12-30T06:21:20.858444+00:00"
+    },
+    {
+      "performerId": "maison",
+      "date": "2027-01-23",
+      "openTime": "19:00",
+      "startTime": "19:20",
+      "title": "1/23(土)V-1で#ワイガヤ《3部》",
+      "venue": "ハイジアV-1(東京都)",
+      "source": "tiget",
+      "sourceUrl": "https://tiget.net/events/550646",
+      "ticketStatus": "予定数終了",
+      "ticketOptions": [],
+      "saleStartAt": "2027-01-23T19:00:00+09:00",
+      "saleEndAt": "",
+      "saleCategory": "first_come",
+      "salePeriods": [
+        {
+          "category": "first_come",
+          "label": "販売開始",
+          "startAt": "2027-01-23T19:00:00+09:00",
+          "endAt": ""
+        }
+      ],
+      "performersText": [
+        "海老車",
+        "鬼塚ムソウ",
+        "狛犬",
+        "さすらいラビー",
+        "サツマカワRPG",
+        "サノライブ",
+        "Sticky²",
+        "タワー",
+        "デッサンズ",
+        "ブラゴーリ",
+        "ミネ",
+        "無尽蔵",
+        "めぞん",
+        "百恵",
+        "リバーマン",
+        "人間横丁",
+        "サンタモニカ"
+      ],
+      "trackedPerformers": [
+        "maison"
+      ],
+      "firstSeenAt": "2026-12-29T11:41:44.895972+00:00",
+      "newUntil": "2026-12-31T11:41:44.895972+00:00"
     }
   ]
 }
